@@ -24,6 +24,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 * Add HTTP Caching (LastModified and ETag header support)
 * Add redirect helper method... Slim::redirect( '/path' [, status] );
+* Add pass helper method... Slim::pass();
 * Improve Slim cookie management (send cookies with Response, not when set)
 * Improve error reporting and exception handling
 * Filter GET and POST parameters automatically... see filter_input()
@@ -31,6 +32,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 ## Phase 3
 
+* Select View based upon resource URI extension (ie. serve text/json for .json extension)
 * Add Production and Development modes
 * Add mode-specific application-wide settings
 * Add user-agent condition to Routes
