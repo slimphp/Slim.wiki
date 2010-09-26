@@ -1,7 +1,7 @@
 # Slim Framework: RoadMap Working Draft
 *Created September 25, 2010*
 
-This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future. Phase 1 will be completed first, followed by Phase 2 and Phase 3. This document 
+This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future. Phase 1 will be completed first, followed by Phase 2 and Phase 3.
 
 ## About the Slim PHP Framework
 
