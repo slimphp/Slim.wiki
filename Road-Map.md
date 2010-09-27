@@ -34,6 +34,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 ## Phase 3
 
 * Content Negotiation (prioritize resource extension; followed by HTTP Accept header preferences)
+* Implement Slim::authenticate using strategy pattern (a strategy will return true, false, or NULL)
 * Add Production and Development modes
 * Add mode-specific application-wide settings
 * Add user-agent condition to Routes
