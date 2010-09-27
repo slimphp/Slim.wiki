@@ -33,7 +33,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 ## Phase 3
 
-* Select View based upon resource URI extension (ie. serve text/json for .json extension)
+* Content Negotiation (prioritize resource extension; followed by HTTP Accept header preferences)
 * Add Production and Development modes
 * Add mode-specific application-wide settings
 * Add user-agent condition to Routes
