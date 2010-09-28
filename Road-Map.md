@@ -27,7 +27,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 * Add redirect helper method... Slim::redirect( '/path' [, status] );
 * Add pass helper method... Slim::pass();
 * Improve Slim cookie management (send cookies with Response, not when set)
-* Improve error reporting and exception handling
+* Improve error reporting and exception handling. Add try/catch block to Slim::run() to catch exceptions and return 500 response.
 * Filter GET and POST parameters automatically... see filter_input()
 * Write example custom View classes for Twig, Smarty, Mustache, etc.
 
