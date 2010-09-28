@@ -364,7 +364,7 @@ You can also set the Response status when you render a template:
 		404
 	);
 
-Slim's default View includes the requested template with `include()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful. Hence, custom Views&hellip;
+Slim's default View includes the requested template with `include()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful. Hence, custom Views…
 
 ### Custom Views
 
@@ -411,4 +411,39 @@ To use your custom View, you must `require` the custom View class before you ini
 	//Pass the *name* of the custom View class
 	Slim::init('CustomView');
 	
+[Back to Top](#slim-toc)
+
+<h2 id="errors">Error Handling</h2>
+
+Let's face it: sometimes things go wrong. But it is important that you intercept errors and respond to them appropriately. Slim provides several helper methods to help you respond to errors.
+
+### Slim::error()
+
+The most common method you will use to respond to errors is `Slim::error()`. This method accepts two parameters: the Response status code and the Response body &mdash; both parameters are optional (the status defaults to 500 and the body to an empty string).
+
+	//Send a default 500 error response
+	Slim::error();
+
+	//Send a 403 Forbidden response
+	Slim::error(403);
+
+	//Send a 403 Forbidden response, with a stern message
+	Slim::error(403, 'Permission DENIED');
+
+This method will immediately stop the Slim application and return the error response to the client.
+
+If you would like to render a nice template to display error messages,
+you can always call:
+
+	Slim::render(
+		'errorTemplate.php',
+		array( 'error' => 'Permission Denied'),
+		403
+	);
+	Slim::stop();
+
+### Slim::stop()
+
+This method does what it says. It immediately stops the Slim application and sends the response as-is to the client. No ifs, ands, or buts.
+
 [Back to Top](#slim-toc)
