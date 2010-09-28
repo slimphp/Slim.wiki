@@ -1,4 +1,4 @@
-# Slim Framework: RoadMap Working Draft
+# Slim Framework RoadMap Working Draft
 *Created September 25, 2010*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future. Phase 1 will be completed first, followed by Phase 2 and Phase 3.
@@ -17,7 +17,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 ## Phase 1
 
 * <del>Write initial unit test coverage for primary Slim classes</del> <ins>Done for now. The Slim, Request, and Response classes are still in flux. I will gradually achieve 100% coverage soon as these classes become stable</ins>
-* Write Slim class loader
+* <del>Write Slim class loader</del>
 * Establish Slim version numbering system
 * <del>Migrate Slim documentation to the GitHub Wiki</del>
 
