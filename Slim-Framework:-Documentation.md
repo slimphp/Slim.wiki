@@ -1,4 +1,6 @@
-<h1 id="toc">Slim Framework Documentation</h1>
+<h1>Slim Framework Documentation</h1>
+
+<h2 id="toc">Table of Contents</h2>
 
 * [Overview](#overview)
 * [Initialize Slim](#init)
