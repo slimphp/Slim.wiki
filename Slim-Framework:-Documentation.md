@@ -13,7 +13,7 @@
 * [The Response Object](#response)
 * [Views](#views)
 * [Before and After Callbacks](#callbacks)
-* [Errors](#errors)
+* [Error Handling](#errors)
 
 <h2 id="overview">Overview</h2>
 
@@ -419,7 +419,7 @@ Let's face it: sometimes things go wrong. But it is important that you intercept
 
 ### Slim::error()
 
-The most common method you will use to respond to errors is `Slim::error()`. This method accepts two parameters: the Response status code and the Response body &mdash; both parameters are optional (the status defaults to 500 and the body to an empty string).
+The most common method you will use to respond to errors is `Slim::error()`. This method accepts two parameters: the Response status code and the Response body — both parameters are optional (the status defaults to 500 and the body to an empty string).
 
 	//Send a default 500 error response
 	Slim::error();
