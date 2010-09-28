@@ -333,3 +333,82 @@ Setting Response cookies is simple and uses the same signature as PHP's `setcook
 	Slim::response()->deleteCookie($name);
 
 [Back to Top](#slim-toc)
+
+<h2 id="views">Views</h2>
+
+A View is a PHP class that renders a template. You can use a View to render a template within a Route callback function.
+
+	//For PHP >= 5.3
+	Slim::get('/books/:id', function ($id) {
+		Slim::render('myTemplate.php', array('id' => $id));
+	});
+
+	//For PHP < 5.3
+	Slim::get('/books/:id', 'show_book');
+	function show_book($id) {
+		Slim::render('myTemplate.php', array('id' => $id));
+	}
+
+If you need to pass data from the Route callback function to the View, you must explicitly do so by passing an array as the second parameter of `Slim::render()`, like this:
+
+	Slim::render(
+		'myTemplate.php',
+		array( 'name' => 'Josh' )
+	);
+
+You can also set the Response status when you render a template:
+
+	Slim::render(
+		'myTemplate.php',
+		array( 'name' => 'Josh' ), 
+		404
+	);
+
+Slim's default View includes the requested template with `include()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful. Hence, custom Views&hellip;
+
+### Custom Views
+
+A custom View is a PHP class that extends `View` and implements one method — `render()`. The custom View's  render method is passed the name of the template as its one and only function parameter.
+
+	class CustomView extends View {
+		public function render( $template ) {
+			echo('The final rendered template');
+		}
+	}
+
+The custom View can do whatever it wants, so long as it ultimately echoes the template's rendered output using `echo()`. A custom View makes it easy to integrate popular PHP templating systems, like [Twig](http://www.twig-project.org/) or [Smarty](http://www.smarty.net/).
+
+The View class will have access to any data passed to it by the `Slim::render()` method. The View can access this data array with `$this->data`. Here is an example.
+
+#### The Route
+	
+	Slim::get('/books/:id', function ($id) {
+		Slim::render('show.php', array('title' => 'Sahara'));
+	});
+
+#### The View
+
+	class CustomView extends View {
+		public function render( $template ) {
+			//$template == 'show.php'
+			//$this->data['title'] == 'Sahara'
+		}
+	}
+
+<p class="note">
+	<strong>NOTE</strong>
+	Use the `Slim::root()` method
+	to find the absolute path to the Slim application's
+	root directory. This can be helpful when resolving paths
+	to template files!
+</p>	
+
+To use your custom View, you must `require` the custom View class before you initialize Slim. Then you must tell Slim to use your custom View.
+
+	require('slim/Slim.php');
+	require('customView.php');
+
+	//Pass the *name* of the custom View class
+	Slim::init('CustomView');
+	
+[Back to Top](#slim-toc)
