@@ -193,3 +193,19 @@ Slim lets you assign conditions to route parameters. If the specified conditions
 You only need to call the <code>conditions</code> method passing in an associative array whose keys match any of the route's parameters, and whose values are regular expressions.
 
 [Back to Top](#slim-toc)
+
+<h2 id="named-routes">Named Routes</h2>
+
+Slim also lets you assign a name to a route. Naming a route enables you to dynamically generate URLs using the Router::urlFor helper method. When you use the Router::urlFor helper method to create application URLs, you can freely change route patterns without breaking your application. Here is an example of a named route:
+
+	Slim::get('/hello/:name', function ($name) {
+		echo "Hello, $name!";
+	})->name('hello');
+
+You may now generate URLs for this route using the Router::urlFor helper method, described next. If you need to assign a name and conditions to a route, you can chain your method calls like this:
+
+	Slim::get('/hello/:name', function ($name) {
+		echo "Hello, $name!";
+	})->name('hello')->conditions(array('name' => '\w+'));
+	
+[Back to Top](#slim-toc)
