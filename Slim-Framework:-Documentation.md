@@ -1,6 +1,6 @@
 <h1>Slim Framework Documentation</h1>
 
-<h2 id="toc">Table of Contents</h2>
+<h2 id="slim-toc">Table of Contents</h2>
 
 * [Overview](#overview)
 * [Initialize Slim](#init)
@@ -39,4 +39,4 @@ The first thing you must do is `require()` Slim into your bootstrap file. If you
 
 	require('slim/Slim.php');
 	
-[Back to Top](#toc)
+[Back to Top](#slim-toc)
