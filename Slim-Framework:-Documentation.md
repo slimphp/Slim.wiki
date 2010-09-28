@@ -1,4 +1,4 @@
-# Slim Framework Documentation
+<h1 id="toc">Slim Framework Documentation</h1>
 
 * [Overview](#overview)
 * [Initialize Slim](#init)
@@ -13,7 +13,7 @@
 * [Before and After Callbacks](#callbacks)
 * [Errors](#errors)
 
-<h3 id="overview">Overview</h3>
+<h2 id="overview">Overview</h2>
 
 Slim lets you build a complete PHP web service with only a single PHP file. It's quite simple. The typical process for writing a Slim application is:
 
@@ -31,7 +31,7 @@ Slim lets you build a complete PHP web service with only a single PHP file. It's
 	//Run Slim
 	Slim::run();
 	
-### Requiring Slim
+<h2>Requiring Slim</h2>
 
 The first thing you must do is `require()` Slim into your bootstrap file. If you move the `slim/` directory elsewhere on your file system, it is important that you keep Slim's dependencies in the same directory as `Slim.php`. Keeping the files together enables you to only require `Slim.php` and have the other files required automatically for you. Assuming the `slim/` directory is on your include path, you only need to call:
 
