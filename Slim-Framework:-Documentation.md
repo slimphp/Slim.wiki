@@ -1,24 +1,17 @@
 # Slim Framework Documentation
 
-<h2 id="toc">Table of Contents</h2>
-
-<ul>
-	<li><a href="#overview">Overview</a></li>
-	<li><a href="#init">Initializing Slim</a></li>
-	<li><a href="#routes">RESTful Routes</a>
-		<ul>
-			<li><a href="#route-params">Route Parameters</a></li>
-			<li><a href="#route-conditions">Route Conditions</a></li>
-			<li><a href="#named-routes">Named Routes</a></li>
-			<li><a href="#url-helper">URL Helper</a></li>
-		</ul>
-	</li>
-	<li><a href="#request">The Request Object</a></li>
-	<li><a href="#response">The Response Object</a></li>
-	<li><a href="#views">Views</a></li>
-	<li><a href="#middleware">Middleware</a></li>
-	<li><a href="#errors">Error Handling</a></li>
-</ul>
+* [Overview](#overview)
+* [Initialize Slim](#init)
+* [RESTful Routes](#routes)
+    * [Route Parameters](#route-params)
+    * [Route Conditions](#route-conditions)
+    * [Named Routes](#named-routes)
+    * [URL Helper](#url-helper)
+* [The Request Object](#request)
+* [The Response Object](#response)
+* [Views](#views)
+* [Before and After Callbacks](#callbacks)
+* [Errors](#errors)
 
 <h3 id="overview">Overview</h3>
 
