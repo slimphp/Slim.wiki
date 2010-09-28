@@ -54,3 +54,109 @@ If you will use a [custom View](#views) to render templates, you can set your cu
 It is important that you only initialize Slim once.
 
 [Back to Top](#slim-toc)
+
+<h2 id="routes">Routing</h2>
+
+Slim supports RESTful routing, allowing you to route a URL to a specific callback function. Slim also associates each route with a specific HTTP request method (GET, POST, PUT, or DELETE).
+
+Slim will execute the first route that matches the current request. Slim first finds all routes that match the current request's method, then it examines each of these routes in the order they were added. The first matching route's callback function will then be run.
+
+### Slim::get()
+
+Use <code>Slim::get()</code> to associate a callback function with a GET request URI.
+
+	//For PHP 5 >= 5.3
+	Slim::get('/books/:id', function ($id) {
+		//Show book with id = $id
+	});
+
+	//For PHP 5 < 5.3
+	Slim::get('/books/:id', 'show_book');
+	function show_book($id) {
+		//Show book with id = $id
+	}
+
+In this example, a GET request for "/books/1" will execute the associated function, passing "1" into the function as the first parameter.
+
+### Slim::post()
+
+Use `Slim::post()` to associate a callback function with a POST request URI.
+
+	//For PHP 5 >= 5.3
+	Slim::post('/books', function () {
+		//Create a new book
+	});
+
+	//For PHP 5 < 5.3
+	Slim::post('/books', 'post_book');
+	function post_book() {
+		//Create a new book
+	}
+In this example, a POST request for "/books" will execute the associated function.
+
+### Slim::put()
+
+Use `Slim::put()` to associate a callback function with a PUT request URI.
+
+	//For PHP 5 >= 5.3
+	Slim::put('/books/:id', function ($id) {
+		//Update book with id = $id
+	});
+
+	//For PHP 5 < 5.3
+	Slim::put('/books/:id', 'put_book');
+	function put_book($id) {
+		//Update book with id = $id
+	}
+
+In this example, a PUT request for "/books/1" will execute the associated function and update the book with the specified ID.
+
+Unfortunately, modern browsers do not provide native support for PUT requests. To work around this limitation, ensure your HTML form's method is "post", then add a method override parameter to your HTML form like this:
+
+	<form action="/books/1" method="post">
+		... other form fields here...
+		<input type="hidden" name="_METHOD" value="PUT"/>
+		<input type="submit" value="Update Book"/>
+	</form>
+
+### Slim::delete()
+
+Use `Slim::delete()` to associate a callback function with a DELETE request URI.
+
+	//For PHP 5 >= 5.3
+	Slim::delete('/books/:id', function ($id) {
+		//Delete book with id = $id
+	});
+
+	//For PHP 5 < 5.3
+	Slim::delete('/books/:id', 'delete_book');
+	function delete_book($id) {
+		//Delete book with id = $id
+	}
+
+In this example, a DELETE request for "/books/1" will execute the associated function and delete the book with the specified ID.
+
+Unfortunately, modern browsers do not provide native support for DELETE requests. To work around this limitation, ensure your HTML form's method is "post", then add a method override parameter to your HTML form like this:
+
+	<form action="/books/1" method="post">
+		... other form fields here...
+		<input type="hidden" name="_METHOD" value="DELETE"/>
+		<input type="submit" value="Delete Book"/>
+	</form>
+
+### Slim::notFound()
+
+It is an inevitability that someone will request a page that does not exist. This method let's you define a callback function to run if the current request does not have a matching route.
+
+	//For PHP 5 >= 5.3
+	Slim::notFound(function () {
+		echo 'Oops! Page not found.';
+	});
+
+	//For PHP 5 < 5.3
+	Slim::notFound('custom_not_found_callback');
+	function custom_not_found_callback() {
+		echo 'Oops! Page not found.';
+	}
+	
+[Back to Top](#slim-toc)
