@@ -160,3 +160,24 @@ It is an inevitability that someone will request a page that does not exist. Thi
 	}
 	
 [Back to Top](#slim-toc)
+
+<h2 id="route-params">Route Parameters</h2>
+
+As you may have noticed above, you can embed parameters into your routes. In this example, I have two parameters in my route, ":one" and ":two".
+
+	//For PHP 5 >= 5.3
+	Slim::get('/books/:one/:two', function ($one, $two) {
+		echo "The first paramter is " . $one;
+		echo "The second parameter is " . $two;
+	});
+
+	//For PHP 5 < 5.3
+	Slim::get('/books/:one/:two', 'callback_name');
+	function callback_name($one, $two) {
+		echo "The first paramter is " . $one;
+		echo "The second parameter is " . $two;
+	}
+
+To create a URL parameter, simple prepend ":" to the parameter name in the route pattern. When the route is matched to the current request, the values for each route parameter are passed into the associated callback function, in order of appearance.
+
+[Back to Top](#slim-toc)
