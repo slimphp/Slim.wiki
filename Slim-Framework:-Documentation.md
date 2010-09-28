@@ -40,3 +40,17 @@ The first thing you must do is `require()` Slim into your bootstrap file. If you
 	require('slim/Slim.php');
 	
 [Back to Top](#slim-toc)
+
+<h2 id="init">Initialize Slim</h3>
+	
+After you require Slim, you need to initialize Slim. Initializing Slim instantiates a new Slim app behind the scenes. To initialize Slim:
+
+	Slim::init();
+
+If you will use a [custom View](#views) to render templates, you can set your custom View and initialize Slim at the same time. Let's pretend I have a custom View class called **TwigView**. I would pass the name of my custom View, "TwigView", into the `Slim::init()` method like this:
+
+	Slim::init('TwigView');
+
+It is important that you only initialize Slim once.
+
+[Back to Top](#slim-toc)
