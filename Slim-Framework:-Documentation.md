@@ -228,3 +228,49 @@ As described in the Named Routes section above, this helper method lets you dyna
 To use this helper method, you must first assign a name to a route. Next, call the router's `urlFor` helper method. The first parameter is the name of the route, and the second parameter is an associative array used to replace the route's URL parameters with actual values.
 
 [Back to Top](#slim-toc)
+
+<h2 id="request">The Request Object</h2>
+
+A Slim application has a Request object that provides details about the current HTTP request. This Request object determines how your Slim application will run: it provides the HTTP request method and the HTTP request URI among other things. To access the Request object, you can call:
+	
+	$request = Slim::request();
+	
+<p class="note">
+	<strong>NOTE</strong>
+	You will typically use the Request object inside a Route's 
+	callback function.
+</p>
+
+### Request Params
+
+An HTTP request may have associated parameters (not to be confused with Route parameters above). To access the request parameters, you can call the Request object like this:
+
+	//GET parameter
+	$paramValue = Slim::request()->get('paramName');
+
+	//POST parameter
+	$paramValue = Slim::request()->post('paramName');
+
+	//PUT parameter
+	$paramValue = Slim::request()->put('paramName');
+
+If a parameter does not exist, each method above will return <code>NULL</code> rather than throwing an error. You can also call each function above *without* a parameter name to get an array of all parameters.
+
+	$allGetParams = Slim::request()->get();
+	$allPostParams = Slim::request()->post();
+	$allPutParams = Slim::request()->put();
+
+### Request Attributes
+
+The Request object can tell you more about the HTTP request.
+
+	//Get the request URI
+	$uri = Slim::request()->resource;
+
+	//Get the request method: GET, POST, PUT, or DELETE
+	$method = Slim::request()->method;
+
+	//Is this an AJAX request?
+	$isAjax = Slim::request()->isAjax;
+	
+[Back to Top](#slim-toc)
