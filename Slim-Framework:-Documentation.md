@@ -274,3 +274,62 @@ The Request object can tell you more about the HTTP request.
 	$isAjax = Slim::request()->isAjax;
 	
 [Back to Top](#slim-toc)
+
+<h2 id="response">The Response Object</h2>
+
+A Slim application also has a Response object that will ultimately be returned to the client after your application runs. The Response object contains three important features: the **HTTP status code** (ie. 200 OK), the **response headers** (ie. Content-Length), and the **response body**. Just as you access the Request object, you can also access the Response object:
+
+	$response = Slim::response();
+
+### Response Status
+
+Change the Response status to change the type of response sent to the client. If you never touch the Response object, and if your code runs without issue, then the Response status will default to `200`. If the Slim app cannot find a route to match the current request, the Response status will be `404`. Or you can manually set the Response status with:
+
+	Slim::response()->status(200);
+
+Pass in the numeric [HTTP status code](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) as a parameter. If you want to retrieve the current Response status, you can call the same method without passing in a parameter.
+
+<p class="note">
+	<strong>NOTE</strong>
+	Normally, you won't manually set the Response status. There are 
+	other helper methods that will do this for you, such as
+	`Slim::error()` (See [Error Handling](#errors)</a>).
+</p>
+
+### Response Headers
+
+You can also add custom headers to the Response object:
+
+	Slim::response()->header('Content-Length', '200');
+
+If you want to retrieve a header, you can call:
+
+	$length = Slim::response()->header('Content-Length');
+
+Or if you want an array of all Response object headers:
+
+	Slim::response()->headers();
+
+The Response headers are, for the most part, set automatically requiring no effort on your part. But just know that you **can** customize the Response object headers if you need to.
+
+### Response Body
+
+Anything you `echo()` within a Route callback function will be appended to the Response body. It's that simple. If you need to manipulate the Response body in [custom Middleware](#callbacks), you can call:
+
+	//Append the Response body
+	Slim::response()->write('More body content');
+
+	//Overwrite the Response body
+	Slim::response()->body('New body content');
+
+### Response Cookies
+
+Setting Response cookies is simple and uses the same signature as PHP's `setcookie()` function.
+
+	//Set a cookie
+	Slim::response()->setCookie($name, $value, $expires, $path, $domain, $secure, $httpOnly);
+
+	//Or, remove a cookie
+	Slim::response()->deleteCookie($name);
+
+[Back to Top](#slim-toc)
