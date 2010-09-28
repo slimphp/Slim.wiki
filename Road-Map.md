@@ -16,7 +16,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 ## Phase 1
 
-* Write initial unit test coverage for primary Slim classes
+* <del>Write initial unit test coverage for primary Slim classes</del> <ins>Done for now. The Slim, Request, and Response classes are still in flux. I will gradually achieve 100% coverage soon as these classes become stable</ins>
 * Write Slim class loader
 * Establish Slim version numbering system
 * <del>Migrate Slim documentation to the GitHub Wiki</del>
