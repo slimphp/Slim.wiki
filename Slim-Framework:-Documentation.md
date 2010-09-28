@@ -181,3 +181,15 @@ As you may have noticed above, you can embed parameters into your routes. In thi
 To create a URL parameter, simple prepend ":" to the parameter name in the route pattern. When the route is matched to the current request, the values for each route parameter are passed into the associated callback function, in order of appearance.
 
 [Back to Top](#slim-toc)
+
+<h2 id="route-conditions">Route Conditions</h2>
+
+Slim lets you assign conditions to route parameters. If the specified conditions are not met, the route is not run. For example, if you needed a route whose second segment must be a valid 4-digit year, you could enforce this condition like this:
+
+	Slim::get('/archive/:year', function ($year) {
+		echo "You are viewing archives from $year";
+	})->conditions(array('year' => '(19|20)\d\d'));
+
+You only need to call the <code>conditions</code> method passing in an associative array whose keys match any of the route's parameters, and whose values are regular expressions.
+
+[Back to Top](#slim-toc)
