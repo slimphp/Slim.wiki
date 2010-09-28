@@ -41,7 +41,7 @@ The first thing you must do is `require()` Slim into your bootstrap file. If you
 	
 [Back to Top](#slim-toc)
 
-<h2 id="init">Initialize Slim</h3>
+<h2 id="init">Initialize Slim</h2>
 	
 After you require Slim, you need to initialize Slim. Initializing Slim instantiates a new Slim app behind the scenes. To initialize Slim:
 
