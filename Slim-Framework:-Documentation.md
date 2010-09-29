@@ -436,6 +436,10 @@ This method will override the current Response body and Response status code, an
 	);
 	Slim::stop();
 
+### Throwing Exceptions
+
+If your Slim application throws a non-Fatal exception, that exception will be caught, the Response body will be the Exception message, and the Response status code will be 500. The Response will be sent to the client immediately after the Exception is caught.
+
 ### Slim::stop()
 
 This method does what it says. It immediately stops the Slim application and sends the response as-is to the client. No ifs, ands, or buts.
