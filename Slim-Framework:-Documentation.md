@@ -417,23 +417,17 @@ To use your custom View, you must `require` the custom View class before you ini
 
 Let's face it: sometimes things go wrong. But it is important that you intercept errors and respond to them appropriately. Slim provides several helper methods to help you respond to errors.
 
-### Slim::error()
+### Slim::raise()
 
-The most common method you will use to respond to errors is `Slim::error()`. This method accepts two parameters: the Response status code and the Response body — both parameters are optional (the status defaults to 500 and the body to an empty string).
+The most common method you will use to respond to errors is `Slim::raise()`. This method accepts two parameters: a message and a Response status code — the message is required and the status defaults to 500.
 
 	//Send a default 500 error response
-	Slim::error();
+	Slim::raise('Something went wrong');
 
 	//Send a 403 Forbidden response
-	Slim::error(403);
+	Slim::raise('You are forbidden', 403);
 
-	//Send a 403 Forbidden response, with a stern message
-	Slim::error(403, 'Permission DENIED');
-
-This method will immediately stop the Slim application and return the error response to the client.
-
-If you would like to render a nice template to display error messages,
-you can always call:
+This method will override the current Response body and Response status code, and then immediately send the new Response to the client. If you would like to render a nice template to display error messages, you can instead call:
 
 	Slim::render(
 		'errorTemplate.php',
