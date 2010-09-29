@@ -30,8 +30,6 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 * Instantiate default View in Slim::__construct so we can set individual View data before calling Slim::render().
 * Improve Slim cookie management (send cookies with Response, not when set)
 * Improve error reporting and exception handling. Add try/catch block to Slim::run() to catch exceptions and return 500 response.
-* Filter GET and POST parameters automatically... see filter_input()
-* Add 
 * Write example custom View classes for Twig, Smarty, Mustache, etc.
 
 ## Phase 3
