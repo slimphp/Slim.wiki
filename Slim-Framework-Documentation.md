@@ -423,15 +423,15 @@ Let's face it: sometimes things go wrong. But it is important that you intercept
 
 ### Slim::raise()
 
-The most common method you will use to respond to errors is `Slim::raise()`. This method accepts two parameters: a message and a Response status code — the message is required and the status defaults to 500.
+The most common method you will use to respond to errors is `Slim::raise()`. This method accepts two parameters: the HTTP status code and an optional message.
 
 	//Send a default 500 error response
-	Slim::raise('Something went wrong');
+	Slim::raise(500);
 
 	//Send a 403 Forbidden response
-	Slim::raise('You are forbidden', 403);
+	Slim::raise(403, 'You shall not pass');
 
-This method will override the current Response body and Response status code, and then immediately send the new Response to the client. If you would like to render a nice template to display error messages, you should instead call:
+This method will override the current Response body and Response status code, and then immediately send the new Response to the client. If you would like to render a template to display error messages, you should instead call:
 
 	Slim::render(
 		'errorTemplate.php',
