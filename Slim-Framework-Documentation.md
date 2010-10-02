@@ -436,9 +436,9 @@ To use your custom View, you must `require` the custom View class before you ini
 
 <h2 id="view-data">Setting View Data</h2>
 
-To pass data into a View for use in your templates, use the `Slim::view()->data()` method. This method accepts an associative array as it's first and only parameters. The array keys represent the template variable names, and the array values are the template variable values.
+To pass data into a View for use in your templates, use the `Slim::view()->data()` method. This method accepts an associative array as it's first and only parameter. The array keys are the template variable names, and the array values are the template variable values.
 
-This method will not overwrite previously set data. Instead, it will merge the new data with any existing data. This way you can set data (ie. the current user object or logged in status) in a *before callback* and set route-specific data in the appropriate route callback.
+This method will not overwrite previously set data. Instead, it will merge the new data with existing data. This way you can set data (ie. the current user object or logged in status) in a *before callback* and set route-specific data in the appropriate route callback.
 
 	Slim::before(function () {
 		Slim::view()->data('loggedIn' => true);
@@ -475,7 +475,7 @@ This method will override the current Response body and Response status code, an
 
 ### Errors and Exceptions
 
-If your Slim application throws an exception or triggers an error, an nice error page will be displayed with details about the exception or error including the error message, the file path, the line number, and a stack trace if available.
+If your Slim application throws an exception or triggers an error, a nice error page will be displayed with details about the exception or error including the error message, the file path, the line number, and a stack trace if available.
 
 ### Slim::stop()
 
