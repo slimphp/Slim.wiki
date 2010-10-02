@@ -369,7 +369,7 @@ Anything you `echo()` within a Route callback function will be appended to the R
 	//Overwrite the Response body
 	Slim::response()->body('New body content');
 
-<h2 id="sessions>Sessions</h2>
+<h2 id="sessions">Sessions</h2>
 
 Slim lets you store persistent session variables that will be accessible across multiple HTTP requests with `Slim::session()`. Session variables will remain available until the variable expires or is cleared. Slim's session implementation is built on top of browser cookies; therefore, each session variable's value may not be larger then 4KB in size.
 
