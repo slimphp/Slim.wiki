@@ -214,18 +214,13 @@ You may now generate URLs for this route using the Router::urlFor helper method,
 
 As described in the Named Routes section above, this helper method lets you dynamically create URLs for a named route so that, were a route pattern to change, your URLs would update automatically without breaking your application. This example demonstrates how to generate URLs for the named route above:
 
-	$url = Slim::router()->urlFor(
+	$url = Slim::urlFor(
 		'hello',
 		array('name' => 'Josh')
 	);
 	//$url == '/hello/Josh'
-	
-<p class="note">
-	<strong>NOTE</strong>
-	To access the Slim router, call <code>Slim::router()</code>
-</p>
 
-To use this helper method, you must first assign a name to a route. Next, call the router's `urlFor` helper method. The first parameter is the name of the route, and the second parameter is an associative array used to replace the route's URL parameters with actual values.
+To use this helper method, you must first assign a name to a route. Next, call `Slim::urlFor()`. The first parameter is the name of the route, and the second parameter is an associative array used to replace the route's URL parameters with actual values.
 
 [Back to Top](#slim-toc)
 
