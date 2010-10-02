@@ -381,7 +381,7 @@ Anything you `echo()` within a Route callback function will be appended to the R
 
 Slim lets you store persistent session variables that will be accessible across multiple HTTP requests with `Slim::session()`. Session variables will remain available until the variable expires or is cleared. Slim's session implementation is built on top of browser cookies; therefore, each session variable's value may not be larger then 4KB in size.
 
-`Slim::session()` acts as both a getter and a setter. If you invoke `Slim::session()` and specify only the first parameter, this will return the value of the cookie with the specified name, or NULL if said cookie does not exist. If you invoke `Slim::method()` with two or more parameters, this method will create a new Cookie with the given name, value, and other options. If a Cookie with the same name already exists, that cookie will be overwritten when the Response is sent to the client.
+`Slim::session()` acts as both a getter and a setter. If you invoke `Slim::session()` and specify only the first parameter, this will return the value of the cookie with the specified name, or NULL if said cookie does not exist. If you invoke `Slim::session()` with two or more parameters, this method will create a new Cookie with the given name, value, and other options. If a Cookie with the same name already exists, that cookie will be overwritten when the Response is sent to the client.
 
 To "delete" a Session variable, create a new Session variable with the same
 name and set its value to FALSE, NULL, or an empty string. Here are some examples of Slim session variables.
