@@ -10,6 +10,7 @@
     * [Named Routes](#named-routes)
     * [URL Helper](#url-helper)
     * [Passing](#route-passing)
+    * [Custom 404 Page](#route-404)
 * [The Request Object](#request)
 * [The Response Object](#response)
 * [Views](#views)
@@ -145,23 +146,6 @@ Unfortunately, modern browsers do not provide native support for DELETE requests
 		<input type="submit" value="Delete Book"/>
 	</form>
 
-### Slim::notFound()
-
-It is an inevitability that someone will request a page that does not exist. This method let's you define a callback function to run if the current request does not have a matching route.
-
-	//For PHP 5 >= 5.3
-	Slim::notFound(function () {
-		echo 'Oops! Page not found.';
-	});
-
-	//For PHP 5 < 5.3
-	Slim::notFound('custom_not_found_callback');
-	function custom_not_found_callback() {
-		echo 'Oops! Page not found.';
-	}
-	
-[Back to Top](#slim-toc)
-
 <h2 id="route-params">Route Parameters</h2>
 
 As you may have noticed above, you can embed parameters into your routes. In this example, I have two parameters in my route, ":one" and ":two".
@@ -232,6 +216,39 @@ A route can tell the Slim application to continue to the next matching route wit
 	Slim::get('/foo', function () {
 		Slim::pass();
 	});
+
+<h2 id="custom-404">Custom 404 Page</h2>
+
+It is an inevitability that someone will request a page that does not exist. Slim lets you easily define a custom Not Found handler with `Slim::notFound()`. The Not Found handler will be invoked when a matching route is not found for the current HTTP request. **This method may be invoked in two different contexts.**
+
+### When defining the Not Found handler
+
+If you invoke `Slim::notFound()` and specify a callable object as its first parameter, this method will register the callable object as the Not Found handler. However, the registered handler will **not** be invoked.
+
+	//For PHP 5 >= 5.3
+	Slim::notFound(function () {
+		echo 'Oops! Page not found.';
+	});
+
+	//For PHP 5 < 5.3
+	Slim::notFound('custom_not_found_callback');
+	function custom_not_found_callback() {
+		echo 'Oops! Page not found.';
+	}
+
+### When invoking the Not Found callback
+
+If you invoke `Slim::notFound()` *without* any parameters, this method assumes you wish to *invoke* a previously registered Not Found handler.
+
+	Slim::get('/hello/:name', function ($name) {
+		if( $name === 'Waldo' ){
+			Slim::notFound();
+		} else {
+			echo "Hello, $name";
+		}
+	});
+	
+[Back to Top](#slim-toc)
 
 <h2 id="request">The Request Object</h2>
 
