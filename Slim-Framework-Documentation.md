@@ -441,7 +441,7 @@ To pass data into a View for use in your templates, use the `Slim::view()->data(
 This method will not overwrite previously set data. Instead, it will merge the new data with existing data. This way you can set data (ie. the current user object or logged in status) in a *before callback* and set route-specific data in the appropriate route callback.
 
 	Slim::before(function () {
-		Slim::view()->data('loggedIn' => true);
+		Slim::view()->data(array('loggedIn' => true));
 	});
 	Slim::get('/account', function () {
 		Slim::render('ordersTemplate.php', array('orders' => $orders));
