@@ -236,7 +236,7 @@ Or if you wish to issue a permanent redirect, you must specify the destination U
 		Slim::redirect('/users-list', 301);
 	});
 
-This method will automatically set the necessary HTTP Location header and status code.
+This method will automatically set the necessary HTTP Location header and status code and immediately send the redirect HTTP response to the client.
 
 <h2 id="custom-404">Custom 404 Page</h2>
 
