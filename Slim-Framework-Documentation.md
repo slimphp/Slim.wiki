@@ -227,13 +227,13 @@ If you invoke `Slim::notFound()` and specify a callable object as its first para
 
 	//For PHP 5 >= 5.3
 	Slim::notFound(function () {
-		echo 'Oops! Page not found.';
+		Slim::render('404.html');
 	});
 
 	//For PHP 5 < 5.3
 	Slim::notFound('custom_not_found_callback');
 	function custom_not_found_callback() {
-		echo 'Oops! Page not found.';
+		Slim::render('404.html');
 	}
 
 ### When invoking the Not Found callback
