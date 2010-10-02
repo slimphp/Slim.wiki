@@ -10,7 +10,7 @@
     * [Named Routes](#named-routes)
     * [URL Helper](#url-helper)
     * [Passing](#route-passing)
-    * [Custom 404 Page](#route-404)
+    * [Custom 404 Page](#custom-404)
 * [The Request Object](#request)
 * [The Response Object](#response)
 * [Views](#views)
