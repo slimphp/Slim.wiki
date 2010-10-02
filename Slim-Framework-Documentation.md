@@ -184,13 +184,13 @@ You only need to call the <code>conditions</code> method passing in an associati
 
 <h2 id="named-routes">Named Routes</h2>
 
-Slim also lets you assign a name to a route. Naming a route enables you to dynamically generate URLs using the Router::urlFor helper method. When you use the Router::urlFor helper method to create application URLs, you can freely change route patterns without breaking your application. Here is an example of a named route:
+Slim also lets you assign a name to a route. Naming a route enables you to dynamically generate URLs using the [Slim::urlFor](#url-helper) helper method. When you use the `Slim::urlFor` helper method to create application URLs, you can freely change route patterns without breaking your application. Here is an example of a named route:
 
 	Slim::get('/hello/:name', function ($name) {
 		echo "Hello, $name!";
 	})->name('hello');
 
-You may now generate URLs for this route using the Router::urlFor helper method, described next. If you need to assign a name and conditions to a route, you can chain your method calls like this:
+You may now generate URLs for this route using the `Slim::urlFor` helper method, described next. If you need to assign a name and conditions to a route, you can chain your method calls like this:
 
 	Slim::get('/hello/:name', function ($name) {
 		echo "Hello, $name!";
