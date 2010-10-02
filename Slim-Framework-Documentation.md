@@ -150,6 +150,8 @@ Unfortunately, modern browsers do not provide native support for DELETE requests
 		<input type="submit" value="Delete Book"/>
 	</form>
 
+[Back to Top](#slim-toc)
+
 <h2 id="route-params">Route Parameters</h2>
 
 As you may have noticed above, you can embed parameters into your routes. In this example, I have two parameters in my route, ":one" and ":two".
@@ -221,6 +223,8 @@ A route can tell the Slim application to continue to the next matching route wit
 		Slim::pass();
 	});
 
+[Back to Top](#slim-toc)
+
 <h2 id="redirects">Redirects</h2>
 
 It is easy to redirect the client to another URL with the `Slim::redirect()` method. To issue a temporary redirect, call `Slim::redirect()` and set the first method parameter to the destination URL:
@@ -238,6 +242,8 @@ Or if you wish to issue a permanent redirect, you must specify the destination U
 	});
 
 This method will automatically set the necessary HTTP Location header and status code and immediately send the redirect HTTP response to the client.
+
+[Back to Top](#slim-toc)
 
 <h2 id="custom-404">Custom 404 Page</h2>
 
@@ -369,6 +375,8 @@ Anything you `echo()` within a Route callback function will be appended to the R
 	//Overwrite the Response body
 	Slim::response()->body('New body content');
 
+[Back to Top](#slim-toc)
+
 <h2 id="sessions">Sessions</h2>
 
 Slim lets you store persistent session variables that will be accessible across multiple HTTP requests with `Slim::session()`. Session variables will remain available until the variable expires or is cleared. Slim's session implementation is built on top of browser cookies; therefore, each session variable's value may not be larger then 4KB in size.
@@ -388,6 +396,8 @@ name and set its value to FALSE, NULL, or an empty string. Here are some example
 
 	//Set a cookie value for a specific domain with HTTPS
 	Slim::session('name', 'value', time()+3600, '/', 'domain.com', true, true);
+
+[Back to Top](#slim-toc)
 
 <h2 id="views">Views</h2>
 
@@ -420,6 +430,8 @@ You can also set the Response status when you render a template:
 	);
 
 Slim's default View includes the requested template with `include()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful. Hence, custom Views…
+
+[Back to Top](#slim-toc)
 
 <h2 id="custom-views">Custom Views</h2>
 
@@ -465,6 +477,8 @@ To use your custom View, you must `require` the custom View class before you ini
 
 	//Pass the *name* of the custom View class
 	Slim::init('CustomView');
+
+[Back to Top](#slim-toc)
 
 <h2 id="view-data">Setting View Data</h2>
 
