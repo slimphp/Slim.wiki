@@ -13,7 +13,7 @@
     * [Custom 404 Page](#custom-404)
 * [The Request Object](#request)
 * [The Response Object](#response)
-* [Views](#views)]
+* [Views](#views)
     * [Custom Views](#custom-views)
     * [Setting View Data](#view-data)
 * [Before and After Callbacks](#callbacks)
