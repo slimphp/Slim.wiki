@@ -25,7 +25,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 * Add HTTP Caching (LastModified and ETag header support)
 * Write example custom View classes for Twig, Smarty, Mustache, etc.
-* <del>Improve Slim cookie management (send cookies with Response, not when set)</del><ins>See Slim::Session in the Docs</ins>
+* <del>Improve Slim cookie management (send cookies with Response, not when set)</del><ins>See [Slim::Session](http://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation#sessions) in the Docs</ins>
 * <del>Add redirect helper method... Slim::redirect( '/path' [, status] );</del>
 * <del>Add pass helper method... Slim::pass();</del>
 * <del>Add urlFor helper method... Slim::urlFor('route-name'); This is currently in the Router object, but will add to Slim as a helper to shorten necessary code.</del>
