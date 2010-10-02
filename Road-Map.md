@@ -40,3 +40,4 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 * Add mode-specific application-wide settings
 * Add user-agent condition to Routes
 * Add application-wide route conditions
+* Add encrypted Cookie/Session vars using application-wide salt.
