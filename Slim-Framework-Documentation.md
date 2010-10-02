@@ -9,6 +9,7 @@
     * [Route Conditions](#route-conditions)
     * [Named Routes](#named-routes)
     * [URL Helper](#url-helper)
+    * [Passing](#route-passing)
 * [The Request Object](#request)
 * [The Response Object](#response)
 * [Views](#views)
@@ -223,6 +224,14 @@ As described in the Named Routes section above, this helper method lets you dyna
 To use this helper method, you must first assign a name to a route. Next, call `Slim::urlFor()`. The first parameter is the name of the route, and the second parameter is an associative array used to replace the route's URL parameters with actual values.
 
 [Back to Top](#slim-toc)
+
+<h2 id="route-passing">Passing</h2>
+
+A route can tell the Slim application to continue to the next matching route with `Slim::pass()`. When this method is invoked, the Slim application will immediately stop processing the current route and invoke the next matching route. If no subsequent matching route is found, a 404 Not Found response is sent to the client. Here is an example:
+
+	Slim::get('/foo', function () {
+		Slim::pass();
+	});
 
 <h2 id="request">The Request Object</h2>
 
