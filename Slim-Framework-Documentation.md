@@ -431,18 +431,17 @@ The most common method you will use to respond to errors is `Slim::raise()`. Thi
 	//Send a 403 Forbidden response
 	Slim::raise('You are forbidden', 403);
 
-This method will override the current Response body and Response status code, and then immediately send the new Response to the client. If you would like to render a nice template to display error messages, you can instead call:
+This method will override the current Response body and Response status code, and then immediately send the new Response to the client. If you would like to render a nice template to display error messages, you should instead call:
 
 	Slim::render(
 		'errorTemplate.php',
 		array( 'error' => 'Permission Denied'),
 		403
 	);
-	Slim::stop();
 
-### Throwing Exceptions
+### Errors and Exceptions
 
-If your Slim application throws a non-Fatal exception, that exception will be caught, the Response body will be the Exception message, and the Response status code will be 500. The Response will be sent to the client immediately after the Exception is caught.
+If your Slim application throws an exception or triggers an error, an nice error page will be displayed with details about the exception or error including the error message, the file path, the line number, and a stack trace if available.
 
 ### Slim::stop()
 
