@@ -287,6 +287,10 @@ A Slim application has a Request object that provides details about the current 
 
 An HTTP request may have associated parameters (not to be confused with Route parameters above). To access the request parameters, you can call the Request object like this:
 
+	$paramValue = Slim::request()->params('paramName');
+
+This method will first search PUT parameters, then POST parameters, then GET parameters. If no parameter is found, `NULL` is returned. If you only wish to search for a specific type of parameter, you can use these methods instead:
+
 	//GET parameter
 	$paramValue = Slim::request()->get('paramName');
 
@@ -296,7 +300,7 @@ An HTTP request may have associated parameters (not to be confused with Route pa
 	//PUT parameter
 	$paramValue = Slim::request()->put('paramName');
 
-If a parameter does not exist, each method above will return <code>NULL</code> rather than throwing an error. You can also call each function above *without* a parameter name to get an array of all parameters.
+If a parameter does not exist, each method above will return `NULL` rather than throwing an error. You can also call each function above *without* a parameter name to get an array of all parameters.
 
 	$allGetParams = Slim::request()->get();
 	$allPostParams = Slim::request()->post();
