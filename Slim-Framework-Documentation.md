@@ -13,7 +13,9 @@
     * [Custom 404 Page](#custom-404)
 * [The Request Object](#request)
 * [The Response Object](#response)
-* [Views](#views)
+* [Views](#views)]
+    * [Custom Views](#custom-views)
+    * [Setting View Data](#view-data)
 * [Before and After Callbacks](#callbacks)
 * [Error Handling](#errors)
 
@@ -387,7 +389,7 @@ You can also set the Response status when you render a template:
 
 Slim's default View includes the requested template with `include()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful. Hence, custom Views…
 
-### Custom Views
+<h2 id="custom-views">Custom Views</h2>
 
 A custom View is a PHP class that extends `View` and implements one method — `render()`. The custom View's  render method is passed the name of the template as its one and only function parameter.
 
@@ -431,6 +433,21 @@ To use your custom View, you must `require` the custom View class before you ini
 
 	//Pass the *name* of the custom View class
 	Slim::init('CustomView');
+
+<h2 id="view-data">Setting View Data</h2>
+
+To pass data into a View for use in your templates, use the `Slim::view()->data()` method. This method accepts an associative array as it's first and only parameters. The array keys represent the template variable names, and the array values are the template variable values.
+
+This method will not overwrite previously set data. Instead, it will merge the new data with any existing data. This way you can set data (ie. the current user object or logged in status) in a *before callback* and set route-specific data in the appropriate route callback.
+
+	Slim::before(function () {
+		Slim::view()->data('loggedIn' => true);
+	});
+	Slim::get('/account', function () {
+		Slim::render('ordersTemplate.php', array('orders' => $orders));
+	});
+
+In this example, your `ordersTemplate.php` template will have access to both `loggedIn` and `orders` variables.
 	
 [Back to Top](#slim-toc)
 
