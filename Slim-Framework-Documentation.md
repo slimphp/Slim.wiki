@@ -224,14 +224,14 @@ A route can tell the Slim application to continue to the next matching route wit
 
 It is easy to redirect the client to another URL with the `Slim::redirect()` method. To issue a temporary redirect, call `Slim::redirect()` and set the first method parameter to the destination URL:
 
-	Slim::post('users', function () {
+	Slim::post('/users', function () {
 		//Create new user here
 		Slim::redirect('/users-list');
 	});
 	
 Or if you wish to issue a permanent redirect, you must specify the destination URL as the first parameter and the HTTP status code as the second parameter:
 
-	Slim::post('users', function () {
+	Slim::post('/users', function () {
 		//Create new user here
 		Slim::redirect('/users-list', 301);
 	});
