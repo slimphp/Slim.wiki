@@ -18,14 +18,14 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 * <del>Write initial unit test coverage for primary Slim classes</del> <ins>Done for now. The Slim, Request, and Response classes are still in flux. I will gradually achieve 100% coverage soon as these classes become stable</ins>
 * <del>Write Slim class loader</del>
-* <del>Establish Slim version numbering system</del> <ins>Slim will be considered "alpha" software until Phase 1, Phase 2, and Phase 3 are complete. When all three Phases are complete, Slim will be considered "stable" and at that point I will label Slim as "1.0". Rest assured, it will not take that long to reach 1.0 status. Phase 1 is nearly complete and I will start Phase 2 tomorrow evening.
+* <del>Establish Slim version numbering system</del> <ins>Slim will be considered "alpha" software until Phase 1, Phase 2, and Phase 3 are complete. When all three Phases are complete, Slim will be considered "stable" and at that point I will label Slim as "1.0". Rest assured, it will not take that long to reach 1.0 status.
 * <del>Migrate Slim documentation to the GitHub Wiki</del>
 
 ## Phase 2
 
 * Add HTTP Caching (LastModified and ETag header support)
 * Write example custom View classes for Twig, Smarty, Mustache, etc.
-* Improve Slim cookie management (send cookies with Response, not when set)
+* <del>Improve Slim cookie management (send cookies with Response, not when set)</del><ins>See Slim::Session in the Docs</ins>
 * <del>Add redirect helper method... Slim::redirect( '/path' [, status] );</del>
 * <del>Add pass helper method... Slim::pass();</del>
 * <del>Add urlFor helper method... Slim::urlFor('route-name'); This is currently in the Router object, but will add to Slim as a helper to shorten necessary code.</del>
