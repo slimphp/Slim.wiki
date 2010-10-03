@@ -14,6 +14,9 @@
     * [Custom 404 Page](#custom-404)
 * [The Request Object](#request)
 * [The Response Object](#response)
+* [HTTP Caching](#caching)
+    * [ETag](#caching-etag)
+    * [LastModified](#caching-last-modified)
 * [Sessions](#sessions)
 * [Views](#views)
     * [Custom Views](#custom-views)
@@ -376,6 +379,34 @@ Anything you `echo()` within a Route callback function will be appended to the R
 	Slim::response()->body('New body content');
 
 [Back to Top](#slim-toc)
+
+<h2 id="caching">HTTP Caching</h2>
+
+Slim provides built-in support for HTTP caching. It is very simple to cache a resource using `Slim::etag()` or `Slim::lastModified()`. It is best to use one of these methods per route &mdash; not both. Both of these methods will instruct the browser client to cache the resource client-side. More details for each method are below. It is **important** that you call `Slim::etag()` or `Slim::lastModified()` in your route callback before any other code so that Slim can avoid unnecessary processing.
+
+<h3 id="caching-etag">ETag HTTP Caching</h3>
+
+Slim provides built-in support for HTTP caching using ETags. An ETag is a unique identifier for a resource URL. When an ETag header is set with `Slim::etag()`, the browser client will send an `If-None-Match` header with each subsequent request for the same URL. If the ETag you define for the resource URL matches the `If-None-Match` request header, Slim will return a `304 Not Modified` response which will prompt the browser client to use its cache; this also prevents Slim from serving the entire markup for the resource URL saving bandwidth and response times.
+
+Setting an ETag with Slim is very simple. You only need to call `Slim::etag()` in your route callback, passing in a unique ID as the first and only argument.
+
+	Slim::get('/foo', function (){
+		Slim::etag('unique-id');
+		echo "This will be cached after the initial request!";
+	});
+
+That's it. You only need to make sure the unique ETag ID is unique for the given route/resource.
+
+<h3 id="caching-last-modified">LastModified HTTP Caching</h3>
+
+Slim provides built-in support for HTTP caching using resource's last modified date. When you specify a last modified date, Slim tells the browser client the last date and time the current resource was modified. The browser client will then send a `If-Modified-Since` header with each subsequent request for the given resource URL. If the last modification date you specify matches the `If-Modified-Since` request header, Slim will return a `304 Not Modified` response which will prompt the browser client to use its cache; this also prevents Slim from serving the entire markup for the resource URL saving bandwidth and response times.
+
+Setting a last modified with Slim is very simple. You only need to call `Slim::lastModified()` in your route callback passing in a UNIX timestamp that represents the last modification date for the given route/resource.
+
+	Slim::get('/foo', function (){
+		Slim::lastModified(1286139652);
+		echo "This will be cached after the initial request!";
+	});
 
 <h2 id="sessions">Sessions</h2>
 
