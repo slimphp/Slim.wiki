@@ -382,7 +382,7 @@ Anything you `echo()` within a Route callback function will be appended to the R
 
 <h2 id="caching">HTTP Caching</h2>
 
-Slim provides built-in support for HTTP caching. It is very simple to cache a resource using `Slim::etag()` or `Slim::lastModified()`. It is best to use one of these methods per route &mdash; not both. Both of these methods will instruct the browser client to cache the resource client-side. More details for each method are below. It is **important** that you call `Slim::etag()` or `Slim::lastModified()` in your route callback before any other code so that Slim can avoid unnecessary processing.
+Slim provides built-in support for HTTP caching. It is very simple to cache a resource using `Slim::etag()` or `Slim::lastModified()`. It is best to use one of these methods per route — not both. Both of these methods will instruct the browser client to cache the resource client-side. More details for each method are below. It is **important** that you call `Slim::etag()` or `Slim::lastModified()` in your route callback before any other code so that Slim can avoid unnecessary processing.
 
 <h3 id="caching-etag">ETag HTTP Caching</h3>
 
@@ -407,6 +407,8 @@ Setting a last modified with Slim is very simple. You only need to call `Slim::l
 		Slim::lastModified(1286139652);
 		echo "This will be cached after the initial request!";
 	});
+
+[Back to Top](#slim-toc)
 
 <h2 id="sessions">Sessions</h2>
 
