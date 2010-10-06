@@ -23,6 +23,7 @@
     * [Setting View Data](#view-data)
 * [Before and After Callbacks](#callbacks)
 * [Application Settings](#settings)
+* [Logging](#logging)
 * [Error Handling](#errors)
 
 <h2 id="overview">Overview</h2>
@@ -567,6 +568,34 @@ Slim sets several settings automatically when you initialize your Slim applicati
 	<dt>templates_dir</dt>
 	<dd>String. Absolute or relative path to the templates directory. This defines the root directory used by the View class to lookup template files. Default: <code>./templates</code>(relative to bootstrap.php).</dd>
 </dl>
+
+[Back to Top](#slim-toc)
+
+<h2 id="logging">Logging</h2>
+
+Slim supports logging *out of the box*. By default, logging is enabled. You can enable or disable Slim logging with:
+
+	//Enable logging
+	Slim::config('log', true);
+	
+	//Disable logging
+	Slim::config('log', false);
+	
+You should also specify the log files directory. Slim will write a unique log file per day into this directory. By default, Slim will write log files to `./logs` (relative to bootstrap.php).
+
+Slim will automatically log application errors and exceptions. You can also manually write to the log file with:
+
+	Slim::log('This is the log message', Slim::ERROR);
+
+The first argument is the log message (required), and the second argument is the type of log message (optional). Possible message types are:
+
+	Slim::ERROR
+	Slim::WARNING
+	Slim::NOTICE
+	
+As stated in the [Application Settings](#settings) section, you should always define your application settings *immediately* after initializing your Slim application.
+
+[Back to Top](#slim-toc)
 
 <h2 id="errors">Error Handling</h2>
 
