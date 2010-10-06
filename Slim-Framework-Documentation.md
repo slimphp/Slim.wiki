@@ -537,7 +537,7 @@ A Slim application can be customized with configuration settings using `Slim::co
 
 ### Define a setting
 
-	Slim::config('foo', 'bar')
+	Slim::config('foo', 'bar');
 
 If you need to define a lot of application settings, you can do so at once by passing an associative array, like this:
 
@@ -559,13 +559,13 @@ Slim sets several settings automatically when you intiialize your Slim applicati
 
 <dl>
 	<dt>log</dt>
-	<dd>Boolean. Should Slim enable application logging?</dd>
+	<dd>Boolean. Should Slim enable application logging? Default: `TRUE`.</dd>
 	<dt>log_dir</dt>
-	<dd>String. Absolute or relative path to the log files directory.</dd>
+	<dd>String. Absolute or relative path to the log files directory. Default: `./logs` (relative to bootstrap.php)</dd>
 	<dt>debug</dt>
-	<dd>Boolean. Should Slim display detailed errors screens for debugging? If `FALSE`, Slim will instead invoke your custom Error handler if available to display a visitor-friendly error screen.</dd>
+	<dd>Boolean. Should Slim display detailed errors screens for debugging? If `FALSE`, Slim will instead invoke your custom Error handler if available to display a visitor-friendly error screen. Default: `TRUE`.</dd>
 	<dt>templates_dir</dt>
-	<dd>String. Absolute or relative path to the tempaltes directory. This defines the root directory used by the View class to lookup template files.</dd>
+	<dd>String. Absolute or relative path to the tempaltes directory. This defines the root directory used by the View class to lookup template files. Default: `./templates` (relative to bootstrap.php).</dd>
 </dl>
 
 <h2 id="errors">Error Handling</h2>
