@@ -569,6 +569,8 @@ Slim sets several settings automatically when you initialize your Slim applicati
 	<dd>String. Absolute or relative path to the templates directory. This defines the root directory used by the View class to lookup template files. Default: <code>./templates</code>(relative to bootstrap.php).</dd>
 </dl>
 
+**It is important that you define your application settings immediately after you initialize the Slim application**
+
 [Back to Top](#slim-toc)
 
 <h2 id="logging">Logging</h2>
