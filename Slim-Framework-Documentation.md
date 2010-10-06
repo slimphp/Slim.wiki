@@ -12,6 +12,7 @@
     * [Passing](#route-passing)
     * [Redirects](#redirects)
     * [Custom 404 Page](#custom-404)
+    * [Custom Error Page](#error-handler)
 * [The Request Object](#request)
 * [The Response Object](#response)
 * [HTTP Caching](#caching)
@@ -633,7 +634,7 @@ This method will override the current Response body and Response status code, an
 		403
 	);
 
-### Slim::error()
+<h3 id="error-handler">Slim::error()</h3>
 
 This method allows you to specify a custom error handler that will be invoked when an error or exception occurs and debugging is disabled (if debugging is enabled, a developer-oriented error message will appear instead). This handler should ideally render a visitor-friendly page that explains an error occurred. Similar to `Slim::notFound()`, this method acts as both a getter and a setter.
 
