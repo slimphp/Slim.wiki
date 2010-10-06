@@ -623,10 +623,39 @@ This method will override the current Response body and Response status code, an
 		403
 	);
 
-### Errors and Exceptions
+### Slim::error()
 
-If your Slim application throws an exception or triggers an error, a nice error page will be displayed with details about the exception or error including the error message, the file path, the line number, and a stack trace if available.
+This method allows you to specify a custom error handler that will be invoked when an error or exception occurs and debugging is disabled (if debugging is enabled, a developer-oriented error message will appear instead). This handler should ideally render a visitor-friendly page that explains an error occurred. Similar to `Slim::notFound()`, this method acts as both a getter and a setter.
 
+#### Setting the Error handler
+
+	//PHP 5 >= 5.3
+	Slim::error(function () {
+		Slim::render('error.php');
+	});
+	
+	//PHP 5 < 5.3
+	Slim::error('custom_error_handler');
+	function custom_error_handler(){
+		Slim::render('error.php');
+	}
+	
+#### Invoking the Error handler
+
+Slim will automatically invoke your error handler if an error or exception occurs and debugging is disabled. You can also directly invoke this method yourself by calling `Slim::error()` directly in your code.
+
+### Debugging
+
+Using `Slim::config()`, you can enable or disable application debugging like this:
+
+	//Enable debugging (on by default)
+	Slim::config('debug', true);
+
+	//Disable debugging
+	Slim::config('debug', false);
+
+If debugging is enabled, a detailed error screen will appear with the error message, the affected file, the file line number, and a stack trace. If debugging is disabled, your custom Error handler will be invoked instead (see above).
+	
 ### Slim::stop()
 
 This method does what it says. It immediately stops the Slim application and sends the response as-is to the client. No ifs, ands, or buts.
