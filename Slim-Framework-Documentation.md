@@ -464,7 +464,17 @@ You can also set the Response status when you render a template:
 		404
 	);
 
-Slim's default View includes the requested template with `include()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful. Hence, custom Views…
+Slim's default View includes the requested template with `include()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful.
+
+### Templates Directory
+
+By default, the built-in View class and all custom View classes will look for template files in the `./templates` directory, relative to the bootstrap.php file. You can easily change the templates directory by setting the application templates setting with:
+
+	Slim::config('templates_dir', '/path/to/templates');
+	
+Be sure you specify your custom templates directory immediately after initializing your Slim application. This setting will be available in your View class by calling:
+
+	$this->templatesDirectory();
 
 [Back to Top](#slim-toc)
 
