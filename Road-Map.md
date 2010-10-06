@@ -1,6 +1,6 @@
 # Slim Framework RoadMap Working Draft
 *Created September 25, 2010*<br/>
-*Updated October 3, 2010*
+*Updated October 6, 2010*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future. Phase 1 will be completed first, followed by Phase 2 and Phase 3.
 
@@ -26,7 +26,6 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 ### Phase 2
 
-* Write example custom View classes for Twig, Smarty, Mustache, etc.
 * <del>Add HTTP Caching (LastModified and ETag header support)</del><ins>See [HTTP Caching](http://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation#caching)</ins>
 * <del>Improve Slim cookie management (send cookies with Response, not when set)</del><ins>See [Slim::Session](http://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation#sessions) in the Docs</ins>
 * <del>Add redirect helper method... Slim::redirect( '/path' [, status] );</del>
@@ -37,8 +36,9 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 ### Phase 3
 
-* Add Production and Development modes
-* Add mode-specific application-wide settings
+* Write example custom View classes for Twig, Smarty, Mustache, etc.
+* <del>Add Slim app settings</del>
+* <del>Add Slim app logging</del>
 
 ## Version 1.1
 
