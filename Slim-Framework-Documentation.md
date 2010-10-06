@@ -4,6 +4,7 @@
 
 * [Overview](#overview)
 * [Initialize Slim](#init)
+    * [Application Settings](#settings)
 * [RESTful Routes](#routes)
     * [Route Parameters](#route-params)
     * [Route Conditions](#route-conditions)
@@ -23,7 +24,6 @@
     * [Custom Views](#custom-views)
     * [Setting View Data](#view-data)
 * [Before and After Callbacks](#callbacks)
-* [Application Settings](#settings)
 * [Logging](#logging)
 * [Error Handling](#errors)
 
@@ -64,6 +64,47 @@ If you will use a [custom View](#views) to render templates, you can set your cu
 	Slim::init('TwigView');
 
 It is important that you only initialize Slim once.
+
+[Back to Top](#slim-toc)
+
+<h2 id="settings">Application Settings</h2>
+
+A Slim application can be customized with configuration settings using `Slim::config()`. For example, you can use `Slim::config()` to enable or disable logging, show or hide errors screens, and define your log and templates directories. Although there are several built-in Slim application settings (see below), you are free to define your own custom settings as you need.
+
+### Define a setting
+
+	Slim::config('foo', 'bar');
+
+If you need to define a lot of application settings, you can do so at once by passing an associative array, like this:
+
+	Slim::config(array(
+		'one' => 'A',
+		'two' => 'B',
+		'three' => 'C'
+	));
+	
+### Retrieve a Setting
+
+	$settingValue = Slim::config('foo'); //returns 'bar'
+	
+If the requested setting does not exist, `Slim::config()` returns `NULL` instead.
+
+### Built-in Settings
+
+Slim sets several settings automatically when you initialize your Slim application. These settings are:
+
+<dl>
+	<dt>log</dt>
+	<dd>Boolean. Should Slim enable application logging? Default: <code>TRUE</code>.</dd>
+	<dt>log_dir</dt>
+	<dd>String. Absolute or relative path to the log files directory. Default: <code>./logs</code> (relative to bootstrap.php)</dd>
+	<dt>debug</dt>
+	<dd>Boolean. Should Slim display detailed errors screens for debugging? If <code>FALSE</code>, Slim will instead invoke your custom Error handler if available to display a visitor-friendly error screen. Default: <code>TRUE</code>.</dd>
+	<dt>templates_dir</dt>
+	<dd>String. Absolute or relative path to the templates directory. This defines the root directory used by the View class to lookup template files. Default: <code>./templates</code>(relative to bootstrap.php).</dd>
+</dl>
+
+**It is important that you define your application settings immediately after you initialize the Slim application**
 
 [Back to Top](#slim-toc)
 
@@ -543,46 +584,7 @@ In this example, your `ordersTemplate.php` template will have access to both `lo
 	
 [Back to Top](#slim-toc)
 
-<h2 id="settings">Application Settings</h2>
 
-A Slim application can be customized with configuration settings using `Slim::config()`. For example, you can use `Slim::config()` to enable or disable logging, show or hide errors screens, and define your log and templates directories. Although there are several built-in Slim application settings (see below), you are free to define your own custom settings as you need.
-
-### Define a setting
-
-	Slim::config('foo', 'bar');
-
-If you need to define a lot of application settings, you can do so at once by passing an associative array, like this:
-
-	Slim::config(array(
-		'one' => 'A',
-		'two' => 'B',
-		'three' => 'C'
-	));
-	
-### Retrieve a Setting
-
-	$settingValue = Slim::config('foo'); //returns 'bar'
-	
-If the requested setting does not exist, `Slim::config()` returns `NULL` instead.
-
-### Built-in Settings
-
-Slim sets several settings automatically when you initialize your Slim application. These settings are:
-
-<dl>
-	<dt>log</dt>
-	<dd>Boolean. Should Slim enable application logging? Default: <code>TRUE</code>.</dd>
-	<dt>log_dir</dt>
-	<dd>String. Absolute or relative path to the log files directory. Default: <code>./logs</code> (relative to bootstrap.php)</dd>
-	<dt>debug</dt>
-	<dd>Boolean. Should Slim display detailed errors screens for debugging? If <code>FALSE</code>, Slim will instead invoke your custom Error handler if available to display a visitor-friendly error screen. Default: <code>TRUE</code>.</dd>
-	<dt>templates_dir</dt>
-	<dd>String. Absolute or relative path to the templates directory. This defines the root directory used by the View class to lookup template files. Default: <code>./templates</code>(relative to bootstrap.php).</dd>
-</dl>
-
-**It is important that you define your application settings immediately after you initialize the Slim application**
-
-[Back to Top](#slim-toc)
 
 <h2 id="logging">Logging</h2>
 
