@@ -581,7 +581,9 @@ Slim supports logging *out of the box*. By default, logging is enabled. You can 
 	//Disable logging
 	Slim::config('log', false);
 	
-You should also specify the log files directory. Slim will write a unique log file per day into this directory. By default, Slim will write log files to `./logs` (relative to bootstrap.php).
+You should also specify the log files directory. Slim will write a unique log file per day into this directory. By default, Slim will write log files to `./logs` (relative to bootstrap.php). You may define a custom log file directory with:
+
+	Slim::config('log_dir', '/path/to/log/directory');
 
 Slim will automatically log application errors and exceptions. You can also manually write to the log file with:
 
