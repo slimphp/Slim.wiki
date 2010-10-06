@@ -555,17 +555,17 @@ If the requested setting does not exist, `Slim::config()` returns `NULL` instead
 
 ### Built-in Settings
 
-Slim sets several settings automatically when you intiialize your Slim application. These settings are:
+Slim sets several settings automatically when you initialize your Slim application. These settings are:
 
 <dl>
 	<dt>log</dt>
-	<dd>Boolean. Should Slim enable application logging? Default: `TRUE`.</dd>
+	<dd>Boolean. Should Slim enable application logging? Default: <code>TRUE</code>.</dd>
 	<dt>log_dir</dt>
-	<dd>String. Absolute or relative path to the log files directory. Default: `./logs` (relative to bootstrap.php)</dd>
+	<dd>String. Absolute or relative path to the log files directory. Default: <code>./logs</code> (relative to bootstrap.php)</dd>
 	<dt>debug</dt>
-	<dd>Boolean. Should Slim display detailed errors screens for debugging? If `FALSE`, Slim will instead invoke your custom Error handler if available to display a visitor-friendly error screen. Default: `TRUE`.</dd>
+	<dd>Boolean. Should Slim display detailed errors screens for debugging? If <code>FALSE</code>, Slim will instead invoke your custom Error handler if available to display a visitor-friendly error screen. Default: <code>TRUE</code>.</dd>
 	<dt>templates_dir</dt>
-	<dd>String. Absolute or relative path to the templates directory. This defines the root directory used by the View class to lookup template files. Default: `./templates` (relative to bootstrap.php).</dd>
+	<dd>String. Absolute or relative path to the templates directory. This defines the root directory used by the View class to lookup template files. Default: <code>./templates</code>(relative to bootstrap.php).</dd>
 </dl>
 
 <h2 id="errors">Error Handling</h2>
