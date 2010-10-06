@@ -565,7 +565,7 @@ Slim sets several settings automatically when you intiialize your Slim applicati
 	<dt>debug</dt>
 	<dd>Boolean. Should Slim display detailed errors screens for debugging? If `FALSE`, Slim will instead invoke your custom Error handler if available to display a visitor-friendly error screen. Default: `TRUE`.</dd>
 	<dt>templates_dir</dt>
-	<dd>String. Absolute or relative path to the tempaltes directory. This defines the root directory used by the View class to lookup template files. Default: `./templates` (relative to bootstrap.php).</dd>
+	<dd>String. Absolute or relative path to the templates directory. This defines the root directory used by the View class to lookup template files. Default: `./templates` (relative to bootstrap.php).</dd>
 </dl>
 
 <h2 id="errors">Error Handling</h2>
