@@ -36,6 +36,7 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 ### Phase 3
 
+* Add "Contributing to Slim" Wiki page with expectations, style guidelines, etc.
 * Write example custom View classes for Twig, Smarty, Mustache, etc.
 * <del>Add Slim app settings</del>
 * <del>Add Slim app logging</del>
