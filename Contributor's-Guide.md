@@ -1,34 +1,47 @@
 # Contributor's Guide
 
-## Read the License
+## Table of Contents
+
+* [License](#slim-license)
+* [Road Map](#slim-roadmap)
+* [Issue Tracker](#slim-issue-tracker)
+* [Learn PHPUnit](#learn-phpunit)
+* [Learn PHPDoc](#learn-phpdoc)
+* [Slim Organization](#slim-organization)
+* [Contribute to Slim](#contribute-to-slim)
+    * [Code Documentation Guidelines](#slim-documentation-guidelines)
+    * [Code Testing Guidelines](#slim-testing-guidelines)
+    * [Code Style Guidlines](#slim-code-style-guidelines)
+
+<h2 id="slim-license">Read the License</h2>
 
 Slim is licensed under the MIT License. You can read the license [here](http://slim.joshlockhart.com/license.txt).
 
-## Read the RoadMap
+<h2 id="slim-roadmap">Read the RoadMap</h2>
 
 The GiHub Wiki contains the Slim Framework documentation and road map. Refer to the Road Map for a glimpse into Slim's short term and long term future. Road Map items in the near future will be added to the GitHub issue tracker.
 
 [Visit the GitHub Wiki](http://github.com/codeguy/Slim/wiki)
 
-## Report and work on issues in the Issue Tracker
+<h2 id="slim-issue-tracker">Report and work on issues in the Issue Tracker</h2>
 
 The GitHub issue tracker is the place to submit Slim Framework issues. This includes bugs, change requests, and feature requests. If your recommended changes are large enough, please open a new issue and post your proposal before writing and submitting code.
 
 [Visit the GitHub Issue Tracker](http://github.com/codeguy/Slim/issues)
 
-## Learn PHPUnit
+<h2 id="learn-phpunit">Learn PHPUnit</h2>
 
 Slim development is backed by PHPUnit testing. I use PHPUnit as the official testing framework. For your code to be accepted into the Slim master repository, it must be **tested** and covered by PHPUnit tests.
 
 [Learn more about PHPUnit](http://www.phpunit.de/)
 
-## Learn PHPDoc
+<h2 id="learn-phpdoc">Learn PHPDoc</h2>
 
 Slim development is also actively documented. I use PHPDocumentor as the official inline code documentation. For your code to be accepted into the Slim master repository, it must be well documented using PHPDoc comments. I intend for Slim to be very well documented so that anyone can open the source code and find a friendly, easy to read explanation for every class, method, and variable.
 
 [Learn more about PHPDocumentor](http://www.phpdoc.org/)
 
-## Slim Framework Organization
+<h2 id="slim-organization">Slim Framework Organization</h2>
 
 	www/
 		.htaccess
@@ -59,7 +72,7 @@ Slim's default View class uses PHP templates that reside in this directory. If y
 
 <p style="background: #FFF6BF; border: 1px solid #FFD324; padding: 5px 10px;"><strong>NOTE:</strong> If you use third-party libraries or code, you can place these files in a `lib/` or `vendor/` directory as you see fit.</p>
 
-## Contributing to Slim
+<h2 id="contribute-to-slim">Contributing to Slim</h2>
 
 If you are submitting code for inclusion in the Slim Framework master repository, ensure you follow these guidelines. Each of these guidelines is explained in more detail below.
 
