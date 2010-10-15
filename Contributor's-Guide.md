@@ -1,4 +1,4 @@
-<h1 id="slim-top">Contributor's Guide</h2>
+<h1 id="slim-top">Contributor's Guide</h1>
 
 ## Table of Contents
 
