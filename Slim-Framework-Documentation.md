@@ -10,6 +10,7 @@
     * [Route Conditions](#route-conditions)
     * [Named Routes](#named-routes)
     * [URL Helper](#url-helper)
+    * [Halting](#halting)
     * [Passing](#route-passing)
     * [Redirects](#redirects)
     * [Custom 404 Page](#custom-404)
@@ -618,15 +619,15 @@ As stated in the [Application Settings](#settings) section, you should always de
 
 Let's face it: sometimes things go wrong. But it is important that you intercept errors and respond to them appropriately. Slim provides several helper methods to help you respond to errors.
 
-### Slim::raise()
+<h3 id="halting">Slim::halt()</h3>
 
-The most common method you will use to respond to errors is `Slim::raise()`. This method accepts two parameters: the HTTP status code and an optional message.
+A common method used to respond to errors is `Slim::halt()`. This method accepts two parameters: the HTTP status code and an optional message.
 
 	//Send a default 500 error response
-	Slim::raise(500);
+	Slim::halt(500);
 
 	//Send a 403 Forbidden response
-	Slim::raise(403, 'You shall not pass');
+	Slim::halt(403, 'You shall not pass');
 
 This method will override the current Response body and Response status code, and then immediately send the new Response to the client. If you would like to render a template to display error messages, you should instead call:
 
@@ -635,6 +636,8 @@ This method will override the current Response body and Response status code, an
 		array( 'error' => 'Permission Denied'),
 		403
 	);
+
+`Slim::halt()` may send any type of Response to the client: informational, success, redirect, not found, client error, or server error.
 
 <h3 id="error-handler">Slim::error()</h3>
 
