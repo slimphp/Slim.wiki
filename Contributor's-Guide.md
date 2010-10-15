@@ -1,6 +1,6 @@
-<h1 id="slim-top">Contributor's Guide</h1>
+<h1>Contributor's Guide</h1>
 
-## Table of Contents
+<h2 id="slim-top">Table of Contents</h2>
 
 * [License](#slim-license)
 * [Road Map](#slim-roadmap)
