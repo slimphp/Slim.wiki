@@ -1,4 +1,4 @@
-# Slim Framework RoadMap Working Draft
+# Road Map
 *Created September 25, 2010*<br/>
 *Updated October 6, 2010*
 
