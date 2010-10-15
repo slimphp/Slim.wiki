@@ -1,4 +1,4 @@
-# Contributor's Guide
+<h1 id="slim-top">Contributor's Guide</h2>
 
 ## Table of Contents
 
@@ -17,11 +17,15 @@
 
 Slim is licensed under the MIT License. You can read the license [here](http://slim.joshlockhart.com/license.txt).
 
+[Back to Top](#slim-top)
+
 <h2 id="slim-roadmap">Read the RoadMap</h2>
 
 The GiHub Wiki contains the Slim Framework documentation and road map. Refer to the Road Map for a glimpse into Slim's short term and long term future. Road Map items in the near future will be added to the GitHub issue tracker.
 
 [Visit the GitHub Wiki](http://github.com/codeguy/Slim/wiki)
+
+[Back to Top](#slim-top)
 
 <h2 id="slim-issue-tracker">Report and work on issues in the Issue Tracker</h2>
 
@@ -29,17 +33,23 @@ The GitHub issue tracker is the place to submit Slim Framework issues. This incl
 
 [Visit the GitHub Issue Tracker](http://github.com/codeguy/Slim/issues)
 
+[Back to Top](#slim-top)
+
 <h2 id="learn-phpunit">Learn PHPUnit</h2>
 
 Slim development is backed by PHPUnit testing. I use PHPUnit as the official testing framework. For your code to be accepted into the Slim master repository, it must be **tested** and covered by PHPUnit tests.
 
 [Learn more about PHPUnit](http://www.phpunit.de/)
 
+[Back to Top](#slim-top)
+
 <h2 id="learn-phpdoc">Learn PHPDoc</h2>
 
 Slim development is also actively documented. I use PHPDocumentor as the official inline code documentation. For your code to be accepted into the Slim master repository, it must be well documented using PHPDoc comments. I intend for Slim to be very well documented so that anyone can open the source code and find a friendly, easy to read explanation for every class, method, and variable.
 
 [Learn more about PHPDocumentor](http://www.phpdoc.org/)
+
+[Back to Top](#slim-top)
 
 <h2 id="slim-organization">Slim Framework Organization</h2>
 
@@ -72,6 +82,8 @@ Slim's default View class uses PHP templates that reside in this directory. If y
 
 <p style="background: #FFF6BF; border: 1px solid #FFD324; padding: 5px 10px;"><strong>NOTE:</strong> If you use third-party libraries or code, you can place these files in a `lib/` or `vendor/` directory as you see fit.</p>
 
+[Back to Top](#slim-top)
+
 <h2 id="contribute-to-slim">Contributing to Slim</h2>
 
 If you are submitting code for inclusion in the Slim Framework master repository, ensure you follow these guidelines. Each of these guidelines is explained in more detail below.
@@ -82,6 +94,8 @@ If you are submitting code for inclusion in the Slim Framework master repository
 4. Your code does not include third-party libraries.
 
 <p style="background: #FFF6BF; border: 1px solid #FFD324; padding: 5px 10px;"><strong>NOTE:</strong> The Slim Framework master repository will never include third-party libraries. I want to keep the core framework as small and light-weight as possible. If your submitted code relies on third-party depedencies, you may want to re-think your code or talk with me about what you are trying to accomplish.</p>
+
+[Back to Top](#slim-top)
 
 <h2 id="slim-documentation-guidelines">Code Documentation Guidelines</h2>
 
@@ -132,6 +146,8 @@ Each class variable should have inline documentation that provides the data type
 	 */
 	public $counter;
 
+[Back to Top](#slim-top)
+
 <h2 id="slim-testing-guidelines">Code Testing Guidelines</h2>
 
 All code must be submitted with passing PHPUnit tests and 100% coverage. One test suite should exist for each class. You can find the existing test files in the `tests/` directory. If you are modifying an existing class, append your new unit tests to the appropriate existing test file.
@@ -150,6 +166,8 @@ An example PHPUnit test looks like this:
 	?>
 
 Refer to the official PHPUnit documentation for more details.
+
+[Back to Top](#slim-top)
 
 <h2 id="slim-code-style-guidelines">Code Style Guidelines</h2>
 
@@ -436,3 +454,5 @@ Slim Framework code should not emit PHP errors, if it is reasonably possible. In
 1. Use the most specific Exception subclass that best describes the exception. This better communicates to the user what happened.
 2. Avoid catching the Exception base class. If a `try` block might encounter more than one type of exception, write a separate `catch` block for each specific exception. 
 3. Don't silently suppress exceptions and allow execution to continue in an erroneous state. If you catch an exception, either correct the condition or throw a new exception.
+
+[Back to Top](#slim-top)
