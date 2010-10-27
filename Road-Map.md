@@ -40,9 +40,10 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 * Write example custom View classes for Twig, Smarty, Mustache, etc.
     * <del>TwigView</del> <ins>Complete</ins>
     * SmartyView
-    * MustacheView
+    * <del>MustacheView</del> <ins>Complete</ins>
 * <del>Add Slim app settings</del>
 * <del>Add Slim app logging</del>
+* Improve test coverage for Request and Response
 
 ## Version 1.1
 
