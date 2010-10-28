@@ -579,13 +579,13 @@ The View class will have access to any data passed to it by the `Slim::render()`
 
 To use your custom View, you must `require` the custom View class before you initialize Slim. Then you must tell Slim to use your custom View.
 
-	require('slim/Slim.php');
-	require('customView.php');
+	require 'slim/Slim.php';
+	require 'customView.php';
 
 	//Pass the *name* of the custom View class
 	Slim::init('CustomView');
 
-It is also possible to pass a custom View object instance into `Slim::init`, rather than just the name of the custom View class. This may be helpful if your custom View requires special preparation before initialization.
+It is also possible to pass a custom View object instance into `Slim::init`, rather than just the name of the custom View class. This may be helpful if your custom View requires special preparation.
 
 	$myView = new CustomView();
 	Slim::init($myView);
