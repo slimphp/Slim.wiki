@@ -526,7 +526,7 @@ You can also set the Response status when you render a template:
 		404
 	);
 
-Slim's default View includes the requested template with `include()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful.
+Slim's default View includes the requested template with `require()`. The included template will have access to any data passed by the `Slim::render()` method. Although this basic View works, it's not very powerful.
 
 ### Templates Directory
 
@@ -584,6 +584,11 @@ To use your custom View, you must `require` the custom View class before you ini
 
 	//Pass the *name* of the custom View class
 	Slim::init('CustomView');
+
+It is also possible to pass a custom View object instance into `Slim::init`, rather than just the name of the custom View class. This may be helpful if your custom View requires special preparation before initialization.
+
+	$myView = new CustomView();
+	Slim::init($myView);
 
 [Back to Top](#slim-toc)
 
