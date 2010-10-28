@@ -15,6 +15,7 @@
     * [Redirects](#redirects)
     * [Custom 404 Page](#custom-404)
     * [Custom Error Page](#error-handler)
+    * [Trailing Slashes](#trailing-slashes)
 * [The Request Object](#request)
 * [The Response Object](#response)
 * [HTTP Caching](#caching)
@@ -323,8 +324,26 @@ If you invoke `Slim::notFound()` *without* any parameters, this method assumes y
 			echo "Hello, $name";
 		}
 	});
-	
+
 [Back to Top](#slim-toc)
+
+<h2 id="trailing-slashes">Trailing Slashes and Routing</h2>
+
+Slim routes automatically provide pretty URLs and intelligent redirection — behavior very similar to the Apache web server. Here are two example routes:
+
+	Slim::get('/services/', function () {
+
+	});
+	
+	Slim::get('/contact', function () {
+	
+	});
+	
+At first glance, both routes appear similar. However, in the first route example, the canonical URL for the *services* route has a trailing slash. It acts the same as a *folder*; accessing it without a trailing slash will prompt Slim to redirect to the canonical URL with the trailing slash.
+
+In the second example, the URL is defined without a trailing slash. Therefore, it behaves similar to a *file*. Accessing it with a trailing slash will cause a 404 Not Found error.
+
+Why did I choose this behavior? This allows relative URLs to continue working if users access the page and forget the trailing slash. This is consistent with Apache's behavior. URLs will also stay unique, and search engines should not index the same page twice with different URLs.
 
 <h2 id="request">The Request Object</h2>
 
