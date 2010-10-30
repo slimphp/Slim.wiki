@@ -15,15 +15,10 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 
 **Version 1.0 is stable and feature-complete with ample test coverage. I will officially tag it tonight and start working on version 1.1.**
 
-### Phase 1 (Complete)
-
 * Initial test coverage for primary classes
 * Slim class loader
 * Establish version numbering system
 * Move Getting Started and Documentation to GitHub Wiki
-
-### Phase 2 (Complete)
-
 * HTTP caching (ETag and LastModified)
 * Cookie management
 * Route redirects
@@ -31,9 +26,6 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 * Route naming and urlFor helper
 * Instantiate View in Slim::init()
 * Improve Exception and Error handling
-
-### Phase 3 (Complete)
-
 * Add "Contributing to Slim" Wiki page with expectations, style guidelines, etc.
 * Write example custom View classes for Twig, Smarty, Mustache, etc.
 * Add Slim app settings
