@@ -4,10 +4,6 @@
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future. Phase 1 will be completed first, followed by Phase 2 and Phase 3.
 
-## About the Slim PHP Framework
-
-Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simple PHP web service with minimum fuss. There are plenty of respectable PHP frameworks, but many of them are too robust for my needs. So I created Slim, a simple DSL for creating PHP web services.
-
 ## What are Slim's goals?
 
 1. Remain light-weight, simple, and easy to use for both amateur programmers and professional programmers
@@ -44,12 +40,21 @@ Slim is a RESTful micro web framework for PHP 5. I needed a way to create a simp
 
 ## Version 1.1
 
-* Content Negotiation (prioritize resource extension; followed by HTTP Accept header preferences)
-* Implement Slim::authenticate using strategy pattern (a strategy will return true, false, or NULL)
-* Add user-agent condition to Routes
-* Add application-wide route conditions
-* Add encrypted Cookie/Session vars using application-wide salt.
+### Marketing v1.1
 
-## Long-Term Goals
+Currently, my primary objective is to make Slim an incredible product. I don't care about marketing or competitors or seo. When Slim reaches "1.0", however, I will start actively marketing the Slim Framework to a larger set of PHP developers; I will start an official Slim Framework blog to make it easier to follow Slim Framework development progress; and I will drastically improve Slim's search engine optimization to boost Slim's PageRank compared to competiting frameworks. In summary:
 
-* Default values for Route Parameters
+    * Polish website
+    * Move website onto CMS
+    * Add blog and RSS feed
+    * Improve SEO
+
+### Planned Features for v1.1
+
+* Content negotiation
+* Authentication
+* Routing updates
+    * User-agent route conditions
+    * Application-wide route conditions
+    * Default parameter values
+* Encrypted cookies
