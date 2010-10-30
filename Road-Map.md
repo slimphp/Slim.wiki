@@ -2,7 +2,7 @@
 *Created September 25, 2010*<br/>
 *Updated October 29, 2010*
 
-This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future. Phase 1 will be completed first, followed by Phase 2 and Phase 3.
+This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
 ## What are Slim's goals?
 
