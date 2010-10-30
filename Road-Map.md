@@ -37,6 +37,7 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 * <del>Add Slim app settings</del>
 * <del>Add Slim app logging</del>
 * Improve test coverage for Request and Response
+* Ensure inline documentation for Slim classes is complete
 
 ## Version 1.1
 
