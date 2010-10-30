@@ -36,7 +36,7 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 * <del>Write example custom View classes for Twig, Smarty, Mustache, etc.</del>
 * <del>Add Slim app settings</del>
 * <del>Add Slim app logging</del>
-* Improve test coverage for Request and Response
+* <del>Improve test coverage for Request and Response</del>
 * Ensure inline documentation for Slim classes is complete
 
 ## Version 1.1
