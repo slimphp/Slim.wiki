@@ -17,7 +17,7 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 
 * Initial test coverage for primary classes
 * Slim class loader
-* Establis version numbering system
+* Establish version numbering system
 * Move Getting Started and Documentation to GitHub Wiki
 
 ### Phase 2 (Complete)
@@ -30,7 +30,7 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 * Instantiate View in Slim::init()
 * Improve Exception and Error handling
 
-### Phase 3
+### Phase 3 (In Progress)
 
 * <del>Add "Contributing to Slim" Wiki page with expectations, style guidelines, etc.</del>
 * <del>Write example custom View classes for Twig, Smarty, Mustache, etc.</del>
