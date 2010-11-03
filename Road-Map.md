@@ -19,7 +19,6 @@ This is the official Slim framework roadmap **working draft**. This is a living 
     * User-agent route conditions
     * Application-wide route conditions
     * Default parameter values
-* Encrypted cookies
 * Smarter `before` and `after` callbacks (ie. except and only conditionals)
 * Clean up `Slim::configure` settings. Move `$templates_dir` into `View`, like other custom Views
 
