@@ -18,7 +18,7 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 * Routing updates
     * User-agent route conditions
     * Application-wide route conditions
-    * Default parameter values
+    * Optional route segments with default values
 * Clean up `Slim::configure` settings. Move `$templates_dir` into `View`, like other custom Views
 
 ## Version 1.0 (Released November 2, 2010)
