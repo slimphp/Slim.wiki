@@ -20,6 +20,7 @@ This is the official Slim framework roadmap **working draft**. This is a living 
     * Application-wide route conditions
     * Default parameter values
 * Encrypted cookies
+* Smarter `before` and `after` callbacks (ie. except and only conditionals)
 
 ## Version 1.0 (Released November 2, 2010)
 
