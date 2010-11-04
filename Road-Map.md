@@ -11,6 +11,10 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 3. Respect the 80/20 rule: satisfy 80% of common use cases rather than muddle the code-base for 20% of edge use cases
 4. Support PHP 5 and above
 
+## Git Workflow
+
+Slim uses the same Git workflow as described at <http://nvie.com/posts/a-successful-git-branching-model/>. The `master` branch will always represent the latest production-ready point release. The `develop` branch will contain the latest features pending the next point release; the `develop` branch is not guaranteed to be stable, but it will more than likely work since new features are developed locally on separate Git branches and only merged into the `develop` branch when thought to be stable.
+
 ## Version 1.1 (In Progress)
 
 * Content negotiation
@@ -18,7 +22,7 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 * Routing updates
     * User-agent route conditions
     * Application-wide route conditions
-    * Optional route segments with default values
+    * <del>Optional route segments with default values</del> <ins>Done. See develop branch.</ins>
 * Clean up `Slim::configure` settings. Move `$templates_dir` into `View`, like other custom Views
 
 ## Version 1.0 (Released November 2, 2010)
