@@ -17,8 +17,13 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.1 (In Progress)
 
+* View updates
+    * Implement `View::render()` and `View::display()` to `echo` or `return` a rendered template, respectively
 * Content negotiation
 * Authentication
+    * Chain-of-responsibility
+    * Queue multiple authentication methods
+    * Authentication method can confirm auth, deny auth, or pass to subsequent auth method
 * Routing updates
     * User-agent route conditions
     * Application-wide route conditions
