@@ -19,7 +19,10 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 * View updates
     * Implement `View::render()` and `View::display()` to `return` or `echo` a rendered template, respectively
-* Content negotiation
+* Plugin architecture
+    * Hook-style architecture
+    * Attach callable objects to given moments in the Slim app lifecycle
+* Content negotiation (on pause for a bit)
 * Authentication
     * Chain-of-responsibility
     * Queue multiple authentication methods
