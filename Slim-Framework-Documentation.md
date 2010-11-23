@@ -668,21 +668,21 @@ The first and only argument should be the name of your new hook. Nothing prevent
 
 A plugin should adhere to this directory structure:
 
-	pluginName/
+	thePluginName/
 		README
-		MyPlugin.php
+		ThePluginName.php
 		lib/
 		
 A plugin should have its own directory, a README file, and a primary PHP script. The README file should provide, at minimum, the following information:
 
-	Plugin name
-	Plugin version
-	Plugin URL
-	Plugin author
-	Plugin description
-	Plugin usage
+* Plugin name
+* Plugin version
+* Plugin URL
+* Plugin author
+* Plugin description
+* Plugin usage
 	
-The primary PHP script, "MyPlugin.php" in the example above, should do all that is required to initialize and register the plugin with a Slim application. If a plugin has more than one PHP script, place other PHP scripts inside of a `lib/` directory.
+The primary PHP script, "ThePluginName.php" in the example above, should do all that is required to initialize and register the plugin with a Slim application. If a plugin has more than one PHP script, place other PHP scripts inside of a `lib/` directory.
 
 If a plugin requires more advanced setup, provide detailed instructions for doing so in the plugin's README file.
 
@@ -692,7 +692,7 @@ To "install" a Slim plugin, you only need to `require` the plugin's primary PHP 
 
 	require 'slim/Slim.php';
 	Slim::init();
-	require 'plugins/MyPlugin/MyPlugin.php';
+	require 'plugins/thePluginName/ThePluginName.php';
 
 ### Example Plugins
 
