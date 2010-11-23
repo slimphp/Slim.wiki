@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated November 22, 2010*
+*Updated November 23, 2010*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -19,9 +19,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 * View updates
     * Implement `View::render()` and `View::display()` to `return` or `echo` a rendered template, respectively
-* Plugin architecture
-    * Hook-style architecture
-    * Attach callable objects to given moments in the Slim app lifecycle
+* <del>Plugin architecture</del><ins>See <https://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation#slim-plugins></ins>
 * Content negotiation (on pause for a bit)
 * Authentication
     * Chain-of-responsibility
