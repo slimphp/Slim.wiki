@@ -616,6 +616,8 @@ Slim provides a *hook* plugin architecture, allowing you to register callable ob
 
 ### Plugin Hooks
 
+The available hooks within a Slim application are:
+
 #### slim.before
 
 This hook is invoked before the Slim application is run and before output buffering is turned on. This hook is invoked once during the Slim application lifecycle.
