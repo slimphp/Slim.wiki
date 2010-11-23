@@ -614,6 +614,8 @@ In this example, your `ordersTemplate.php` template will have access to both `lo
 
 Slim provides a *hook* plugin architecture, allowing you to register callable objects to be invoked at specific moments in the Slim application lifecycle. All hooks may access and interact with the Request, Response, Router, and View objects.
 
+**Plugins are only available in the DEVELOP branch until version 1.1 is officially released**
+
 ### Plugin Hooks
 
 The available hooks within a Slim application are:
