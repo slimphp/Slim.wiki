@@ -25,6 +25,7 @@
 * [Views](#views)
     * [Custom Views](#custom-views)
     * [Setting View Data](#view-data)
+* [Plugins](#slim-plugins)
 * [Before and After Callbacks](#callbacks)
 * [Logging](#logging)
 * [Error Handling](#errors)
@@ -609,7 +610,124 @@ In this example, your `ordersTemplate.php` template will have access to both `lo
 	
 [Back to Top](#slim-toc)
 
+<h2 id="slim-plugins">Plugins</h2>
 
+Slim provides a *hook* plugin architecture, allowing you to register callable objects to be invoked at specific moments in the Slim application lifecycle. All hooks may access and interact with the Request, Response, Router, and View objects.
+
+### Plugin Hooks
+
+#### slim.before
+
+This hook is invoked before the Slim application is run and before output buffering is turned on. This hook is invoked once during the Slim application lifecycle.
+
+#### slim.before.router
+
+This hook is invoked after output buffering is turned on and before the router is dispatched. This hook is invoked once during the Slim application lifecycle.
+
+#### slim.before.dispatch
+
+This hook is invoked before the current matching route is dispatched. Usually this hook is invoked only once during the Slim application lifecycle; however, this hook *may* be invoked multiple times if a matching route chooses to *pass* to a subsequent matching route.
+
+#### slim.after.dispatch
+
+This hook is invoked after the current matching route is dispatched. Usually this hook is invoked only once during the Slim application lifecycle; however, this hook *may* be invoked multiple times if a matching route chooses to *pass* to a subsequent matching route.
+
+#### slim.after.router
+
+This hook is invoked after the router is dispatched, before the Response is sent to the client, and before output buffering is turned off. This hook is invoked once during the Slim application lifecycle.
+
+#### slim.after
+
+This hook is invoked after output buffering is turned off and after the Response is sent to the client. This hook is invoked once during the Slim application lifecycle.
+
+### Registering a callable object for a hook
+
+To register a callable object for a given hook:
+
+	Slim::hook('slim.before.dispatch', function () {
+		echo 'Prepare to dispatch!';
+	});
+	
+The first argument is the hook name, and the second argument is a callable object (ie. an anonymous function, a function name, or an array whose elements specify a class/object and method to call).
+
+Each hook maintains an array of registered objects. When the hook is invoked, each of its registered objects is called in the order registered.
+
+### Creating new hooks
+
+You may create new hooks to be invoked within the context of your own plugin. To create a new hook:
+
+	Slim::hook('my.new.hook.name');
+	
+The first and only argument should be the name of your new hook. Nothing prevents you from overwriting an existing hook, so it is recommended that you namespace your hooks with a unique prefix:
+
+	Slim::hook('myplugin.new.hook.name');
+
+### Distributing plugins
+
+A plugin should adhere to this directory structure:
+
+	pluginName/
+		README
+		MyPlugin.php
+		lib/
+		
+A plugin should have its own directory, a README file, and a primary PHP script. The README file should provide, at minimum, the following information:
+
+	Plugin name
+	Plugin version
+	Plugin URL
+	Plugin author
+	Plugin description
+	Plugin usage
+	
+The primary PHP script, "MyPlugin.php" in the example above, should do all that is required to initialize and register the plugin with a Slim application. If a plugin has more than one PHP script, place other PHP scripts inside of a `lib/` directory.
+
+If a plugin requires more advanced setup, provide detailed instructions for doing so in the plugin's README file.
+
+### Installing plugins
+
+To "install" a Slim plugin, you only need to `require` the plugin's primary PHP script into your Slim application's `bootstrap.php` file. It is important that you `require` plugin files **after** the Slim application has been initialized.
+
+	require 'slim/Slim.php';
+	Slim::init();
+	require 'plugins/MyPlugin/MyPlugin.php';
+
+### Example Plugins
+
+#### Authentication
+
+This is a *very basic* example, but it demonstrates how you may approach authentication within your Slim application.
+
+	<?php
+	/**
+	 * MyPlugin.php
+	 */
+	Slim::hook('slim.before.dispatch', function () {
+		$request = Slim::request();
+		$currentRoute = Slim::router()->current();
+		if ( preg_match('@^users/@', $currentRoute->pattern) ) {
+			//Authenticate current user or redirect to login page
+		}
+	});
+	?>
+
+#### Appending new routes
+
+This example appends routes to an existing Slim application. This demonstrates how you can package routes and other complex functionality into a single plugin and easily integrate it within an existing Slim application.
+
+	<?php
+	/**
+	 * MyPlugin.php
+	 */
+	Slim::hook('slim.before', function () {
+		Slim::get('/login', function () {
+			//Render login form
+		});
+		Slim::post('/login', function () {
+			//Log in user
+		});
+	});
+	?>
 
 <h2 id="logging">Logging</h2>
 
