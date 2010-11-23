@@ -656,7 +656,7 @@ Each hook maintains an array of registered objects. When the hook is invoked, ea
 
 ### Creating new hooks
 
-You may create new hooks to be invoked within the context of your own plugin. To create a new hook:
+You may create new hooks to be invoked within the context of your own plugin. To create a new hook, insert the following code within your plugin. This code will call all objects registered for the specified hook name.
 
 	Slim::hook('my.new.hook.name');
 	
