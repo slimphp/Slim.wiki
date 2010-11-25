@@ -23,10 +23,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
     * View now supports `View::render()` to **return** a rendered template, and `View::display()` to **echo** a rendered template
 * <del>Plugin architecture</del><ins>See <https://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation#slim-plugins></ins>
 * Content negotiation (on pause for a bit)
-* Authentication
-    * Chain-of-responsibility
-    * Queue multiple authentication methods
-    * Authentication method can confirm auth, deny auth, or pass to subsequent auth method
+* <del>Authentication</del><ins>Removing from 1.1. Someone can feel free to create an authentication plugin using the new Hook Plugin System. I don't think this needs to be hard-coded into the core framework.</ins>
 * Routing updates
     * User-agent route conditions
     * Application-wide route conditions
