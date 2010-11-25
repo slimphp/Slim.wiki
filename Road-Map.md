@@ -17,8 +17,10 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.1 (In Progress)
 
-* View updates
-    * Implement `View::render()` and `View::display()` to `return` or `echo` a rendered template, respectively
+* <del>View interface updates</del>
+    * The View class now has a brand new method interface
+    * In custom View classes, CustomView::render() should `return` output rather than `echo` output
+    * View now supports `View::render()` to **return** a rendered template, and `View::display()` to **echo** a rendered template
 * <del>Plugin architecture</del><ins>See <https://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation#slim-plugins></ins>
 * Content negotiation (on pause for a bit)
 * Authentication
