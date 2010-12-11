@@ -2,7 +2,7 @@
 
 <h2 id="slim-toc">Table of Contents</h2>
 
-* [Overview](#overview)
+* [[Overview|#overview]]
 * [Initialize Slim](#init)
     * [Application Settings](#settings)
 * [RESTful Routes](#routes)
