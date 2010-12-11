@@ -2,34 +2,34 @@
 
 <h2 id="slim-toc">Table of Contents</h2>
 
-* [[Overview|#overview]]
-* [Initialize Slim](#init)
-    * [Application Settings](#settings)
-* [RESTful Routes](#routes)
-    * [Route Parameters](#route-params)
-    * [Route Conditions](#route-conditions)
-    * [Named Routes](#named-routes)
-    * [URL Helper](#url-helper)
-    * [Halting](#halting)
-    * [Passing](#route-passing)
-    * [Redirects](#redirects)
-    * [Custom 404 Page](#custom-404)
-    * [Custom Error Page](#error-handler)
-    * [Trailing Slashes](#trailing-slashes)
-* [The Request Object](#request)
-* [The Response Object](#response)
-* [HTTP Caching](#caching)
-    * [ETag](#caching-etag)
-    * [LastModified](#caching-last-modified)
-* [Sessions DEPRECATED](#sessions)
-* [Cookies](#slim-cookies-develop)
-* [Views](#views)
-    * [Custom Views](#custom-views)
-    * [Setting View Data](#view-data)
-* [Plugins](#slim-plugins)
-* [Before and After Callbacks](#callbacks)
-* [Logging](#logging)
-* [Error Handling](#errors)
+* <a href="#overview">Overview</a>
+* <a href="#init">Initialize Slim</a>
+    * <a href="#settings">Application Settings</a>[Application Settings](#settings)
+* <a href="#routes">RESTful Routes</a>
+    * <a href="#route-params">Route Parameters</a>
+    * <a href="#route-conditions">Route Conditions</a>
+    * <a href="#named-routes">Named Routes</a>
+    * <a href="#url-helper">URL Helper</a>
+    * <a href="#halting">Halting</a>
+    * <a href="#route-passing">Passing</a>
+    * <a href="#redirects">Redirects</a>
+    * <a href="#custom-404">Custom 404 Page</a>
+    * <a href="#error-handler">Custom Error Page</a>
+    * <a href="#trailing-slashes">Trailing Slashes</a>
+* <a href="#request">The Request Object</a>
+* <a href="#response">The Response Object</a>
+* <a href="#caching">HTTP Caching</a>
+    * <a href="#caching-etag">ETag</a>
+    * <a href="#caching-last-modified">LastModified</a>
+* <a href="#sessions">Sessions DEPRECATED</a>
+* <a href="#slim-cookies-develop">Cookies</a>
+* <a href="#views">Views</a>
+    * <a href="#custom-views">Custom Views</a>
+    * <a href="#view-data">Setting View Data</a>
+* <a href="#slim-plugins">Plugins</a>
+* <a href="#callbacks">Before and After Callbacks</a>
+* <a href="#logging">Logging</a>
+* <a href="#errors">Error Handling</a>
 
 <h2 id="overview">Overview</h2>
 
