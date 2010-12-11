@@ -21,7 +21,8 @@
 * [HTTP Caching](#caching)
     * [ETag](#caching-etag)
     * [LastModified](#caching-last-modified)
-* [Sessions](#sessions)
+* [Sessions DEPRECATED](#sessions)
+* [Cookies](#slim-cookies-develop)
 * [Views](#views)
     * [Custom Views](#custom-views)
     * [Setting View Data](#view-data)
@@ -475,7 +476,7 @@ Setting a last modified with Slim is very simple. You only need to call `Slim::l
 
 [Back to Top](#slim-toc)
 
-<h2 id="sessions">Sessions</h2>
+<h2 id="sessions">Sessions (Deprecated in v1.1... see "Cookies" below)</h2>
 
 Slim lets you store persistent session variables that will be accessible across multiple HTTP requests with `Slim::session()`. Session variables will remain available until the variable expires or is cleared. Slim's session implementation is built on top of browser cookies; therefore, each session variable's value may not be larger then 4KB in size.
 
@@ -494,6 +495,75 @@ name and set its value to FALSE, NULL, or an empty string. Here are some example
 
 	//Set a cookie value for a specific domain with HTTPS
 	Slim::session('name', 'value', time()+3600, '/', 'domain.com', true, true);
+
+[Back to Top](#slim-toc)
+
+<h2 id="slim-cookies-develop">Cookies (Develop Branch Only)</h2>
+
+### Getting Cookies
+
+Slim provides easy-to-use Cookie management with `Slim::getCookie()` and `Slim::setCookie()`. Assume a Cookie exists with name **foo** and value **bar**. This Cookie already exists in the web browser cache and is passed to the Slim application within the HTTP request. We can retrieve the Cookie value like this:
+
+	$value = Slim::getCookie('foo');
+	//$value === 'bar'
+	
+If you attempt to retrieve a Cookie that does not exist, NULL is returned.
+
+	$value = Slim::getCookie('doesNotExist');
+	//$value === NULL
+	
+Notice that `Slim::getCookie()` will return **the value** of the Cookie. If you need to obtain the internal Cookie object for a Cookie set during the current request, you should use `Slim::request()->getCookie()` instead.
+
+	Slim::setCookie('foo', 'bar');
+	$cookie = Slim::response()->getCookie('foo');
+	$cookieClass = get_class($cookie);
+	//$cookieClass === 'Cookie'
+	
+Feel free to explore the cookie-related methods in class `Response` and `Cookie` for interacting with the actual Cookie objects.
+	
+### Setting Cookies
+
+It is also very easy to set a Cookie with Slim. This example sets a Cookie with name **newCookie** and value **newCookieValue**.
+
+	Slim::setCookie('newCookie', 'newCookieValue');
+	
+This will assign a new Cookie to the Response object that will be returned to the client. The Cookie will be accessible to `Slim::getCookie()` in the subsequent HTTP request.
+
+Notice how we only specified a name and a value. What if we wanted to set a specific expiration time for the Cookie? There are several ways to do this:
+
+	//Cookie will expire one hour from now
+	Slim::setCookie('newCookie', 'newCookieValue', 3600);
+	
+In the above example, we set the expiration time as 3600 seconds from now. If the third argument is an integer (and greater than 0), the argument is considered to be the number of seconds from now when the Cookie will expire.
+
+	//Cookie will expire one hour from now
+	Slim::setCookie('newCookie', 'newCookieValue', '1 hour');
+	
+In the above example, we set the expiration time as '1 hour' from now. If the third argument is a string, it is parsed with `strtotime()` and determines the amount of time from now when the Cookie will expire.
+
+	//Cookie will expire when session expires
+	Slim::setCookie('newCookie', 'newCookieValue', 0);
+	
+In the above example, we set the expiration time as `0`. If the third argument is 0 (an integer), then the Cookie will expire when the client session ends (usually when the website visitor closes his or her browser).
+
+	//Cookie with all possible attributes
+	Slim::setCookie(
+		'newCookie',		//name
+		'newCookieValue',	//value
+		'1 hour',			//expiration from now
+		'/',				//path
+		'joshlockhart.com',	//domain
+		true,				//secure?
+		true				//http only?
+	);
+	
+### Configure Cookies
+
+As shown above, a default Cookie expiration time will be used if you do not provide an expiration time in `Slim::setCookie()`. To configure the default Cookie expiration time, do so in `Slim::config()` like this:
+
+	Slim::config('cookies.expire_after', '20 minutes');
+	
+If you do not explicitly set your own expiration time in `Slim::config()`, the default Cookie lifetime is 20 minutes.
 
 [Back to Top](#slim-toc)
 
