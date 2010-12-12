@@ -57,7 +57,7 @@ The first thing you must do is `require()` Slim into your bootstrap file. If you
 	
 [Back to Top](#slim-toc)
 
-<h2 id="init">Initialize Slim</h2>
+<h2><a name="init">Initialize Slim</a></h2>
 	
 After you require Slim, you need to initialize Slim. Initializing Slim instantiates a new Slim app behind the scenes. To initialize Slim:
 
@@ -71,7 +71,7 @@ It is important that you only initialize Slim once.
 
 [Back to Top](#slim-toc)
 
-<h2 id="settings">Application Settings</h2>
+<h2><a name="settings">Application Settings</a></h2>
 
 A Slim application can be customized with configuration settings using `Slim::config()`. For example, you can use `Slim::config()` to enable or disable logging, show or hide errors screens, and define your log and templates directories. Although there are several built-in Slim application settings (see below), you are free to define your own custom settings as you need.
 
@@ -112,7 +112,7 @@ Slim sets several settings automatically when you initialize your Slim applicati
 
 [Back to Top](#slim-toc)
 
-<h2 id="routes">Routing</h2>
+<h2><a name="routes">Routing</a></h2>
 
 Slim supports RESTful routing, allowing you to route a URL to a specific callback function. Slim also associates each route with a specific HTTP request method (GET, POST, PUT, or DELETE).
 
@@ -203,7 +203,7 @@ Unfortunately, modern browsers do not provide native support for DELETE requests
 
 [Back to Top](#slim-toc)
 
-<h2 id="route-params">Route Parameters</h2>
+<h2><a name="route-params">Route Parameters</a></h2>
 
 As you may have noticed above, you can embed parameters into your routes. In this example, I have two parameters in my route, ":one" and ":two".
 
@@ -224,7 +224,7 @@ To create a URL parameter, simple prepend ":" to the parameter name in the route
 
 [Back to Top](#slim-toc)
 
-<h2 id="route-conditions">Route Conditions</h2>
+<h2><a name="route-conditions">Route Conditions</a></h2>
 
 Slim lets you assign conditions to route parameters. If the specified conditions are not met, the route is not run. For example, if you needed a route whose second segment must be a valid 4-digit year, you could enforce this condition like this:
 
@@ -236,7 +236,7 @@ You only need to call the <code>conditions</code> method passing in an associati
 
 [Back to Top](#slim-toc)
 
-<h2 id="named-routes">Named Routes</h2>
+<h2><a name="named-routes">Named Routes</a></h2>
 
 Slim also lets you assign a name to a route. Naming a route enables you to dynamically generate URLs using the [Slim::urlFor](#url-helper) helper method. When you use the `Slim::urlFor` helper method to create application URLs, you can freely change route patterns without breaking your application. Here is an example of a named route:
 
@@ -252,7 +252,7 @@ You may now generate URLs for this route using the `Slim::urlFor` helper method,
 	
 [Back to Top](#slim-toc)
 
-<h2 id="url-helper">URL Helper</h2>
+<h2><a name="url-helper">URL Helper</a></h2>
 
 As described in the Named Routes section above, this helper method lets you dynamically create URLs for a named route so that, were a route pattern to change, your URLs would update automatically without breaking your application. This example demonstrates how to generate URLs for the named route above:
 
@@ -266,7 +266,7 @@ To use this helper method, you must first assign a name to a route. Next, call `
 
 [Back to Top](#slim-toc)
 
-<h2 id="route-passing">Passing</h2>
+<h2><a name="route-passing">Passing</a></h2>
 
 A route can tell the Slim application to continue to the next matching route with `Slim::pass()`. When this method is invoked, the Slim application will immediately stop processing the current route and invoke the next matching route. If no subsequent matching route is found, a 404 Not Found response is sent to the client. Here is an example:
 
@@ -276,7 +276,7 @@ A route can tell the Slim application to continue to the next matching route wit
 
 [Back to Top](#slim-toc)
 
-<h2 id="redirects">Redirects</h2>
+<h2><a name="redirects">Redirects</a></h2>
 
 It is easy to redirect the client to another URL with the `Slim::redirect()` method. To issue a temporary redirect, call `Slim::redirect()` and set the first method parameter to the destination URL:
 
@@ -296,7 +296,7 @@ This method will automatically set the necessary HTTP Location header and status
 
 [Back to Top](#slim-toc)
 
-<h2 id="custom-404">Custom 404 Page</h2>
+<h2><a name="custom-404">Custom 404 Page</a></h2>
 
 It is an inevitability that someone will request a page that does not exist. Slim lets you easily define a custom Not Found handler with `Slim::notFound()`. The Not Found handler will be invoked when a matching route is not found for the current HTTP request. **This method may be invoked in two different contexts.**
 
@@ -329,7 +329,7 @@ If you invoke `Slim::notFound()` *without* any parameters, this method assumes y
 
 [Back to Top](#slim-toc)
 
-<h2 id="trailing-slashes">Trailing Slashes and Routing</h2>
+<h2><a name="trailing-slashes">Trailing Slashes and Routing</a></h2>
 
 Slim routes automatically provide pretty URLs and intelligent redirection — behavior very similar to the Apache web server. Here are two example routes:
 
@@ -347,7 +347,7 @@ In the second example, the URL is defined without a trailing slash. Therefore, i
 
 Why did I choose this behavior? This allows relative URLs to continue working if users access the page and forget the trailing slash. This is consistent with Apache's behavior. URLs will also stay unique, and search engines should not index the same page twice with different URLs.
 
-<h2 id="request">The Request Object</h2>
+<h2><a name="request">The Request Object</a></h2>
 
 A Slim application has a Request object that provides details about the current HTTP request. This Request object determines how your Slim application will run: it provides the HTTP request method and the HTTP request URI among other things. To access the Request object, you can call:
 	
@@ -397,7 +397,7 @@ The Request object can tell you more about the HTTP request.
 	
 [Back to Top](#slim-toc)
 
-<h2 id="response">The Response Object</h2>
+<h2><a name="response">The Response Object</a></h2>
 
 A Slim application also has a Response object that will ultimately be returned to the client after your application runs. The Response object contains three important features: the **HTTP status code** (ie. 200 OK), the **response headers** (ie. Content-Length), and the **response body**. Just as you access the Request object, you can also access the Response object:
 
@@ -446,11 +446,11 @@ Anything you `echo()` within a Route callback function will be appended to the R
 
 [Back to Top](#slim-toc)
 
-<h2 id="caching">HTTP Caching</h2>
+<h2><a name="caching">HTTP Caching</a></h2>
 
 Slim provides built-in support for HTTP caching. It is very simple to cache a resource using `Slim::etag()` or `Slim::lastModified()`. It is best to use one of these methods per route — not both. Both of these methods will instruct the browser client to cache the resource client-side. More details for each method are below. It is **important** that you call `Slim::etag()` or `Slim::lastModified()` in your route callback before any other code so that Slim can avoid unnecessary processing.
 
-<h3 id="caching-etag">ETag HTTP Caching</h3>
+<h3><a name="caching-etag">ETag HTTP Caching</a></h3>
 
 Slim provides built-in support for HTTP caching using ETags. An ETag is a unique identifier for a resource URL. When an ETag header is set with `Slim::etag()`, the browser client will send an `If-None-Match` header with each subsequent request for the same URL. If the ETag you define for the resource URL matches the `If-None-Match` request header, Slim will return a `304 Not Modified` response which will prompt the browser client to use its cache; this also prevents Slim from serving the entire markup for the resource URL saving bandwidth and response times.
 
@@ -463,7 +463,7 @@ Setting an ETag with Slim is very simple. You only need to call `Slim::etag()` i
 
 That's it. You only need to make sure the unique ETag ID is unique for the given route/resource. Also make sure the ETag unique ID changes as your route resource changes; otherwise, the browser client will continue serving its outdated cache.
 
-<h3 id="caching-last-modified">LastModified HTTP Caching</h3>
+<h3><a name="caching-last-modified">LastModified HTTP Caching</a></h3>
 
 Slim provides built-in support for HTTP caching using resource's last modified date. When you specify a last modified date, Slim tells the browser client the last date and time the current resource was modified. The browser client will then send a `If-Modified-Since` header with each subsequent request for the given resource URL. If the last modification date you specify matches the `If-Modified-Since` request header, Slim will return a `304 Not Modified` response which will prompt the browser client to use its cache; this also prevents Slim from serving the entire markup for the resource URL saving bandwidth and response times.
 
@@ -476,7 +476,7 @@ Setting a last modified with Slim is very simple. You only need to call `Slim::l
 
 [Back to Top](#slim-toc)
 
-<h2 id="sessions">Sessions (Deprecated in v1.1... see "Cookies" below)</h2>
+<h2><a name="sessions">Sessions (Deprecated in v1.1... see "Cookies" below)</a></h2>
 
 Slim lets you store persistent session variables that will be accessible across multiple HTTP requests with `Slim::session()`. Session variables will remain available until the variable expires or is cleared. Slim's session implementation is built on top of browser cookies; therefore, each session variable's value may not be larger then 4KB in size.
 
@@ -498,7 +498,7 @@ name and set its value to FALSE, NULL, or an empty string. Here are some example
 
 [Back to Top](#slim-toc)
 
-<h2 id="slim-cookies-develop">Cookies (Develop Branch Only)</h2>
+<h2><a name="slim-cookies-develop">Cookies (Develop Branch Only)</a></h2>
 
 ### Getting Cookies
 
@@ -567,7 +567,7 @@ If you do not explicitly set your own expiration time in `Slim::config()`, the d
 
 [Back to Top](#slim-toc)
 
-<h2 id="views">Views</h2>
+<h2><a name="views">Views</a></h2>
 
 A View is a PHP class that renders a template. You can use a View to render a template within a Route callback function.
 
@@ -611,7 +611,7 @@ Be sure you specify your custom templates directory immediately after initializi
 
 [Back to Top](#slim-toc)
 
-<h2 id="custom-views">Custom Views</h2>
+<h2><a name="custom-views">Custom Views</a></h2>
 
 A custom View is a PHP class that extends `View` and implements one method — `render()`. The custom View's  render method is passed the name of the template as its one and only function parameter.
 
@@ -663,7 +663,7 @@ It is also possible to pass a custom View object instance into `Slim::init`, rat
 
 [Back to Top](#slim-toc)
 
-<h2 id="view-data">Setting View Data</h2>
+<h2><a name="view-data">Setting View Data</a></h2>
 
 To pass data into a View for use in your templates, use the `Slim::view()->data()` method. This method accepts an associative array as it's first and only parameter. The array keys are the template variable names, and the array values are the template variable values.
 
@@ -680,7 +680,7 @@ In this example, your `ordersTemplate.php` template will have access to both `lo
 	
 [Back to Top](#slim-toc)
 
-<h2 id="slim-plugins">Plugins</h2>
+<h2><a name="slim-plugins">Plugins</a></h2>
 
 Slim provides a *hook* plugin architecture, allowing you to register callable objects to be invoked at specific moments in the Slim application lifecycle. All hooks may access and interact with the Request, Response, Router, and View objects.
 
@@ -803,7 +803,7 @@ This example appends routes to an existing Slim application. This demonstrates h
 	});
 	?>
 
-<h2 id="logging">Logging</h2>
+<h2><a name="logging">Logging</a></h2>
 
 Slim supports logging *out of the box*. By default, logging is enabled. You can enable or disable Slim logging with:
 
@@ -831,11 +831,11 @@ As stated in the [Application Settings](#settings) section, you should always de
 
 [Back to Top](#slim-toc)
 
-<h2 id="errors">Error Handling</h2>
+<h2><a name="errors">Error Handling</a></h2>
 
 Let's face it: sometimes things go wrong. But it is important that you intercept errors and respond to them appropriately. Slim provides several helper methods to help you respond to errors.
 
-<h3 id="halting">Slim::halt()</h3>
+<h3><a name="halting">Slim::halt()</a></h3>
 
 A common method used to respond to errors is `Slim::halt()`. This method accepts two parameters: the HTTP status code and an optional message.
 
@@ -855,7 +855,7 @@ This method will override the current Response body and Response status code, an
 
 `Slim::halt()` may send any type of Response to the client: informational, success, redirect, not found, client error, or server error.
 
-<h3 id="error-handler">Slim::error()</h3>
+<h3><a name="error-handler">Slim::error()</a></h3>
 
 This method allows you to specify a custom error handler that will be invoked when an error or exception occurs and debugging is disabled (if debugging is enabled, a developer-oriented error message will appear instead). This handler should ideally render a visitor-friendly page that explains an error occurred. Similar to `Slim::notFound()`, this method acts as both a getter and a setter.
 
