@@ -4,7 +4,7 @@
 
 * <a href="#overview">Overview</a>
 * <a href="#init">Initialize Slim</a>
-    * <a href="#settings">Application Settings</a>[Application Settings](#settings)
+    * <a href="#settings">Application Settings</a>
 * <a href="#routes">RESTful Routes</a>
     * <a href="#route-params">Route Parameters</a>
     * <a href="#route-conditions">Route Conditions</a>
