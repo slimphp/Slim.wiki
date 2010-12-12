@@ -31,7 +31,7 @@
 * <a href="#logging">Logging</a>
 * <a href="#errors">Error Handling</a>
 
-<h2 id="overview">Overview</h2>
+<h2><a name="overview">Overview</a></h2>
 
 Slim lets you build a complete PHP web service with only a single PHP file. It's quite simple. The typical process for writing a Slim application is:
 
