@@ -512,7 +512,7 @@ If you attempt to retrieve a Cookie that does not exist, NULL is returned.
 	$value = Slim::getCookie('doesNotExist');
 	//$value === NULL
 	
-Notice that `Slim::getCookie()` will return **the value** of the Cookie. If you need to obtain the internal Cookie object for a Cookie set during the current request, you should use `Slim::request()->getCookie()` instead.
+Notice that `Slim::getCookie()` will return **the value** of the Cookie. If you need to obtain the internal Cookie object for a Cookie set during the current request, you should use `Slim::response()->getCookie()` instead.
 
 	Slim::setCookie('foo', 'bar');
 	$cookie = Slim::response()->getCookie('foo');
