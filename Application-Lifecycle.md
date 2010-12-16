@@ -6,7 +6,7 @@ A Slim application is initialized when you call `Slim::init()`. This method inst
 
 The Request object intercepts the HTTP request and parses information needed by the Slim application. This information is:
 
-* The Request method (GET, POST, PUT, DELETE)
+* The request method (GET, POST, PUT, DELETE)
 * The resource URI
 * GET, POST, PUT, COOKIE parameters (strips slashes if magic quotes is enabled)
 * Is the Request made via AJAX?
@@ -42,5 +42,5 @@ After you have initialized your application and added routes, you will call `Sli
 1. Slim first activates output buffering.
 2. Next, Slim will iterate through each route that matches the current request in the order the routes were specified. The first matching route to successfully dispatch will determine the response returned to the client; "dispatch" means that the callable object attached to the given route will be invoked and potentially provided a set of arguments. 
 3. The output echo'd by the invoked callable will be captured by the output buffer. If the invoked callable chooses to pass (see Slim::pass), the output buffer is cleared and the subsequent matching route is invoked.
-4. After a route is successfully invoked (of the Not Found handler is invoked if no matching routes are available), the output buffer content is written to the Response body.
+4. After a route is successfully invoked (or the Not Found handler is invoked if no matching routes are available), the output buffer content is written to the Response body.
 5. Finally, the Response is returned to the browser. The Response object is responsible for setting headers, cookies, and returning the body content to the client.
