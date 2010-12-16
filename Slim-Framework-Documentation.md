@@ -556,6 +556,8 @@ In the above example, we set the expiration time as `0`. If the third argument i
 		true,				//secure?
 		true				//http only?
 	);
+
+**Important** When you set a cookie, if you do not explicitly set the fourth argument, it will be set to the current URI path. For example, if I set a cookie without the fourth argument for a route at "/foo/bar", the cookie's path will be "/foo/bar"... and the cookie will only be valid for pages at or below that URI path.
 	
 ### Configure Cookies
 
