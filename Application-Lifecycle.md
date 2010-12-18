@@ -44,3 +44,33 @@ After you have initialized your application and added routes, you will call `Sli
 3. The output echo'd by the invoked callable will be captured by the output buffer. If the invoked callable chooses to pass (see Slim::pass), the output buffer is cleared and the subsequent matching route is invoked.
 4. After a route is successfully invoked (or the Not Found handler is invoked if no matching routes are available), the output buffer content is written to the Response body.
 5. Finally, the Response is returned to the browser. The Response object is responsible for setting headers, cookies, and returning the body content to the client.
+
+## Plugin Hooks
+
+*(only available in the DEVELOP branch until version 1.1 is officially released)*
+
+The available hooks within a Slim application are:
+
+**slim.before**
+
+This hook is invoked before the Slim application is run and before output buffering is turned on. This hook is invoked once during the Slim application lifecycle.
+
+**slim.before.router**
+
+This hook is invoked after output buffering is turned on and before the router is dispatched. This hook is invoked once during the Slim application lifecycle.
+
+**slim.before.dispatch**
+
+This hook is invoked before the current matching route is dispatched. Usually this hook is invoked only once during the Slim application lifecycle; however, this hook may be invoked multiple times if a matching route chooses to pass to a subsequent matching route.
+
+**slim.after.dispatch**
+
+This hook is invoked after the current matching route is dispatched. Usually this hook is invoked only once during the Slim application lifecycle; however, this hook may be invoked multiple times if a matching route chooses to pass to a subsequent matching route.
+
+**slim.after.router**
+
+This hook is invoked after the router is dispatched, before the Response is sent to the client, and before output buffering is turned off. This hook is invoked once during the Slim application lifecycle.
+
+**slim.after**
+
+This hook is invoked after output buffering is turned off and after the Response is sent to the client. This hook is invoked once during the Slim application lifecycle.
