@@ -1,4 +1,4 @@
-Feel free to join me and other Slim contributors on <irc.freenode.com:6667> in room \#\#slim to discuss anything and everything related to the Slim Framework.
+Feel free to join me and other Slim contributors on **irc.freenode.com:6667** in room \#\#slim to discuss anything and everything related to the Slim Framework.
 
 ## Mac Users
 
