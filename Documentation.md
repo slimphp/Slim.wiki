@@ -393,16 +393,14 @@ To create a URL parameter, simple prepend ":" to the parameter name in the route
 
 You may also have optional route segments. These are ideal for using one route for a blog archive. To declare route paramters optional, specify your route pattern like this:
 
-Slim::get('/archive(/:year(/:month(/:day)))', function ($year = 2010, $month = 12, $day = 05) {
-	
-});
+	Slim::get('/archive(/:year(/:month(/:day)))', function ($year = 2010, $month = 12, $day = 05) {});
 
 As you can see, each subsequent route segment is optional. This route will accept HTTP requests for:
 
-/archive
-/archive/2010
-/archive/2010/12
-/archive/2010/12/05
+	/archive
+	/archive/2010
+	/archive/2010/12
+	/archive/2010/12/05
 
 If an optional route segment is ommitted from the HTTP request, the default values in the callback signature are used instead.
 
