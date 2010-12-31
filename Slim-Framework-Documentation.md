@@ -1,4 +1,4 @@
-<h1>Documentation</h1>
+<h1>Documentation (Master Branch)</h1>
 
 <h2 id="slim-toc">Table of Contents</h2>
 
