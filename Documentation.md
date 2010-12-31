@@ -113,7 +113,8 @@ Enable or disable application debugging. If `true`, Slim provides debugging info
 <dl>
 	<dt>Data Type</dt>
 	<dd>boolean</dd>
-	<dt>true</dt>
+	<dt>Default</dt>
+	<dd>true</dd>
 </dl>
 
 ### templates_dir
