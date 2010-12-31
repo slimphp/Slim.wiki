@@ -3,11 +3,11 @@
 <h2 id="slim-toc">Table of Contents</h2>
 
 * <a href="#overview">Overview</a>
-* <a href="#init">Initialize Slim</a>
-    * <a href="#settings">Application Settings</a>
+* <a href="#init">Initialize Slim <strong>NEW</strong></a>
+    * <a href="#settings">Application Settings <strong>NEW</strong></a>
     * <a href="#slim-settings-after-init">Configure Slim after initialization</a>
 * <a href="#routes">RESTful Routes</a>
-    * <a href="#route-params">Route Parameters</a>
+    * <a href="#route-params">Route Parameters <strong>NEW</strong></a>
     * <a href="#route-conditions">Route Conditions</a>
     * <a href="#named-routes">Named Routes</a>
     * <a href="#url-helper">URL Helper</a>
@@ -22,12 +22,11 @@
 * <a href="#caching">HTTP Caching</a>
     * <a href="#caching-etag">ETag</a>
     * <a href="#caching-last-modified">LastModified</a>
-* <a href="#slim-cookies-develop">Cookies</a>
-* <a href="#views">Views</a>
+* <a href="#slim-cookies-develop">Cookies <strong>NEW</strong></a>
+* <a href="#views">Views <strong>NEW</strong></a>
     * <a href="#custom-views">Custom Views</a>
-    * <a href="#view-data">Setting View Data</a>
+    * <a href="#view-data">Setting View Data <strong>NEW</strong></a>
 * <a href="#slim-plugins">Plugins</a>
-* <a href="#callbacks">Before and After Callbacks</a>
 * <a href="#logging">Logging</a>
 * <a href="#errors">Error Handling</a>
 
