@@ -88,183 +88,171 @@ To configure your Slim application, pass an associative array into the `Slim::in
 
 Enable or disable application logging.
 
-#### Data Type
-
-boolean
-
-#### Default
-
-true
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>true</dd>
+</dl>
 
 ### log_dir
 
 Relative or absolute filesystem path to log files directory.
 
-#### Data Type
-
-string
-
-#### Default
-
-./logs
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>./logs</dd>
+</dl>
 
 ### debug
 
 Enable or disable application debugging. If `true`, Slim provides debugging information for Errors and Exceptions. If `false`, Slim will call the user-defined Error Handler instead.
 
-#### Data Type
-
-boolean
-
-#### Default
-
-true
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>true</dt>
+</dl>
 
 ### templates_dir
 
 Relative or absolute filesystem path to template files directory used by the application View.
 
-#### Data Type
-
-string
-
-#### Default
-
-./templates
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>./templates</dd>
+</dl>
 
 ### view
 
 Determines the View class used by the Slim application.
 
-#### Data Type
-
-* If string, the name of the custom View class;
-* If object, a subclass of `View`;
-
-#### Default
-
-View
+<dl>
+	<dt>Data Type</dt>
+	<dd>
+		If string, the name of the custom View class;<br/>
+		If object, a subclass of `View`;
+	</dd>
+	<dt>Default</dt>
+	<dd>View</dd>
+</dl>
 
 ### cookies.lifetime
 
 Determines the lifetime of Cookies created by the Slim app.
 
-#### Data Type
-
-* If integer, a valid UNIX timestamp;
-* If string, anything that can be parsed by `strtotime` to extrapolate a valid UNIX timestamp.
-
-#### Default
-
-20 minutes
+<dl>
+	<dt>Data Type</dt>
+	<dd>
+		If integer, a valid UNIX timestamp;<br/>
+		If string, anything that can be parsed by `strtotime` to extrapolate a valid UNIX timestamp.
+	</dd>
+	<dt>Default</dt>
+	<dd>20 minutes</dd>
+</dl>
 
 ### cookies.path
 
 Determines the default browser Cookie path if none specified with `Slim::setCookie` or `Slim::setEncryptedCookie`.
 
-#### Data Type
-
-string
-
-#### Default
-
-/
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>/</dd>
+</dl>
 
 ### cookies.domain
 
 Determies the default browser Cookie domain if none specified with `Slim::setCookie` or `Slim::setEncryptedCookie`.
 
-#### Data Type
-
-string
-
-#### Default
-
-null
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>null</dd>
+</dl>
 
 ### cookies.secure
 
 Should the Slim application transfer Cookies over SSL/HTTPS only?
 
-#### Data Type
-
-boolean
-
-#### Default
-
-false
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>false</dd>
+</dl>
 
 ### cookies.httponly
 
 Should the Slim application transfer Cookies using the HTTP protocol only?
 
-#### Data Type
-
-boolean
-
-#### Default
-
-false
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>false</dd>
+</dl>
 
 ### cookies.secret_key
 
 The secret key used for browser Cookie encryption. See `Slim::setEncryptedCookie`. This field is required if you use encrypted Cookies in your Slim application.
 
-#### Data Type
-
-string
-
-#### Default
-
-CHANGE_ME
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>CHANGE_ME</dd>
+</dl>
 
 ### cookies.cipher
 
 The **mcrypt** cipher used for browser Cookie encryption. You can see a list of available ciphers at <http://php.net/manual/en/mcrypt.ciphers.php>.
 
-#### Data Type
-
-PHP constant (see URL above)
-
-#### Default
-
-MCRYPT\_RIJNDAEL\_256
+<dl>
+	<dt>Data Type</dt>
+	<dd>PHP constant (see URL above)</dd>
+	<dt>Default</dt>
+	<dd>MCRYPT_RIJNDAEL_256</dd>
+</dl>
 
 ### cookies.cipher\_mode
 
 The **mcrypt** cipher mode used for browser Cookie encryption. You can see a list of available cipher modes at <http://www.php.net/manual/en/mcrypt.constants.php>
 
-#### Data Type
-
-PHP constant (see URL above)
-
-#### Default
-
-MCRYPT\_MODE\_CBC
+<dl>
+	<dt>Data Type</dt>
+	<dd>PHP constant (see URL above)</dd>
+	<dt>Default</dt>
+	<dd>MCRYPT_MODE_CBC</dd>
+</dl>
 
 ### cookies.encrypt
 
 Should `Slim::setEncryptedCookie()` encrypt browser Cookie values?
 
-#### Data Type
-
-boolean
-
-#### Default
-
-true
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>true</dd>
+</dl>
 
 ### cookies.user_id
 
 When using `Slim::setEncryptedCookie`, you can ensure the encrypted cookie is only available for a given user identifier. After you authenticate a user, set this value with `Slim::config('cookies.user_id', THE_USER_ID)` to ensure all Cookies set during the give user's session are only available for that user.
 
-#### Data Type
-
-string
-
-#### Default
-
-DEFAULT
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>DEFAULT</dd>
+</dl>
 
 Any of the settings shown above may also be specified using `Slim::config()`.
 
