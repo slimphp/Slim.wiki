@@ -48,3 +48,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 * Add Slim app logging
 * Improve test coverage for Request and Response
 * Ensure inline documentation for Slim classes is complete
+
+## Long Term Features
+
+* Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
