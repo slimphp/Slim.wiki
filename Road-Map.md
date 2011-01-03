@@ -25,7 +25,6 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 * Content negotiation (on pause for a bit)
 * <del>Authentication</del><ins>Removing from 1.1. Someone can feel free to create an authentication plugin using the new Hook Plugin System. I don't think this needs to be hard-coded into the core framework.</ins>
 * Routing updates
-    * User-agent route conditions
     * Application-wide route conditions
     * <del>Optional route segments with default values</del> <ins>Done. See develop branch.</ins>
 * Clean up `Slim::configure` settings. Move `$templates_dir` into `View`, like other custom Views
