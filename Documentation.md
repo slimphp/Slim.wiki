@@ -424,6 +424,24 @@ Slim lets you assign conditions to route parameters. If the specified conditions
 
 You only need to call the <code>conditions</code> method passing in an associative array whose keys match any of the route's parameters, and whose values are regular expressions.
 
+### Application-wide Default Route Conditions
+
+If many of your Slim application Routes accept the same parameters and use the same conditions, you can define default application-wide Route conditions like this:
+
+	Route::setDefaultConditions(array(
+		'firstName' => '[a-zA-Z]{3,}'
+	));
+
+Define application-wide Route conditions **before** you create your Routes. When you create a Route, it will automatically be assigned any application-wide Route conditions defined with `Route::setDefaultConditions()`. If for whatever reason you need to get the application-wide default conditions, you can fetch them with `Route::getDefaultConditions()` which returns an array exactly as the default Route conditions were defined.
+
+You may override a default Route condition by redefining the Route's condition like this:
+
+	Slim::get('/hello/:firstName', $callable)->conditions(array('firstName' => '[a-z]{10,}'));
+
+You may append new conditions to a given Route like this:
+
+	Slim::get('/hello/:firstName/:lastName', $callable)->conditions(array('lastName' => '[a-z]{10,}'));
+
 [Back to Top](#slim-toc)
 
 <h2><a name="named-routes">Named Routes</a></h2>
