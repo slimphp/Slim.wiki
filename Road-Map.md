@@ -27,7 +27,6 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 * Routing updates
     * Application-wide route conditions
     * <del>Optional route segments with default values</del> <ins>Done. See develop branch.</ins>
-* Clean up `Slim::configure` settings. Move `$templates_dir` into `View`, like other custom Views
 
 ## Version 1.0 (Released November 2, 2010)
 
