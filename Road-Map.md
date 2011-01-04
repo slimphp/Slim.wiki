@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated November 23, 2010*
+*Updated January 3, 2011*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -50,4 +50,5 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Long Term Features
 
+* HTTP OPTIONS and TRACE method support
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
