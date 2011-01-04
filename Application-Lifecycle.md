@@ -22,12 +22,7 @@ The Router object acts as a controller for your Slim application's routes (see S
 
 ### Default Settings
 
-The default settings are:
-
-* Logging enabled
-* Logging directory is `./logs`
-* Templates directory is `./templates`
-* Cookies expire after 20 minutes
+See "Application Settings" in the Documentation.
 
 ### Default Error and Not Found Handlers
 
@@ -37,7 +32,7 @@ The default Not Found handler will display a brief message and return a 404 resp
 
 ## Running Your Application
 
-After you have initialized your application and added routes, you will call `Slim::init()`. This executes your Slim application. 
+After you have initialized your application and added routes, you will call `Slim::run()`. This executes your Slim application. 
 
 1. Slim first activates output buffering.
 2. Next, Slim will iterate through each route that matches the current request in the order the routes were specified. The first matching route to successfully dispatch will determine the response returned to the client; "dispatch" means that the callable object attached to the given route will be invoked and potentially provided a set of arguments. 
