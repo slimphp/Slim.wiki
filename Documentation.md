@@ -9,7 +9,7 @@
     * <a href="#slim-settings-after-init">Configure Slim after initialization</a>
 * <a href="#routes">RESTful Routes</a>
     * <a href="#route-params">Route Parameters <strong>NEW</strong></a>
-    * <a href="#route-conditions">Route Conditions</a>
+    * <a href="#route-conditions">Route Conditions <strong>NEW</strong></a>
     * <a href="#named-routes">Named Routes</a>
     * <a href="#url-helper">URL Helper</a>
     * <a href="#halting">Halting</a>
