@@ -17,12 +17,13 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.1 (In Progress)
 
+* Better application logging
 * <del>View interface updates</del>
     * The View class now has a brand new method interface
     * In custom View classes, CustomView::render() should `return` output rather than `echo` output
     * View now supports `View::render()` to **return** a rendered template, and `View::display()` to **echo** a rendered template
 * <del>Plugin architecture</del><ins>See <https://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation#slim-plugins></ins>
-* Content negotiation (on pause for a bit)
+* <del>Content negotiation</del> <ins>Removed from 1.1. Will be scheduled for later release.</ins>
 * <del>Authentication</del><ins>Removing from 1.1. Someone can feel free to create an authentication plugin using the new Hook Plugin System. I don't think this needs to be hard-coded into the core framework.</ins>
 * Routing updates
     * <del>Application-wide route conditions</del> <ins>Done. See develop branch.</ins>
