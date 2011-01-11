@@ -28,7 +28,9 @@
     * <a href="#custom-views">Custom Views</a>
     * <a href="#view-data">Setting View Data <strong>NEW</strong></a>
 * <a href="#slim-plugins">Plugins</a>
-* <a href="#logging">Logging</a>
+* <a href="#logging">Logging <strong>NEW</strong></a>
+    * <a href="#default-logger">Default Logger</a>
+    * <a href="#custom-logger">Custom Loggers</a>
 * <a href="#errors">Error Handling</a>
 
 <h2><a name="overview">Overview</a></h2>
@@ -1042,29 +1044,71 @@ This example appends routes to an existing Slim application. This demonstrates h
 
 <h2><a name="logging">Logging</a></h2>
 
-Slim supports logging *out of the box*. By default, logging is enabled. You can enable or disable Slim logging with:
+The Slim PHP 5 framework includes a `Log` class that sends messages of varying importance to a specific output. Use the following static methods provided by the `Log` class to log objects in a Slim PHP 5 application.
 
-	//Enable logging
-	Slim::config('log', true);
+	Log::debug($var);
 	
-	//Disable logging
-	Slim::config('log', false);
+	Log::info($var);
 	
-You should also specify the log files directory. Slim will write a unique log file per day into this directory. By default, Slim will write log files to `./logs` (relative to bootstrap.php). You may define a custom log file directory with:
-
-	Slim::config('log_dir', '/path/to/log/directory');
-
-Slim will automatically log application errors and exceptions. You can also manually write to the log file with:
-
-	Slim::log('This is the log message', Slim::ERROR);
-
-The first argument is the log message (required), and the second argument is the type of log message (optional). Possible message types are:
-
-	Slim::ERROR
-	Slim::WARNING
-	Slim::NOTICE
+	Log::warn($var);
 	
-As stated in the [Application Settings](#settings) section, you should always define your application settings *immediately* after initializing your Slim application.
+	Log::error($var);
+	
+	Log::fatal($var);
+	
+Logging is disabled by default. Enable logging during Slim application initialization like this:
+
+	Slim::init(array(
+		'log.enable' => true
+	));
+
+<h3><a name="default-logger">Default Logger</a></h3>
+
+By default, assuming logging is enabled, Slim will use a default Logger that writes a unique log file per day to a user-defined filesystem directory.
+
+#### Log Directory
+
+If using the default Logger, you must specify the relative or absolute path to the log files directory, and this directory must be writable by PHP.
+
+	Slim::init(array(
+		'log.enable' => true,
+		'log.path' => '../path/to/logs'
+	));
+
+#### Log Level
+	
+The default Logger also allows you to filter which messages are written to the log file by importance, measured from 0 (most important) to 4 (least important):
+
+	Fatal (0) > Error (1) > Warn (2) > Info (3) > Debug (4)
+	
+If you tell Slim to log messages at level 4, Slim will log all messages. If you tell Slim to log messages at level 2, Slim will log Warn, Error, and Fatal messages. And so on. Define the logger level like this:
+
+	Slim::init(array(
+		'log.enable' => true,
+		'log.path' => '../path/to/logs',
+		'log.level' => 3
+	));
+	
+<h3><a name="custom-logger">Custom Logger</a></h3>
+
+You can provide a custom Logger to log objects to a database, to stdOut, to stdErr, to Twitter, to IRC, or to anywhere you see fit. The `Log` class mentioned above is merely an adapter and delegates the actual logging to a Logger object. The Logger object must implement this interface:
+
+	public function debug( mixed $object );
+	public function info( mixed $object );
+	public function warn( mixed $object );
+	public function error( mixed $object );
+	public function fatal( mixed $object );
+
+In this example, `$var` may be any data type; it is the responsibility of the `Logger` object to log the variable appropriately.
+
+Declare your custom Logger object during Slim application initialization like this:
+
+	Slim::init(array(
+		'log.enable' => true,
+		'log.logger' => new MyCustomLogger()
+	));
+	
+If you use a custom Logger, you may ignore the application settings `log.path` and `log.level`.
 
 [Back to Top](#slim-toc)
 
