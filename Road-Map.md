@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated January 3, 2011*
+*Updated January 10, 2011*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -17,7 +17,8 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.1 (In Progress)
 
-* Better application logging
+* Full inline documentation review.
+* <del>Better application logging</del> <ins>Done. See develop branch.</ins>
 * <del>View interface updates</del>
     * The View class now has a brand new method interface
     * In custom View classes, CustomView::render() should `return` output rather than `echo` output
