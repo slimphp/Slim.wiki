@@ -105,7 +105,7 @@ Enable or disable application logging.
 
 ### log.path
 
-Relative or absolute path to log files directory. Directory must be writable by PHP.
+Relative or absolute path to log files directory. Directory must be writable by PHP. This setting is only applicable if using the default Slim logger.
 
 <dl>
 	<dt>Data Type</dt>
@@ -116,7 +116,7 @@ Relative or absolute path to log files directory. Directory must be writable by 
 
 ### log.logger
 
-An instance of a custom logger class that implements the requried interface described in the <a href="#custom-logger">Custom Logger</a> section below. Only necessary if using a custom logger class. This setting is only applicable if using the default Slim logger.
+An instance of a custom logger class that implements the requried interface described in the <a href="#custom-logger">Custom Logger</a> section below. Leave `NULL` to use default Slim logger.
 
 <dl>
 	<dt>Data Type</dt>
