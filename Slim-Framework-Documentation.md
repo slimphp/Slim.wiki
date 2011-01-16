@@ -131,9 +131,9 @@ The level of messages to log using the default Slim logger. See <a href="#defaul
 
 <dl>
 	<dt>Data Type</dt>
-	<dd>Object</dd>
+	<dd>int</dd>
 	<dt>Default</dt>
-	<dd>null</dd>
+	<dd>4</dd>
 </dl>
 
 ### debug
