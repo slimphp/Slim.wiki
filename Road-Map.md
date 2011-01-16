@@ -15,6 +15,13 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 
 Slim uses the same Git workflow as described at <http://nvie.com/posts/a-successful-git-branching-model/>. The `master` branch will always represent the latest production-ready point release. The `develop` branch will contain the latest features pending the next point release; the `develop` branch is not guaranteed to be stable, but it will more than likely work since new features are developed locally on separate Git branches and only merged into the `develop` branch when thought to be stable.
 
+## Version 1.2 (In Progress)
+
+* New class auto loader (see [here](http://groups.google.com/group/php-standards/web/psr-0-final-proposal))
+* Improved debugging (Development, Production, Test modes)
+* Improved Hook and Filter system
+* Content negotiation
+
 ## Version 1.1 (Released January 16, 2011)
 
 * Full inline documentation review
