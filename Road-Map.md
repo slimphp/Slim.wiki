@@ -17,10 +17,14 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.2 (In Progress)
 
+* REST improvements
+    * Abstract URI parsing and handling from Request
+    * Abstract Mimetype parsing and handling from Request
+    * Content negotiation
+    * See <http://code.google.com/p/implementing-rest/wiki/RESTImplementationToolkit>
 * New class auto loader (see [here](http://groups.google.com/group/php-standards/web/psr-0-final-proposal))
 * Improved debugging (Development, Production, Test modes)
 * Improved Hook and Filter system
-* Content negotiation
 
 ## Version 1.1 (Released January 16, 2011)
 
