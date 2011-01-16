@@ -183,7 +183,7 @@ PHP code must always be delimited by the full-form, standard PHP tags.
 
 #### Indentation
 
-Your code should be indented using `TAB` characters.
+Your code should be indented using four (4) spaces. Do not use the TAB character.
 
 #### Line Endings
 
