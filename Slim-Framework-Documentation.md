@@ -1,19 +1,21 @@
-<h1>Documentation (Master Branch)</h1>
+<h1>Documentation (Develop Branch)</h1>
 
 <h2 id="slim-toc">Table of Contents</h2>
 
 * <a href="#overview">Overview</a>
-* <a href="#init">Initialize Slim</a>
-    * <a href="#settings">Application Settings</a>
+* <a href="#system-requirements">System Requirements</a>
+* <a href="#init">Initialize Slim <strong>NEW</strong></a>
+    * <a href="#settings">Application Settings <strong>NEW</strong></a>
+    * <a href="#slim-settings-after-init">Configure Slim after initialization</a>
 * <a href="#routes">RESTful Routes</a>
-    * <a href="#route-params">Route Parameters</a>
-    * <a href="#route-conditions">Route Conditions</a>
+    * <a href="#route-params">Route Parameters <strong>NEW</strong></a>
+    * <a href="#route-conditions">Route Conditions <strong>NEW</strong></a>
     * <a href="#named-routes">Named Routes</a>
     * <a href="#url-helper">URL Helper</a>
     * <a href="#halting">Halting</a>
     * <a href="#route-passing">Passing</a>
     * <a href="#redirects">Redirects</a>
-    * <a href="#custom-404">Custom 404 Page</a>
+    * <a href="#custom-404">Custom Not Found Page</a>
     * <a href="#error-handler">Custom Error Page</a>
     * <a href="#trailing-slashes">Trailing Slashes</a>
 * <a href="#request">The Request Object</a>
@@ -21,59 +23,249 @@
 * <a href="#caching">HTTP Caching</a>
     * <a href="#caching-etag">ETag</a>
     * <a href="#caching-last-modified">LastModified</a>
-* <a href="#sessions">Sessions DEPRECATED</a>
-* <a href="#slim-cookies-develop">Cookies</a>
-* <a href="#views">Views</a>
+* <a href="#slim-cookies-develop">Cookies <strong>NEW</strong></a>
+* <a href="#views">Views <strong>NEW</strong></a>
     * <a href="#custom-views">Custom Views</a>
-    * <a href="#view-data">Setting View Data</a>
+    * <a href="#view-data">Setting View Data <strong>NEW</strong></a>
 * <a href="#slim-plugins">Plugins</a>
-* <a href="#callbacks">Before and After Callbacks</a>
-* <a href="#logging">Logging</a>
+* <a href="#logging">Logging <strong>NEW</strong></a>
+    * <a href="#default-logger">Default Logger</a>
+    * <a href="#custom-logger">Custom Loggers</a>
 * <a href="#errors">Error Handling</a>
 
 <h2><a name="overview">Overview</a></h2>
 
-Slim lets you build a complete PHP web service with only a single PHP file. It's quite simple. The typical process for writing a Slim application is:
+Slim lets you build a complete PHP web service with only a single PHP file. The typical process for writing a Slim application is:
 
-	//Require Slim
+	//1. Require Slim
 	require('slim/Slim.php');
 
-	//Initialize Slim
+	//2. Initialize Slim
 	Slim::init();
 
-	//Define routes
+	//3. Define routes
 	Slim::get('/books/:id', function ($id) {
 		//Show book with id = $id
 	});
 
-	//Run Slim
+	//4. Run Slim
 	Slim::run();
-	
+
+<h2><a name="system-requirements">System Requirements</a></h2>
+
+* PHP 5.1 or newer
+* Encrypted Cookies require `mcrypt` extension
+
 <h2>Require Slim</h2>
 
 The first thing you must do is `require()` Slim into your bootstrap file. If you move the `slim/` directory elsewhere on your file system, it is important that you keep Slim's dependencies in the same directory as `Slim.php`. Keeping the files together enables you to only require `Slim.php` and have the other files required automatically for you. Assuming the `slim/` directory is on your include path, you only need to call:
 
-	require('slim/Slim.php');
+	require 'slim/Slim.php';
 	
 [Back to Top](#slim-toc)
 
 <h2><a name="init">Initialize Slim</a></h2>
-	
-After you require Slim, you need to initialize Slim. Initializing Slim instantiates a new Slim app behind the scenes. To initialize Slim:
+
+After you require Slim, initialize your Slim application with:
 
 	Slim::init();
 
-If you will use a [custom View](#views) to render templates, you can set your custom View and initialize Slim at the same time. Let's pretend I have a custom View class called **TwigView**. I would pass the name of my custom View, "TwigView", into the `Slim::init()` method like this:
+The `Slim::init()` method accepts an optional associative array to customize the Slim application settings during application initialization. You can see a list of available settings below. If you use a [custom View](#views) in your Slim app, you can set your custom View (among other options) when you initialize your Slim application.
 
-	Slim::init('TwigView');
+Let's pretend I have a custom View class called **TwigView**. I would pass the name or an instance of my **TwigView** class into the `Slim::init()` method like this:
 
-It is important that you only initialize Slim once.
+    //As a string
+	Slim::init(array(
+	    'view' => 'TwigView'   
+	));
+	
+	//Or, as an instance
+	Slim::init(array(
+	    'view' => new TwigView() 
+	));
+
+It is important that you only initialize Slim once, so use only one of the examples above to specify your custom View class.
 
 [Back to Top](#slim-toc)
 
 <h2><a name="settings">Application Settings</a></h2>
 
-A Slim application can be customized with configuration settings using `Slim::config()`. For example, you can use `Slim::config()` to enable or disable logging, show or hide errors screens, and define your log and templates directories. Although there are several built-in Slim application settings (see below), you are free to define your own custom settings as you need.
+To configure your Slim application, pass an associative array into the `Slim::init()` method. The available settings are:
+
+### log
+
+Enable or disable application logging.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>true</dd>
+</dl>
+
+### log_dir
+
+Relative or absolute filesystem path to log files directory.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>./logs</dd>
+</dl>
+
+### debug
+
+Enable or disable application debugging. If `true`, Slim provides debugging information for Errors and Exceptions. If `false`, Slim will call the user-defined Error Handler instead.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>true</dd>
+</dl>
+
+### templates_dir
+
+Relative or absolute filesystem path to template files directory used by the application View.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>./templates</dd>
+</dl>
+
+### view
+
+Determines the View class used by the Slim application.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>
+		If string, the name of the custom View class;<br/>
+		If object, a subclass of `View`;
+	</dd>
+	<dt>Default</dt>
+	<dd>View</dd>
+</dl>
+
+### cookies.lifetime
+
+Determines the lifetime of Cookies created by the Slim app.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>
+		If integer, a valid UNIX timestamp;<br/>
+		If string, anything that can be parsed by `strtotime` to extrapolate a valid UNIX timestamp.
+	</dd>
+	<dt>Default</dt>
+	<dd>20 minutes</dd>
+</dl>
+
+### cookies.path
+
+Determines the default browser Cookie path if none specified with `Slim::setCookie` or `Slim::setEncryptedCookie`.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>/</dd>
+</dl>
+
+### cookies.domain
+
+Determies the default browser Cookie domain if none specified with `Slim::setCookie` or `Slim::setEncryptedCookie`.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>null</dd>
+</dl>
+
+### cookies.secure
+
+Should the Slim application transfer Cookies over SSL/HTTPS only?
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>false</dd>
+</dl>
+
+### cookies.httponly
+
+Should the Slim application transfer Cookies using the HTTP protocol only?
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>false</dd>
+</dl>
+
+### cookies.secret_key
+
+The secret key used for browser Cookie encryption. See `Slim::setEncryptedCookie`. This field is required if you use encrypted Cookies in your Slim application.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>CHANGE_ME</dd>
+</dl>
+
+### cookies.cipher
+
+The **mcrypt** cipher used for browser Cookie encryption. You can see a list of available ciphers at <http://php.net/manual/en/mcrypt.ciphers.php>.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>PHP constant (see URL above)</dd>
+	<dt>Default</dt>
+	<dd>MCRYPT_RIJNDAEL_256</dd>
+</dl>
+
+### cookies.cipher\_mode
+
+The **mcrypt** cipher mode used for browser Cookie encryption. You can see a list of available cipher modes at <http://www.php.net/manual/en/mcrypt.constants.php>
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>PHP constant (see URL above)</dd>
+	<dt>Default</dt>
+	<dd>MCRYPT_MODE_CBC</dd>
+</dl>
+
+### cookies.encrypt
+
+Should `Slim::setEncryptedCookie()` encrypt browser Cookie values?
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>boolean</dd>
+	<dt>Default</dt>
+	<dd>true</dd>
+</dl>
+
+### cookies.user_id
+
+When using `Slim::setEncryptedCookie`, you can ensure the encrypted cookie is only available for a given user identifier. After you authenticate a user, set this value with `Slim::config('cookies.user_id', THE_USER_ID)` to ensure all Cookies set during the give user's session are only available for that user.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>string</dd>
+	<dt>Default</dt>
+	<dd>DEFAULT</dd>
+</dl>
+
+Any of the settings shown above may also be specified using `Slim::config()`.
+
+<h2 id="slim-settings-after-init">Configure Slim after initialization</h2>
 
 ### Define a setting
 
@@ -92,23 +284,6 @@ If you need to define a lot of application settings, you can do so at once by pa
 	$settingValue = Slim::config('foo'); //returns 'bar'
 	
 If the requested setting does not exist, `Slim::config()` returns `NULL` instead.
-
-### Built-in Settings
-
-Slim sets several settings automatically when you initialize your Slim application. These settings are:
-
-<dl>
-	<dt>log</dt>
-	<dd>Boolean. Should Slim enable application logging? Default: <code>TRUE</code>.</dd>
-	<dt>log_dir</dt>
-	<dd>String. Absolute or relative path to the log files directory. Default: <code>./logs</code> (relative to bootstrap.php)</dd>
-	<dt>debug</dt>
-	<dd>Boolean. Should Slim display detailed errors screens for debugging? If <code>FALSE</code>, Slim will instead invoke your custom Error handler if available to display a visitor-friendly error screen. Default: <code>TRUE</code>.</dd>
-	<dt>templates_dir</dt>
-	<dd>String. Absolute or relative path to the templates directory. This defines the root directory used by the View class to lookup template files. Default: <code>./templates</code>(relative to bootstrap.php).</dd>
-</dl>
-
-**It is important that you define your application settings immediately after you initialize the Slim application**
 
 [Back to Top](#slim-toc)
 
@@ -222,6 +397,23 @@ As you may have noticed above, you can embed parameters into your routes. In thi
 
 To create a URL parameter, simple prepend ":" to the parameter name in the route pattern. When the route is matched to the current request, the values for each route parameter are passed into the associated callback function, in order of appearance.
 
+### Optional Route Parameters
+
+You may also have optional route segments. These are ideal for using one route for a blog archive. To declare route parameters optional, specify your route pattern like this:
+
+	Slim::get('/archive(/:year(/:month(/:day)))', function ($year = 2010, $month = 12, $day = 05) {});
+
+As you can see, each subsequent route segment is optional. This route will accept HTTP requests for:
+
+	/archive
+	/archive/2010
+	/archive/2010/12
+	/archive/2010/12/05
+
+If an optional route segment is omitted from the HTTP request, the default values in the callback signature are used instead.
+
+Currently, you can only use optional route segments in situations like the example above where each route segment is subsequently optional.
+
 [Back to Top](#slim-toc)
 
 <h2><a name="route-conditions">Route Conditions</a></h2>
@@ -233,6 +425,24 @@ Slim lets you assign conditions to route parameters. If the specified conditions
 	})->conditions(array('year' => '(19|20)\d\d'));
 
 You only need to call the <code>conditions</code> method passing in an associative array whose keys match any of the route's parameters, and whose values are regular expressions.
+
+### Application-wide Default Route Conditions
+
+If many of your Slim application Routes accept the same parameters and use the same conditions, you can define default application-wide Route conditions like this:
+
+	Route::setDefaultConditions(array(
+		'firstName' => '[a-zA-Z]{3,}'
+	));
+
+Define application-wide Route conditions **before** you create your Routes. When you create a Route, it will automatically be assigned any application-wide Route conditions defined with `Route::setDefaultConditions()`. If for whatever reason you need to get the application-wide default conditions, you can fetch them with `Route::getDefaultConditions()` which returns an array exactly as the default Route conditions were defined.
+
+You may override a default Route condition by redefining the Route's condition like this:
+
+	Slim::get('/hello/:firstName', $callable)->conditions(array('firstName' => '[a-z]{10,}'));
+
+You may append new conditions to a given Route like this:
+
+	Slim::get('/hello/:firstName/:lastName', $callable)->conditions(array('lastName' => '[a-z]{10,}'));
 
 [Back to Top](#slim-toc)
 
@@ -296,7 +506,7 @@ This method will automatically set the necessary HTTP Location header and status
 
 [Back to Top](#slim-toc)
 
-<h2><a name="custom-404">Custom 404 Page</a></h2>
+<h2><a name="custom-404">Custom Not Found Page</a></h2>
 
 It is an inevitability that someone will request a page that does not exist. Slim lets you easily define a custom Not Found handler with `Slim::notFound()`. The Not Found handler will be invoked when a matching route is not found for the current HTTP request. **This method may be invoked in two different contexts.**
 
@@ -333,13 +543,9 @@ If you invoke `Slim::notFound()` *without* any parameters, this method assumes y
 
 Slim routes automatically provide pretty URLs and intelligent redirection — behavior very similar to the Apache web server. Here are two example routes:
 
-	Slim::get('/services/', function () {
-
-	});
+	Slim::get('/services/', function () {});
 	
-	Slim::get('/contact', function () {
-	
-	});
+	Slim::get('/contact', function () {});
 	
 At first glance, both routes appear similar. However, in the first route example, the canonical URL for the *services* route has a trailing slash. It acts the same as a *folder*; accessing it without a trailing slash will prompt Slim to redirect to the canonical URL with the trailing slash.
 
@@ -476,102 +682,136 @@ Setting a last modified with Slim is very simple. You only need to call `Slim::l
 
 [Back to Top](#slim-toc)
 
-<h2><a name="sessions">Sessions (Deprecated in v1.1... see "Cookies" below)</a></h2>
+<h2><a name="slim-cookies-develop">Cookies</a></h2>
 
-Slim lets you store persistent session variables that will be accessible across multiple HTTP requests with `Slim::session()`. Session variables will remain available until the variable expires or is cleared. Slim's session implementation is built on top of browser cookies; therefore, each session variable's value may not be larger then 4KB in size.
+Slim provides easy-to-use Cookie management with `Slim::getCookie()` and `Slim::setCookie()`. Slim also provides very secure encrypted Cookie management with `Slim::setEncryptedCookie()` and `Slim::getEncryptedCookie()`.
 
-`Slim::session()` acts as both a getter and a setter. If you invoke `Slim::session()` and specify only the first parameter, this will return the value of the cookie with the specified name, or NULL if said cookie does not exist. If you invoke `Slim::session()` with two or more parameters, this method will create a new Cookie with the given name, value, and other options. If a Cookie with the same name already exists, that cookie will be overwritten when the Response is sent to the client.
+### Getting Normal Cookies
 
-To "delete" a Session variable, create a new Session variable with the same
-name and set its value to FALSE, NULL, or an empty string. Here are some examples of Slim session variables.
+Assume a normal Cookie exists with name **foo** and value **bar**. This Cookie already exists in the web browser cache and is passed to the Slim application within the HTTP request. We can retrieve the Cookie value like this:
 
-	//Get a cookie value
-	$value = Slim::session('name');
-
-	//Set cookie value
-	Slim::session('name', 'value');
+	$value = Slim::getCookie('foo'); //$value === 'bar'
 	
-`Slim::session()` has the same method signature as PHP's `setcookie()` function. So you could set a session variable like this:
+If you attempt to retrieve a Cookie that does not exist in the HTTP request, NULL is returned.
 
-	//Set a cookie value for a specific domain with HTTPS
-	Slim::session('name', 'value', time()+3600, '/', 'domain.com', true, true);
-
-[Back to Top](#slim-toc)
-
-<h2><a name="slim-cookies-develop">Cookies (Develop Branch Only)</a></h2>
-
-### Getting Cookies
-
-Slim provides easy-to-use Cookie management with `Slim::getCookie()` and `Slim::setCookie()`. Assume a Cookie exists with name **foo** and value **bar**. This Cookie already exists in the web browser cache and is passed to the Slim application within the HTTP request. We can retrieve the Cookie value like this:
-
-	$value = Slim::getCookie('foo');
-	//$value === 'bar'
+	$value = Slim::getCookie('doesNotExist'); //$value === NULL
 	
-If you attempt to retrieve a Cookie that does not exist, NULL is returned.
+### Getting Encrypted Cookies
 
-	$value = Slim::getCookie('doesNotExist');
-	//$value === NULL
+Assume an encrypted Cookie exists with name **foo** and an value **bar** (before encryption). This Cookie already exists in the web browser cache and is passed to the Slim application within the HTTP request. We can retrieve the Cookie value like this:
+
+	$value = Slim::getEncryptedCookie('foo'); //$value === 'bar'
 	
-Notice that `Slim::getCookie()` will return **the value** of the Cookie. If you need to obtain the internal Cookie object for a Cookie set during the current request, you should use `Slim::response()->getCookie()` instead.
+If you attempt to retrieve an encrypted Cookie that does not exist in the HTTP request, NULL is returned.
+
+	$value = Slim::getEncryptedCookie('doesNotExist'); //$value === NULL
+	
+### Setting Normal Cookies
+
+It is very easy to set a normal Cookie. This example sets a Cookie with name **foo** and value **bar**.
 
 	Slim::setCookie('foo', 'bar');
-	$cookie = Slim::response()->getCookie('foo');
-	$cookieClass = get_class($cookie);
-	//$cookieClass === 'Cookie'
 	
-Feel free to explore the cookie-related methods in class `Response` and `Cookie` for interacting with the actual Cookie objects.
-	
-### Setting Cookies
+This assigns a new Cookie to the Response object that will be returned to the client in the HTTP response. The Cookie will be accessible to `Slim::getCookie()` in the subsequent HTTP request.
 
-It is also very easy to set a Cookie with Slim. This example sets a Cookie with name **newCookie** and value **newCookieValue**.
-
-	Slim::setCookie('newCookie', 'newCookieValue');
-	
-This will assign a new Cookie to the Response object that will be returned to the client. The Cookie will be accessible to `Slim::getCookie()` in the subsequent HTTP request.
-
-Notice how we only specified a name and a value. What if we wanted to set a specific expiration time for the Cookie? There are several ways to do this:
+The default Cookie lifetime is 20 minutes. You can change the default lifetime by setting the `cookie.lifetime` value with `Slim::init()` as shown above in "<a href="#settings">Application Settings</a>". Or, you can override the default expiration time like this:
 
 	//Cookie will expire one hour from now
-	Slim::setCookie('newCookie', 'newCookieValue', 3600);
+	Slim::setCookie('foo', 'bar', time() + 3600);
 	
-In the above example, we set the expiration time as 3600 seconds from now. If the third argument is an integer (and greater than 0), the argument is considered to be the number of seconds from now when the Cookie will expire.
+If the third argument is a string, it is converted to a UNIX timestamp with `strtotime()`.
 
 	//Cookie will expire one hour from now
-	Slim::setCookie('newCookie', 'newCookieValue', '1 hour');
-	
-In the above example, we set the expiration time as '1 hour' from now. If the third argument is a string, it is parsed with `strtotime()` and determines the amount of time from now when the Cookie will expire.
+	Slim::setCookie('foo', 'bar', '1 hour');
+
+If the third argument is an integer and is `0`, the cookie will expire when the visitor's session expires (usually when he closes his browser).
 
 	//Cookie will expire when session expires
 	Slim::setCookie('newCookie', 'newCookieValue', 0);
-	
-In the above example, we set the expiration time as `0`. If the third argument is 0 (an integer), then the Cookie will expire when the client session ends (usually when the website visitor closes his or her browser).
+
+It is also possible to override other default Cookie values (see "<a href="#settings">Application Settings</a>") like this:
 
 	//Cookie with all possible attributes
 	Slim::setCookie(
-		'newCookie',		//name
-		'newCookieValue',	//value
-		'1 hour',			//expiration from now
-		'/',				//path
+		'foo',              //name
+		'bar',              //value
+		'1 hour',           //expiration from now
+		'/',                //path
 		'joshlockhart.com',	//domain
 		true,				//secure?
 		true				//http only?
 	);
-
-**Important** When you set a cookie, if you do not explicitly set the fourth argument, it will be set to the current URI path. For example, if I set a cookie without the fourth argument for a route at "/foo/bar", the cookie's path will be "/foo/bar"... and the cookie will only be valid for pages at or below that URI path.
 	
-### Configure Cookies
+### Setting Encrypted Cookies
 
-As shown above, a default Cookie expiration time will be used if you do not provide an expiration time in `Slim::setCookie()`. To configure the default Cookie expiration time, do so in `Slim::config()` like this:
+It is very easy to set an encrypted Cookie. By default, Slim will encrypt your Cookies using AES-256 encryption. This example sets a Cookie with name **foo** and value **bar**.
 
-	Slim::config('cookies.expire_after', '20 minutes');
+	Slim::setEncryptedCookie('foo', 'bar');
 	
-If you do not explicitly set your own expiration time in `Slim::config()`, the default Cookie lifetime is 20 minutes.
+This assigns a new encrypted Cookie to the Response object that will be returned to the client in the HTTP response. The Cookie will be accessible to `Slim::getEncryptedCookie()` in the subsequent HTTP request.
+
+The default Cookie lifetime is 20 minutes. You can change the default lifetime by setting the `cookie.lifetime` value with `Slim::init()` as shown above in "<a href="#settings">Application Settings</a>". Or, you can override the default expiration time like this:
+
+	//Cookie will expire one hour from now
+	Slim::setEncryptedCookie('foo', 'bar', time() + 3600);
+	
+If the third argument is a string, it is converted to a UNIX timestamp with `strtotime()`.
+
+	//Cookie will expire one hour from now
+	Slim::setEncryptedCookie('foo', 'bar', '1 hour');
+
+If the third argument is an integer and is `0`, the Cookie will expire when the visitor's session expires (usually when he closes his browser).
+
+	//Cookie will expire when session expires
+	Slim::setEncryptedCookie('foo', 'bar', 0);
+
+It is also possible to override other default Cookie values (see "<a href="#settings">Application Settings</a>") like this:
+
+	//Cookie with all possible attributes
+	Slim::setCookie(
+		'foo',              //name
+		'bar',              //value
+		'1 hour',           //expiration from now
+		'/',                //path
+		'joshlockhart.com',	//domain
+		true,				//secure?
+		true				//http only?
+	);
+	
+#### Encrypted Cookie Settings
+
+If you use encrypted Cookies, it is very important that you configure the Cookie secret key during application initialization. The secret key is known only to your application and is used to encrypt and decrypt Cookie values.
+
+    Slim::init(array(
+        'cookies.secret_key' => 'Your app secret key'
+    ));
+
+For additional security, it is highly recommended that you configure the `cookies.user_id` setting after a user is authenticated by your application. This setting should be an identifier that uniquely identifies the authenticated user ensuring that any Cookies set for the current user are only valid for the current user and no one else. After user authentication, configure this setting like this:
+
+    Slim::config('cookies.user_id', THE_USER_ID);
+
+If you are an advanced user, you may also change the encryption cipher, cipher mode, and other Cookie-related settings with `Slim::init()` or `Slim::config()`. See "<a href="#settings">Application Settings</a>" above for these additional settings.
+
+### Configuring Cookies
+
+See "<a href="#settings">Application Settings</a>" above for Cookie-related application settings. Briefly, these settings are:
+
+* cookies.lifetime
+* cookies.path
+* cookies.domain
+* cookies.secure
+* cookies.httponly
+* cookies.secret_key
+* cookies.cipher
+* cookies.cipher_mode
+* cookies.encrypt
+* cookies.user_id
 
 [Back to Top](#slim-toc)
 
 <h2><a name="views">Views</a></h2>
 
-A View is a PHP class that renders a template. You can use a View to render a template within a Route callback function.
+A View is a PHP class that returns a rendered template. You can use a View to render a template within a Route callback function.
 
 	//For PHP >= 5.3
 	Slim::get('/books/:id', function ($id) {
@@ -607,7 +847,7 @@ By default, the built-in View class and all custom View classes will look for te
 
 	Slim::config('templates_dir', '/path/to/templates');
 	
-Be sure you specify your custom templates directory immediately after initializing your Slim application. This setting will be available in your View class by calling:
+Be sure you specify your custom templates directory during or immediately after application initialization. This setting will be available in your View class by calling:
 
 	$this->templatesDirectory();
 
@@ -615,15 +855,15 @@ Be sure you specify your custom templates directory immediately after initializi
 
 <h2><a name="custom-views">Custom Views</a></h2>
 
-A custom View is a PHP class that extends `View` and implements one method — `render()`. The custom View's  render method is passed the name of the template as its one and only function parameter.
+A custom View is a PHP class that extends `View` and implements one method — `render()`. The custom View's  render method is passed the name of the template as its one and only argument.
 
 	class CustomView extends View {
 		public function render( $template ) {
-			echo('The final rendered template');
+			return 'The final rendered template';
 		}
 	}
 
-The custom View can do whatever it wants, so long as it ultimately echoes the template's rendered output using `echo()`. A custom View makes it easy to integrate popular PHP templating systems, like [Twig](http://www.twig-project.org/) or [Smarty](http://www.smarty.net/).
+The custom View can do whatever it wants, so long as it ultimately **returns** the template's rendered output. A custom View makes it easy to integrate popular PHP templating systems, like [Twig](http://www.twig-project.org/) or [Smarty](http://www.smarty.net/).
 
 The View class will have access to any data passed to it by the `Slim::render()` method. The View can access this data array with `$this->data`. Here is an example.
 
@@ -654,31 +894,28 @@ To use your custom View, you must `require` the custom View class before you ini
 
 	require 'slim/Slim.php';
 	require 'customView.php';
+	Slim::init(array('view' => 'CustomView'));
 
-	//Pass the *name* of the custom View class
-	Slim::init('CustomView');
+It is also possible to pass a custom View object instance into `Slim::init`, rather than just the name of the custom View class. This may be helpful if your custom View requires special preparation before application initialization.
 
-It is also possible to pass a custom View object instance into `Slim::init`, rather than just the name of the custom View class. This may be helpful if your custom View requires special preparation.
-
-	$myView = new CustomView();
-	Slim::init($myView);
+	Slim::init(array('view' => new CustomView()));
 
 [Back to Top](#slim-toc)
 
 <h2><a name="view-data">Setting View Data</a></h2>
 
-To pass data into a View for use in your templates, use the `Slim::view()->data()` method. This method accepts an associative array as it's first and only parameter. The array keys are the template variable names, and the array values are the template variable values.
+To pass data into a View for use in your templates, you can use the `Slim::view()->setData()` or `Slim::view()->appendData()` methods.
 
-This method will not overwrite previously set data. Instead, it will merge the new data with existing data. This way you can set data (ie. the current user object or logged in status) in a *before callback* and set route-specific data in the appropriate route callback.
-
-	Slim::before(function () {
-		Slim::view()->data(array('loggedIn' => true));
-	});
-	Slim::get('/account', function () {
-		Slim::render('ordersTemplate.php', array('orders' => $orders));
-	});
-
-In this example, your `ordersTemplate.php` template will have access to both `loggedIn` and `orders` variables.
+	//Assign a single variable to the view
+	Slim::view()->setData('foo', 'bar');
+	
+	//Set the View data to an array;
+	//Overwrites existing data;
+	Slim::view()->setData(array('foo' => 'bar', 'one' => 1));
+	
+	//Append View data with associative array;
+	//Merges new data with existing data;
+	Slim::view()->appendData(array('foo' => 'bar'));
 	
 [Back to Top](#slim-toc)
 
@@ -807,29 +1044,71 @@ This example appends routes to an existing Slim application. This demonstrates h
 
 <h2><a name="logging">Logging</a></h2>
 
-Slim supports logging *out of the box*. By default, logging is enabled. You can enable or disable Slim logging with:
+The Slim PHP 5 framework includes a `Log` class that sends messages of varying importance to a specific output. Use the following static methods provided by the `Log` class to log objects in a Slim PHP 5 application.
 
-	//Enable logging
-	Slim::config('log', true);
+	Log::debug($var);
 	
-	//Disable logging
-	Slim::config('log', false);
+	Log::info($var);
 	
-You should also specify the log files directory. Slim will write a unique log file per day into this directory. By default, Slim will write log files to `./logs` (relative to bootstrap.php). You may define a custom log file directory with:
-
-	Slim::config('log_dir', '/path/to/log/directory');
-
-Slim will automatically log application errors and exceptions. You can also manually write to the log file with:
-
-	Slim::log('This is the log message', Slim::ERROR);
-
-The first argument is the log message (required), and the second argument is the type of log message (optional). Possible message types are:
-
-	Slim::ERROR
-	Slim::WARNING
-	Slim::NOTICE
+	Log::warn($var);
 	
-As stated in the [Application Settings](#settings) section, you should always define your application settings *immediately* after initializing your Slim application.
+	Log::error($var);
+	
+	Log::fatal($var);
+	
+Logging is disabled by default. Enable logging during Slim application initialization like this:
+
+	Slim::init(array(
+		'log.enable' => true
+	));
+
+<h3><a name="default-logger">Default Logger</a></h3>
+
+By default, assuming logging is enabled, Slim will use a default Logger that writes a unique log file per day to a user-defined filesystem directory.
+
+#### Log Directory
+
+If using the default Logger, you must specify the relative or absolute path to the log files directory, and this directory must be writable by PHP.
+
+	Slim::init(array(
+		'log.enable' => true,
+		'log.path' => '../path/to/logs'
+	));
+
+#### Log Level
+	
+The default Logger also allows you to filter which messages are written to the log file by importance, measured from 0 (most important) to 4 (least important):
+
+	Fatal (0) > Error (1) > Warn (2) > Info (3) > Debug (4)
+	
+If you tell Slim to log messages at level 4, Slim will log all messages. If you tell Slim to log messages at level 2, Slim will log Warn, Error, and Fatal messages. And so on. Define the logger level like this:
+
+	Slim::init(array(
+		'log.enable' => true,
+		'log.path' => '../path/to/logs',
+		'log.level' => 3
+	));
+	
+<h3><a name="custom-logger">Custom Logger</a></h3>
+
+You can provide a custom Logger to log objects to a database, to stdOut, to stdErr, to Twitter, to IRC, or to anywhere you see fit. The `Log` class mentioned above is merely an adapter and delegates the actual logging to a Logger object. The Logger object must implement this interface:
+
+	public function debug( mixed $object );
+	public function info( mixed $object );
+	public function warn( mixed $object );
+	public function error( mixed $object );
+	public function fatal( mixed $object );
+
+In this example, `$var` may be any data type; it is the responsibility of the `Logger` object to log the variable appropriately.
+
+Declare your custom Logger object during Slim application initialization like this:
+
+	Slim::init(array(
+		'log.enable' => true,
+		'log.logger' => new MyCustomLogger()
+	));
+	
+If you use a custom Logger, you may ignore the application settings `log.path` and `log.level`.
 
 [Back to Top](#slim-toc)
 
