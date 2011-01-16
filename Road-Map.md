@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated January 10, 2011*
+*Updated January 16, 2011*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -15,23 +15,17 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 
 Slim uses the same Git workflow as described at <http://nvie.com/posts/a-successful-git-branching-model/>. The `master` branch will always represent the latest production-ready point release. The `develop` branch will contain the latest features pending the next point release; the `develop` branch is not guaranteed to be stable, but it will more than likely work since new features are developed locally on separate Git branches and only merged into the `develop` branch when thought to be stable.
 
-## Version 1.1 (In Progress)
+## Version 1.1 (Released January 16, 2011)
 
-* New default template for fresh install
+* Full inline documentation review
+* New default template for fresh application install
 * Convert to 4-space indents instead of using TABs
-* <del>Support for HTTP HEAD requests</del>
-* <del>Full inline documentation review.</del>
-* <del>Better application logging</del> <ins>Done. See develop branch.</ins>
-* <del>View interface updates</del>
-    * The View class now has a brand new method interface
-    * In custom View classes, CustomView::render() should `return` output rather than `echo` output
-    * View now supports `View::render()` to **return** a rendered template, and `View::display()` to **echo** a rendered template
-* <del>Plugin architecture</del><ins>See <https://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation#slim-plugins></ins>
-* <del>Content negotiation</del> <ins>Removed from 1.1. Will be scheduled for later release.</ins>
-* <del>Authentication</del><ins>Removing from 1.1. Someone can feel free to create an authentication plugin using the new Hook Plugin System. I don't think this needs to be hard-coded into the core framework.</ins>
-* Routing updates
-    * <del>Application-wide route conditions</del> <ins>Done. See develop branch.</ins>
-    * <del>Optional route segments with default values</del> <ins>Done. See develop branch.</ins>
+* Support HTTP HEAD requests
+* New, extensible application logging
+* View interface updates
+* Plugin hook architecture
+* Application-wide route conditions
+* Optional route segments with default values
 
 ## Version 1.0 (Released November 2, 2010)
 
