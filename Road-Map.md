@@ -17,7 +17,8 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.1 (In Progress)
 
-* Full inline documentation review.
+* <del>Support for HTTP HEAD requests</del>
+* <del>Full inline documentation review.</del>
 * <del>Better application logging</del> <ins>Done. See develop branch.</ins>
 * <del>View interface updates</del>
     * The View class now has a brand new method interface
