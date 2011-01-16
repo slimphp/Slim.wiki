@@ -17,6 +17,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.1 (In Progress)
 
+* New default template for fresh install
 * Convert to 4-space indents instead of using TABs
 * <del>Support for HTTP HEAD requests</del>
 * <del>Full inline documentation review.</del>
