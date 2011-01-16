@@ -92,7 +92,7 @@ It is important that you only initialize Slim once, so use only one of the examp
 
 To configure your Slim application, pass an associative array into the `Slim::init()` method. The available settings are:
 
-### log
+### log.enable
 
 Enable or disable application logging.
 
@@ -100,18 +100,40 @@ Enable or disable application logging.
 	<dt>Data Type</dt>
 	<dd>boolean</dd>
 	<dt>Default</dt>
-	<dd>true</dd>
+	<dd>false</dd>
 </dl>
 
-### log_dir
+### log.path
 
-Relative or absolute filesystem path to log files directory.
+Relative or absolute path to log files directory. Directory must be writable by PHP.
 
 <dl>
 	<dt>Data Type</dt>
 	<dd>string</dd>
 	<dt>Default</dt>
 	<dd>./logs</dd>
+</dl>
+
+### log.logger
+
+An instance of a custom logger class that implements the requried interface described in the <a href="#custom-logger">Custom Logger</a> section below. Only necessary if using a custom logger class. This setting is only applicable if using the default Slim logger.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>Object</dd>
+	<dt>Default</dt>
+	<dd>null</dd>
+</dl>
+
+### log.level
+
+The level of messages to log using the default Slim logger. See <a href="#default-logger">Default Logger</a> below for a full description. This setting is only applicable if using the default Slim logger.
+
+<dl>
+	<dt>Data Type</dt>
+	<dd>Object</dd>
+	<dt>Default</dt>
+	<dd>null</dd>
 </dl>
 
 ### debug
