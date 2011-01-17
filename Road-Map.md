@@ -18,7 +18,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 ## Version 1.2 (In Progress)
 
 * REST improvements
-    * Abstract URI parsing and handling from Request
+    * <del>Abstract URI parsing and handling from Request</del>
     * Abstract Mimetype parsing and handling from Request
     * Content negotiation
     * See <http://code.google.com/p/implementing-rest/wiki/RESTImplementationToolkit>
