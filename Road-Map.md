@@ -23,6 +23,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
     * Content negotiation
     * See <http://code.google.com/p/implementing-rest/wiki/RESTImplementationToolkit>
 * <del>New class auto loader</del> (see [here](http://groups.google.com/group/php-standards/web/psr-0-final-proposal))
+* Work with or without web server URL rewriting
 * Improved debugging (Development, Production, Test modes)
 * Improved Hook and Filter system
 
