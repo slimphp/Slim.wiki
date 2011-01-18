@@ -62,5 +62,6 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Long Term Features
 
+* Route::urlWithparams(array(key => value))... more object oriented URL generation for a given route.
 * HTTP OPTIONS and TRACE method support
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
