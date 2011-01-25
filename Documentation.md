@@ -1115,11 +1115,11 @@ If you tell Slim to log messages at level 4, Slim will log all messages. If you 
 
 You can provide a custom Logger to log objects to a database, to stdOut, to stdErr, to Twitter, to IRC, or to anywhere you see fit. The `Log` class mentioned above is merely an adapter and delegates the actual logging to a Logger object. The Logger object must implement this interface:
 
-	public function debug( mixed $object );
-	public function info( mixed $object );
-	public function warn( mixed $object );
-	public function error( mixed $object );
-	public function fatal( mixed $object );
+	public function debug( mixed $var );
+	public function info( mixed $var );
+	public function warn( mixed $var );
+	public function error( mixed $var );
+	public function fatal( mixed $var );
 
 In this example, `$var` may be any data type; it is the responsibility of the `Logger` object to log the variable appropriately.
 
