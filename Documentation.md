@@ -659,7 +659,7 @@ Slim will automatically parse all HTTP request headers. You can access the Reque
 	$headers = Slim::request()->headers(); //returns array
 
 	//Get only the ACCEPT_CHARSET header
-	$charsets = Slim::request()->headers('HTTP_ACCEPT_CHARSET'); //returns string or NULL
+	$charsets = Slim::request()->headers('ACCEPT_CHARSET'); //returns string or NULL
 
 ### Request Cookies
 
