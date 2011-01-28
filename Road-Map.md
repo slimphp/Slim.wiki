@@ -19,7 +19,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 * REST improvements
     * Nested resource routing
-    * -Improved Request class-
+    * <del>Improved Request class</del>
     * <del>Abstract URI parsing and handling from Request</del>
     * Abstract Mimetype parsing and handling from Request
     * Content negotiation
