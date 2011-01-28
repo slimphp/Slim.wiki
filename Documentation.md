@@ -577,19 +577,13 @@ Why did I choose this behavior? This allows relative URLs to continue working if
 
 <h2><a name="request">The Request Object</a></h2>
 
-A Slim application has a Request object that provides details about the current HTTP request. This Request object determines how your Slim application will run: it provides the HTTP request method and the HTTP request URI among other things. To access the Request object, you can call:
+A Slim application has a Request object that provides details about the current HTTP request. This Request object provides the HTTP request headers, content type, method, uri, parameters, and raw body &mdash; among other things. You can get the Request object like this:
 	
-	$request = Slim::request();
-	
-<p class="note">
-	<strong>NOTE</strong>
-	You will typically use the Request object inside a Route's 
-	callback function.
-</p>
+	$request = Slim::request(); //Returns Slim_Http_Request object
 
-### Request Params
+### Request Parameters
 
-An HTTP request may have associated parameters (not to be confused with Route parameters above). To access the request parameters, you can call the Request object like this:
+An HTTP request may have associated parameters (not to be confused with Route parameters above). You can get the HTTP request parameters like this:
 
 	$paramValue = Slim::request()->params('paramName');
 
@@ -604,25 +598,81 @@ This method will first search PUT parameters, then POST parameters, then GET par
 	//PUT parameter
 	$paramValue = Slim::request()->put('paramName');
 
-If a parameter does not exist, each method above will return `NULL` rather than throwing an error. You can also call each function above *without* a parameter name to get an array of all parameters.
+If a parameter does not exist, each method above will return `NULL`. You can also call each function above *without* a parameter name to get an array of all parameters.
 
 	$allGetParams = Slim::request()->get();
 	$allPostParams = Slim::request()->post();
 	$allPutParams = Slim::request()->put();
 
-### Request Attributes
+### Request Method
 
-The Request object can tell you more about the HTTP request.
+Every HTTP request has a method (ie. GET, POST, PUT, DELETE, or HEAD). You can check for the Request method like this:
 
-	//Get the request URI
-	$uri = Slim::request()->resource;
+	//What IS the request method?
+	$method = Slim::request()->getMethod(); //ie. "PUT"
 
-	//Get the request method: GET, POST, PUT, or DELETE
-	$method = Slim::request()->method;
+	//Is this a GET request?
+	Slim::request()->isGet(); //returns true or false
 
-	//Is this an AJAX request?
-	$isAjax = Slim::request()->isAjax;
-	
+	//Is this a POST request?
+	Slim::request()->isPost(); //returns true or false
+
+	//Is this a PUT request?
+	Slim::request()->isPut(); //returns true or false
+
+	//Is this a DELETE request?
+	Slim::request()->isDelete(); //returns true or false
+
+	//Is this a HEAD request?
+	Slim::request()->isHead(); //returns true or false
+
+	//Is this a request made with Ajax/XHR?
+	Slim::request()->isAjax(); //returns true or false
+
+### Request URI
+
+Every request to your Slim application will have a *root URI* and a *resource URI*. For this example, assume the Slim application is installed in a physical subdirectory `/foo/` beneath your web document root. Also assume the full HTTP request URL is `/foo/books/1`. In this example the **root URI** is `/foo` (the path to the physical directory in which your Slim app is installed) and the **resource URI** is `/books/1` (the path to a resource relative to your application).
+
+You can get the Request's root URI and resource URI like this:
+
+	//Get the Request root URI
+	$rootUri = Slim::request()->getRootUri();
+
+	//Get the Request resource URI
+	$resourceUri = Slim::request()->getResourceUri();
+
+### Request Content-Type and Body
+
+If you create a RESTful API with Slim, it is important that you are able to get the Content-Type and raw body of an HTTP request. You can get the Request Content-Type and raw body like this:
+
+	//Get the Request content type
+	$contentType = Slim::request()->getContentType(); //ie. "application/json"
+
+	//Get the Request body
+	$body = Slim::request()->getBody();
+
+### Request Headers
+
+Slim will automatically parse all HTTP request headers. You can access the Request headers like this:
+
+	//All request headers
+	$headers = Slim::request()->headers(); //returns array
+
+	//Get only the ACCEPT_CHARSET header
+	$charsets = Slim::request()->headers('HTTP_ACCEPT_CHARSET'); //returns string or NULL
+
+### Request Cookies
+
+Slim will automatically parse all HTTP Cookies sent with the current request. You can access Cookie values like this:
+
+	//Get all cookies
+	$allCookies = Slim::request()->cookies(); //returns array
+
+	//Get Cookie with name "foo"
+	$foo = Slim::request()->cookies('foo'); //returns string or array
+
+Remember, only Cookies **sent** with the current HTTP request are accessible this way. If you set a cookie during the current request, it will not be accessible with this method until the subsequent request.
+
 [Back to Top](#slim-toc)
 
 <h2><a name="response">The Response Object</a></h2>
