@@ -38,7 +38,7 @@
 Slim lets you build a complete PHP web service with only a single PHP file. The typical process for writing a Slim application is:
 
 	//1. Require Slim
-	require('slim/Slim.php');
+	require('Slim/Slim.php');
 
 	//2. Initialize Slim
 	Slim::init();
@@ -58,9 +58,9 @@ Slim lets you build a complete PHP web service with only a single PHP file. The 
 
 <h2>Require Slim</h2>
 
-The first thing you must do is `require()` Slim into your bootstrap file. If you move the `slim/` directory elsewhere on your file system, it is important that you keep Slim's dependencies in the same directory as `Slim.php`. Keeping the files together enables you to only require `Slim.php` and have the other files required automatically for you. Assuming the `slim/` directory is on your include path, you only need to call:
+The first thing you must do is `require()` Slim into your bootstrap file. If you move the `Slim/` directory elsewhere on your file system, it is important that you keep Slim's dependencies in the same directory as `Slim.php`. Keeping the files together enables you to only require `Slim.php` and have the other files required automatically for you. Assuming the `Slim/` directory is on your include path, you only need to call:
 
-	require 'slim/Slim.php';
+	require 'Slim/Slim.php';
 	
 [Back to Top](#slim-toc)
 
@@ -452,11 +452,11 @@ You only need to call the <code>conditions</code> method passing in an associati
 
 If many of your Slim application Routes accept the same parameters and use the same conditions, you can define default application-wide Route conditions like this:
 
-	Route::setDefaultConditions(array(
+	Slim_Route::setDefaultConditions(array(
 		'firstName' => '[a-zA-Z]{3,}'
 	));
 
-Define application-wide Route conditions **before** you create your Routes. When you create a Route, it will automatically be assigned any application-wide Route conditions defined with `Route::setDefaultConditions()`. If for whatever reason you need to get the application-wide default conditions, you can fetch them with `Route::getDefaultConditions()` which returns an array exactly as the default Route conditions were defined.
+Define application-wide Route conditions **before** you create your Routes. When you create a Route, it will automatically be assigned any application-wide Route conditions defined with `Slim_Route::setDefaultConditions()`. If for whatever reason you need to get the application-wide default conditions, you can fetch them with `Slim_Route::getDefaultConditions()` which returns an array exactly as the default Route conditions were defined.
 
 You may override a default Route condition by redefining the Route's condition like this:
 
@@ -917,6 +917,10 @@ Slim's default View includes the requested template with `require()`. The includ
 
 By default, the built-in View class and all custom View classes will look for template files in the `./templates` directory, relative to the bootstrap.php file. You can easily change the templates directory by setting the application templates setting with:
 
+	//During initialization
+	Slim::init(array('templates_dir' => '/path/to/templates'));
+
+	//Or, after initialization
 	Slim::config('templates_dir', '/path/to/templates');
 	
 Be sure you specify your custom templates directory during or immediately after application initialization. This setting will be available in your View class by calling:
@@ -927,9 +931,9 @@ Be sure you specify your custom templates directory during or immediately after 
 
 <h2><a name="custom-views">Custom Views</a></h2>
 
-A custom View is a PHP class that extends `View` and implements one method — `render()`. The custom View's  render method is passed the name of the template as its one and only argument.
+A custom View is a PHP class that subclasses `Slim_View` and implements one method — `render()`. The custom View's render method is passed the name of the template as its one and only argument.
 
-	class CustomView extends View {
+	class CustomView extends Slim_View {
 		public function render( $template ) {
 			return 'The final rendered template';
 		}
@@ -947,7 +951,7 @@ The View class will have access to any data passed to it by the `Slim::render()`
 
 #### The View
 
-	class CustomView extends View {
+	class CustomView extends Slim_View {
 		public function render( $template ) {
 			//$template == 'show.php'
 			//$this->data['title'] == 'Sahara'
@@ -1116,17 +1120,17 @@ This example appends routes to an existing Slim application. This demonstrates h
 
 <h2><a name="logging">Logging</a></h2>
 
-The Slim PHP 5 framework includes a `Log` class that sends messages of varying importance to a specific output. Use the following static methods provided by the `Log` class to log objects in a Slim PHP 5 application.
+The Slim PHP 5 framework includes a `Slim_Log` class that sends messages of varying importance to a specific output. Use the following static methods provided by the `Slim_Log` class to log objects in a Slim PHP 5 application.
 
-	Log::debug($var);
+	Slim_Log::debug($var);
 	
-	Log::info($var);
+	Slim_Log::info($var);
 	
-	Log::warn($var);
+	Slim_Log::warn($var);
 	
-	Log::error($var);
+	Slim_Log::error($var);
 	
-	Log::fatal($var);
+	Slim_Log::fatal($var);
 	
 Logging is disabled by default. Enable logging during Slim application initialization like this:
 
@@ -1163,7 +1167,7 @@ If you tell Slim to log messages at level 4, Slim will log all messages. If you 
 	
 <h3><a name="custom-logger">Custom Logger</a></h3>
 
-You can provide a custom Logger to log objects to a database, to stdOut, to stdErr, to Twitter, to IRC, or to anywhere you see fit. The `Log` class mentioned above is merely an adapter and delegates the actual logging to a Logger object. The Logger object must implement this interface:
+You can provide a custom Logger to log objects to a database, to stdOut, to stdErr, to Twitter, to IRC, or to anywhere you see fit. The `Slim_Log` class mentioned above is merely an adapter and delegates the actual logging to a Logger object. The Logger object must implement this interface:
 
 	public function debug( mixed $var );
 	public function info( mixed $var );
