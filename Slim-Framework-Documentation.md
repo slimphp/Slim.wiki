@@ -643,6 +643,8 @@ Every HTTP request has a method (ie. GET, POST, PUT, DELETE, or HEAD). You can c
 
 	//Is this a request made with Ajax/XHR?
 	Slim::request()->isAjax(); //true or false
+	
+**Regarding AJAX detection:** When using a Javascript framework like MooTools or jQuery, in most cases Slim can automatically detect AJAX requests because the Javascript framework will set the 'X-Requested-With' HTTP request header for you. However, you can force Slim to assume an HTTP request is made via AJAX by setting a GET, POST, or PUT parameter called "isajax".
 
 ### Request URI
 
