@@ -18,6 +18,7 @@
     * <a href="#custom-404">Custom Not Found Page</a>
     * <a href="#error-handler">Custom Error Page</a>
     * <a href="#trailing-slashes">Trailing Slashes</a>
+    * <a href="#routing-without-url-rewrite">Without URL rewriting</a>
 * <a href="#request">The Request Object</a>
 * <a href="#response">The Response Object</a>
 * <a href="#caching">HTTP Caching</a>
@@ -575,15 +576,29 @@ In the second example, the URL is defined without a trailing slash. Therefore, i
 
 Why did I choose this behavior? This allows relative URLs to continue working if users access the page and forget the trailing slash. This is consistent with Apache's behavior. URLs will also stay unique, and search engines should not index the same page twice with different URLs.
 
+<h2><a name="routing-without-url-rewrite">Routing without URL rewrite</a></h2>
+
+Slim will work with or without URL rewriting. To use Slim without URL rewriting, you should include "index.php" in the request URL. Here is an example; assume the Slim application code is in the file `index.php` located at the top level of your document root.
+
+    Slim::init();
+    Slim::get('/hello/:first/:last', function ($firstName, $lastName) {
+        echo "Hello $firstName $lastName";
+    });
+    Slim::run();
+
+You can access this route at this URL:
+
+    /index.php/hello/Josh/Lockhart
+
 <h2><a name="request">The Request Object</a></h2>
 
-A Slim application has a Request object that provides details about the current HTTP request. This Request object provides the HTTP request headers, content type, method, uri, parameters, and raw body &mdash; among other things. You can get the Request object like this:
+A Slim application has a Request object that represents the current HTTP request. The Request object provides the HTTP request headers, request content type, request method, request uri, parameters, and raw body. You can access the Request object like this:
 	
 	$request = Slim::request(); //Returns Slim_Http_Request object
 
 ### Request Parameters
 
-An HTTP request may have associated parameters (not to be confused with Route parameters above). You can get the HTTP request parameters like this:
+An HTTP request may have associated parameters (not to be confused with Route parameters above). You can access the HTTP request parameters like this:
 
 	$paramValue = Slim::request()->params('paramName');
 
@@ -612,22 +627,22 @@ Every HTTP request has a method (ie. GET, POST, PUT, DELETE, or HEAD). You can c
 	$method = Slim::request()->getMethod(); //ie. "PUT"
 
 	//Is this a GET request?
-	Slim::request()->isGet(); //returns true or false
+	Slim::request()->isGet(); //true or false
 
 	//Is this a POST request?
-	Slim::request()->isPost(); //returns true or false
+	Slim::request()->isPost(); //true or false
 
 	//Is this a PUT request?
-	Slim::request()->isPut(); //returns true or false
+	Slim::request()->isPut(); //true or false
 
 	//Is this a DELETE request?
-	Slim::request()->isDelete(); //returns true or false
+	Slim::request()->isDelete(); //true or false
 
 	//Is this a HEAD request?
-	Slim::request()->isHead(); //returns true or false
+	Slim::request()->isHead(); //true or false
 
 	//Is this a request made with Ajax/XHR?
-	Slim::request()->isAjax(); //returns true or false
+	Slim::request()->isAjax(); //true or false
 
 ### Request URI
 
@@ -660,6 +675,8 @@ Slim will automatically parse all HTTP request headers. You can access the Reque
 
 	//Get only the ACCEPT_CHARSET header
 	$charsets = Slim::request()->headers('ACCEPT_CHARSET'); //returns string or NULL
+
+The HTTP specification states that HTTP header names may be uppercase, lowercase, or mixed-case. Slim is smart enough to parse and return header values whether you request a header value using an upper, lower, or mixed case header name.
 
 ### Request Cookies
 
