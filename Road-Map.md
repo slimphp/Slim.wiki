@@ -25,11 +25,11 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.2 (Released March 5, 2011)
 
-* <del>REST improvements</del>
-    * <del>Improved Request class</del>
-    * <del>Abstract URI parsing and handling from Request</del>
-* <del>New class auto loader</del> (see [here](http://groups.google.com/group/php-standards/web/psr-0-final-proposal))
-* <del>Work with or without web server URL rewriting</del>
+* REST improvements
+    * Improved Request class
+    * Abstract URI parsing and handling from Request
+* New class auto loader (see [here](http://groups.google.com/group/php-standards/web/psr-0-final-proposal))
+* Work with or without web server URL rewriting
 
 ## Version 1.1 (Released January 16, 2011)
 
