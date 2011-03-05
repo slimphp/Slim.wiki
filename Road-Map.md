@@ -25,6 +25,8 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 ## Version 1.2 (Released March 5, 2011)
 
+This release marks the most important changes to-date within the Slim PHP 5 micro framework. All class names are updated so that Slim can use the industry-standard class autoloader (see link below). The class names in this release are final and will not be changed again in the future.
+
 * REST improvements
     * Improved Request class
     * Abstract URI parsing and handling from Request
