@@ -1,4 +1,4 @@
-<h1>Documentation (Release Branch)</h1>
+<h1>Documentation (Develop Branch)</h1>
 
 <h2 id="slim-toc">Table of Contents</h2>
 
@@ -18,6 +18,7 @@
     * <a href="#custom-404">Custom Not Found Page</a>
     * <a href="#error-handler">Custom Error Page</a>
     * <a href="#trailing-slashes">Trailing Slashes</a>
+    * <a href="#routing-without-url-rewrite">Without URL rewriting</a>
 * <a href="#request">The Request Object</a>
 * <a href="#response">The Response Object</a>
 * <a href="#caching">HTTP Caching</a>
@@ -38,7 +39,7 @@
 Slim lets you build a complete PHP web service with only a single PHP file. The typical process for writing a Slim application is:
 
 	//1. Require Slim
-	require('slim/Slim.php');
+	require('Slim/Slim.php');
 
 	//2. Initialize Slim
 	Slim::init();
@@ -58,9 +59,9 @@ Slim lets you build a complete PHP web service with only a single PHP file. The 
 
 <h2>Require Slim</h2>
 
-The first thing you must do is `require()` Slim into your bootstrap file. If you move the `slim/` directory elsewhere on your file system, it is important that you keep Slim's dependencies in the same directory as `Slim.php`. Keeping the files together enables you to only require `Slim.php` and have the other files required automatically for you. Assuming the `slim/` directory is on your include path, you only need to call:
+The first thing you must do is `require()` Slim into your bootstrap file. If you move the `Slim/` directory elsewhere on your file system, it is important that you keep Slim's dependencies in the same directory as `Slim.php`. Keeping the files together enables you to only require `Slim.php` and have the other files required automatically for you. Assuming the `Slim/` directory is on your include path, you only need to call:
 
-	require 'slim/Slim.php';
+	require 'Slim/Slim.php';
 	
 [Back to Top](#slim-toc)
 
@@ -452,11 +453,11 @@ You only need to call the <code>conditions</code> method passing in an associati
 
 If many of your Slim application Routes accept the same parameters and use the same conditions, you can define default application-wide Route conditions like this:
 
-	Route::setDefaultConditions(array(
+	Slim_Route::setDefaultConditions(array(
 		'firstName' => '[a-zA-Z]{3,}'
 	));
 
-Define application-wide Route conditions **before** you create your Routes. When you create a Route, it will automatically be assigned any application-wide Route conditions defined with `Route::setDefaultConditions()`. If for whatever reason you need to get the application-wide default conditions, you can fetch them with `Route::getDefaultConditions()` which returns an array exactly as the default Route conditions were defined.
+Define application-wide Route conditions **before** you create your Routes. When you create a Route, it will automatically be assigned any application-wide Route conditions defined with `Slim_Route::setDefaultConditions()`. If for whatever reason you need to get the application-wide default conditions, you can fetch them with `Slim_Route::getDefaultConditions()` which returns an array exactly as the default Route conditions were defined.
 
 You may override a default Route condition by redefining the Route's condition like this:
 
@@ -575,21 +576,29 @@ In the second example, the URL is defined without a trailing slash. Therefore, i
 
 Why did I choose this behavior? This allows relative URLs to continue working if users access the page and forget the trailing slash. This is consistent with Apache's behavior. URLs will also stay unique, and search engines should not index the same page twice with different URLs.
 
+<h2><a name="routing-without-url-rewrite">Routing without URL rewrite</a></h2>
+
+Slim will work with or without URL rewriting. To use Slim without URL rewriting, you should include "index.php" in the request URL. Here is an example; assume the Slim application code is in the file `index.php` located at the top level of your document root.
+
+    Slim::init();
+    Slim::get('/hello/:first/:last', function ($firstName, $lastName) {
+        echo "Hello $firstName $lastName";
+    });
+    Slim::run();
+
+You can access this route at this URL:
+
+    /index.php/hello/Josh/Lockhart
+
 <h2><a name="request">The Request Object</a></h2>
 
-A Slim application has a Request object that provides details about the current HTTP request. This Request object determines how your Slim application will run: it provides the HTTP request method and the HTTP request URI among other things. To access the Request object, you can call:
+A Slim application has a Request object that represents the current HTTP request. The Request object provides the HTTP request headers, request content type, request method, request uri, parameters, and raw body. You can access the Request object like this:
 	
-	$request = Slim::request();
-	
-<p class="note">
-	<strong>NOTE</strong>
-	You will typically use the Request object inside a Route's 
-	callback function.
-</p>
+	$request = Slim::request(); //Returns Slim_Http_Request object
 
-### Request Params
+### Request Parameters
 
-An HTTP request may have associated parameters (not to be confused with Route parameters above). To access the request parameters, you can call the Request object like this:
+An HTTP request may have associated parameters (not to be confused with Route parameters above). You can access the HTTP request parameters like this:
 
 	$paramValue = Slim::request()->params('paramName');
 
@@ -604,25 +613,83 @@ This method will first search PUT parameters, then POST parameters, then GET par
 	//PUT parameter
 	$paramValue = Slim::request()->put('paramName');
 
-If a parameter does not exist, each method above will return `NULL` rather than throwing an error. You can also call each function above *without* a parameter name to get an array of all parameters.
+If a parameter does not exist, each method above will return `NULL`. You can also call each function above *without* a parameter name to get an array of all parameters.
 
 	$allGetParams = Slim::request()->get();
 	$allPostParams = Slim::request()->post();
 	$allPutParams = Slim::request()->put();
 
-### Request Attributes
+### Request Method
 
-The Request object can tell you more about the HTTP request.
+Every HTTP request has a method (ie. GET, POST, PUT, DELETE, or HEAD). You can check for the Request method like this:
 
-	//Get the request URI
-	$uri = Slim::request()->resource;
+	//What IS the request method?
+	$method = Slim::request()->getMethod(); //ie. "PUT"
 
-	//Get the request method: GET, POST, PUT, or DELETE
-	$method = Slim::request()->method;
+	//Is this a GET request?
+	Slim::request()->isGet(); //true or false
 
-	//Is this an AJAX request?
-	$isAjax = Slim::request()->isAjax;
-	
+	//Is this a POST request?
+	Slim::request()->isPost(); //true or false
+
+	//Is this a PUT request?
+	Slim::request()->isPut(); //true or false
+
+	//Is this a DELETE request?
+	Slim::request()->isDelete(); //true or false
+
+	//Is this a HEAD request?
+	Slim::request()->isHead(); //true or false
+
+	//Is this a request made with Ajax/XHR?
+	Slim::request()->isAjax(); //true or false
+
+### Request URI
+
+Every request to your Slim application will have a *root URI* and a *resource URI*. For this example, assume the Slim application is installed in a physical subdirectory `/foo/` beneath your web document root. Also assume the full HTTP request URL is `/foo/books/1`. In this example the **root URI** is `/foo` (the path to the physical directory in which your Slim app is installed) and the **resource URI** is `/books/1` (the path to a resource relative to your application).
+
+You can get the Request's root URI and resource URI like this:
+
+	//Get the Request root URI
+	$rootUri = Slim::request()->getRootUri();
+
+	//Get the Request resource URI
+	$resourceUri = Slim::request()->getResourceUri();
+
+### Request Content-Type and Body
+
+If you create a RESTful API with Slim, it is important that you are able to get the Content-Type and raw body of an HTTP request. You can get the Request Content-Type and raw body like this:
+
+	//Get the Request content type
+	$contentType = Slim::request()->getContentType(); //ie. "application/json"
+
+	//Get the Request body
+	$body = Slim::request()->getBody();
+
+### Request Headers
+
+Slim will automatically parse all HTTP request headers. You can access the Request headers like this:
+
+	//All request headers
+	$headers = Slim::request()->headers(); //returns array
+
+	//Get only the ACCEPT_CHARSET header
+	$charsets = Slim::request()->headers('ACCEPT_CHARSET'); //returns string or NULL
+
+The HTTP specification states that HTTP header names may be uppercase, lowercase, or mixed-case. Slim is smart enough to parse and return header values whether you request a header value using an upper, lower, or mixed case header name.
+
+### Request Cookies
+
+Slim will automatically parse all HTTP Cookies sent with the current request. You can access Cookie values like this:
+
+	//Get all cookies
+	$allCookies = Slim::request()->cookies(); //returns array
+
+	//Get Cookie with name "foo"
+	$foo = Slim::request()->cookies('foo'); //returns string or array
+
+Remember, only Cookies **sent** with the current HTTP request are accessible this way. If you set a cookie during the current request, it will not be accessible with this method until the subsequent request.
+
 [Back to Top](#slim-toc)
 
 <h2><a name="response">The Response Object</a></h2>
@@ -867,6 +934,10 @@ Slim's default View includes the requested template with `require()`. The includ
 
 By default, the built-in View class and all custom View classes will look for template files in the `./templates` directory, relative to the bootstrap.php file. You can easily change the templates directory by setting the application templates setting with:
 
+	//During initialization
+	Slim::init(array('templates_dir' => '/path/to/templates'));
+
+	//Or, after initialization
 	Slim::config('templates_dir', '/path/to/templates');
 	
 Be sure you specify your custom templates directory during or immediately after application initialization. This setting will be available in your View class by calling:
@@ -877,9 +948,9 @@ Be sure you specify your custom templates directory during or immediately after 
 
 <h2><a name="custom-views">Custom Views</a></h2>
 
-A custom View is a PHP class that extends `View` and implements one method — `render()`. The custom View's  render method is passed the name of the template as its one and only argument.
+A custom View is a PHP class that subclasses `Slim_View` and implements one method — `render()`. The custom View's render method is passed the name of the template as its one and only argument.
 
-	class CustomView extends View {
+	class CustomView extends Slim_View {
 		public function render( $template ) {
 			return 'The final rendered template';
 		}
@@ -897,7 +968,7 @@ The View class will have access to any data passed to it by the `Slim::render()`
 
 #### The View
 
-	class CustomView extends View {
+	class CustomView extends Slim_View {
 		public function render( $template ) {
 			//$template == 'show.php'
 			//$this->data['title'] == 'Sahara'
@@ -1066,17 +1137,17 @@ This example appends routes to an existing Slim application. This demonstrates h
 
 <h2><a name="logging">Logging</a></h2>
 
-The Slim PHP 5 framework includes a `Log` class that sends messages of varying importance to a specific output. Use the following static methods provided by the `Log` class to log objects in a Slim PHP 5 application.
+The Slim PHP 5 framework includes a `Slim_Log` class that sends messages of varying importance to a specific output. Use the following static methods provided by the `Slim_Log` class to log objects in a Slim PHP 5 application.
 
-	Log::debug($var);
+	Slim_Log::debug($var);
 	
-	Log::info($var);
+	Slim_Log::info($var);
 	
-	Log::warn($var);
+	Slim_Log::warn($var);
 	
-	Log::error($var);
+	Slim_Log::error($var);
 	
-	Log::fatal($var);
+	Slim_Log::fatal($var);
 	
 Logging is disabled by default. Enable logging during Slim application initialization like this:
 
@@ -1113,13 +1184,13 @@ If you tell Slim to log messages at level 4, Slim will log all messages. If you 
 	
 <h3><a name="custom-logger">Custom Logger</a></h3>
 
-You can provide a custom Logger to log objects to a database, to stdOut, to stdErr, to Twitter, to IRC, or to anywhere you see fit. The `Log` class mentioned above is merely an adapter and delegates the actual logging to a Logger object. The Logger object must implement this interface:
+You can provide a custom Logger to log objects to a database, to stdOut, to stdErr, to Twitter, to IRC, or to anywhere you see fit. The `Slim_Log` class mentioned above is merely an adapter and delegates the actual logging to a Logger object. The Logger object must implement this interface:
 
-	public function debug( mixed $object );
-	public function info( mixed $object );
-	public function warn( mixed $object );
-	public function error( mixed $object );
-	public function fatal( mixed $object );
+	public function debug( mixed $var );
+	public function info( mixed $var );
+	public function warn( mixed $var );
+	public function error( mixed $var );
+	public function fatal( mixed $var );
 
 In this example, `$var` may be any data type; it is the responsibility of the `Logger` object to log the variable appropriately.
 
