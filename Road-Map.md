@@ -15,19 +15,21 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 
 Slim uses the same Git workflow as described at <http://nvie.com/posts/a-successful-git-branching-model/>. The `master` branch will always represent the latest production-ready point release. The `develop` branch will contain the latest features pending the next point release; the `develop` branch is not guaranteed to be stable, but it will more than likely work since new features are developed locally on separate Git branches and only merged into the `develop` branch when thought to be stable.
 
-## Version 1.2 (In Progress)
+## Version 1.3 (Forthcoming)
 
-* REST improvements
-    * Nested resource routing
-    * <del>Improved Request class</del>
-    * <del>Abstract URI parsing and handling from Request</del>
-    * Abstract Mimetype parsing and handling from Request
-    * Content negotiation
-    * See <http://code.google.com/p/implementing-rest/wiki/RESTImplementationToolkit>
-* <del>New class auto loader</del> (see [here](http://groups.google.com/group/php-standards/web/psr-0-final-proposal))
-* <del>Work with or without web server URL rewriting</del>
+* Resource routes
+* Abstract mimetype handling
+* Content negotiation
 * Improved debugging (Development, Production, Test modes)
 * Improved Hook and Filter system
+
+## Version 1.2 (Released March 5, 2011)
+
+* <del>REST improvements</del>
+    * <del>Improved Request class</del>
+    * <del>Abstract URI parsing and handling from Request</del>
+* <del>New class auto loader</del> (see [here](http://groups.google.com/group/php-standards/web/psr-0-final-proposal))
+* <del>Work with or without web server URL rewriting</del>
 
 ## Version 1.1 (Released January 16, 2011)
 
