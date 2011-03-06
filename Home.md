@@ -17,6 +17,6 @@ Slim is an open source project, and you are more than welcome to contribute your
 
 ## IRC Chat
 
-Have questions about Slim? Or just want to chat? Find me (joshlockhart) and other Slim users in the IRC chat room.
+Have questions about Slim? Or just want to chat? Find me (joshlockhart) and other Slim users in the IRC chat room *##slim*.
 
 <https://github.com/codeguy/Slim/wiki/IRC-Chat>
