@@ -1,7 +1,8 @@
 ## Documentation
 
-* [Release Branch](https://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation)
-* [Develop Branch](https://github.com/codeguy/Slim/wiki/Documentation)
+* [Release Branch Docs](https://github.com/codeguy/Slim/wiki/Slim-Framework-Documentation)
+* [Develop Branch Docs](https://github.com/codeguy/Slim/wiki/Documentation)
+* [Application Lifecycle](https://github.com/codeguy/Slim/wiki/Application-Lifecycle)
 
 ## Road Map
 
