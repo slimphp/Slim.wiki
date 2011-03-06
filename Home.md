@@ -15,6 +15,12 @@ Slim is an open source project, and you are more than welcome to contribute your
 
 [Read the contributor's guide](https://github.com/codeguy/Slim/wiki/Contributor's-Guide)
 
+## News and Updates
+
+Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very latest news and updates about the framework.
+
+<http://www.twitter.com/slimphp>
+
 ## IRC Chat
 
 Have questions about Slim? Or just want to chat? Find me (joshlockhart) and other Slim users in the IRC chat room *##slim*.
