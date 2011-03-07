@@ -18,7 +18,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 ## Version 1.3 (Forthcoming)
 
 * Sessions
-    * CookieStore session handler (signed; editable but not changeable)
+    * CookieStore session handler (signed; encrypted if `mcrypt` available)
     * Flash messaging
 * Resource routes
 * Abstract mimetype handling
