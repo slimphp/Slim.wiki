@@ -15,14 +15,21 @@ This is the official Slim framework roadmap **working draft**. This is a living 
 
 Slim uses the same Git workflow as described at <http://nvie.com/posts/a-successful-git-branching-model/>. The `master` branch will always represent the latest production-ready point release. The `develop` branch will contain the latest features pending the next point release; the `develop` branch is not guaranteed to be stable, but it will more than likely work since new features are developed locally on separate Git branches and only merged into the `develop` branch when thought to be stable.
 
+## Features Under Consideration
+
+These are not assigned to a specific version, but they will likely be included sometime in the future. These are not assigned to a specific upcoming version release because they are under active discussion to determine the best approach for implementation. Do not submit pull requests for these features until you have discussed implementation plans with Josh Lockhart (the project creator/maintainer).
+
+* Resource-centric routing
+* Content negotitation
+* HTTP OPTIONS and TRACE method support
+* Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
+
 ## Version 1.3 (Forthcoming)
 
 * Sessions
     * CookieStore session handler (signed; encrypted if `mcrypt` available)
     * Flash messaging
-* Resource routes
 * Abstract mimetype handling
-* Content negotiation
 * Improved debugging (Development, Production, Test modes)
 * Improved Hook and Filter system
 
@@ -67,9 +74,3 @@ This release marks the most important changes to-date within the Slim PHP 5 micr
 * Add Slim app logging
 * Improve test coverage for Request and Response
 * Ensure inline documentation for Slim classes is complete
-
-## Long Term Features
-
-* Route::urlWithparams(array(key => value))... more object oriented URL generation for a given route.
-* HTTP OPTIONS and TRACE method support
-* Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
