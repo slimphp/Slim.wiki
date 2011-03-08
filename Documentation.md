@@ -844,11 +844,11 @@ This method sets a message that will be availble in the *current* request's View
 
     Slim::flashNow('info', 'Your credit card is expired');
 
-### Slim::keepFlash()
+### Slim::flashKeep()
 
 This method tells Slim to keep existing Flash messages set in the previous request so they will be available to the next request. This method is helpful for persisting Flash messages across HTTP redirects.
 
-    Slim::keepFlash();
+    Slim::flashKeep();
     
 [Back to Top](#slim-toc)
 
