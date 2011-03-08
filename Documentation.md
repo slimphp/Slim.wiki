@@ -4,12 +4,12 @@
 
 * <a href="#overview">Overview</a>
 * <a href="#system-requirements">System Requirements</a>
-* <a href="#init">Initialize Slim <strong>NEW</strong></a>
-    * <a href="#settings">Application Settings <strong>NEW</strong></a>
+* <a href="#init">Initialize Slim</a>
+    * <a href="#settings">Application Settings</a>
     * <a href="#slim-settings-after-init">Configure Slim after initialization</a>
 * <a href="#routes">RESTful Routes</a>
-    * <a href="#route-params">Route Parameters <strong>NEW</strong></a>
-    * <a href="#route-conditions">Route Conditions <strong>NEW</strong></a>
+    * <a href="#route-params">Route Parameters</a>
+    * <a href="#route-conditions">Route Conditions</a>
     * <a href="#named-routes">Named Routes</a>
     * <a href="#url-helper">URL Helper</a>
     * <a href="#halting">Halting</a>
@@ -24,12 +24,14 @@
 * <a href="#caching">HTTP Caching</a>
     * <a href="#caching-etag">ETag</a>
     * <a href="#caching-last-modified">LastModified</a>
-* <a href="#slim-cookies-develop">Cookies <strong>NEW</strong></a>
-* <a href="#views">Views <strong>NEW</strong></a>
+* <a href="#slim-sessions">Sessions <strong>NEW</strong></a>
+* <a href="#slim-flash">Flash <strong>NEW</strong></a>
+* <a href="#slim-cookies-develop">Cookies</a>
+* <a href="#views">Views</a>
     * <a href="#custom-views">Custom Views</a>
-    * <a href="#view-data">Setting View Data <strong>NEW</strong></a>
+    * <a href="#view-data">Setting View Data</a>
 * <a href="#slim-plugins">Plugins</a>
-* <a href="#logging">Logging <strong>NEW</strong></a>
+* <a href="#logging">Logging</a>
     * <a href="#default-logger">Default Logger</a>
     * <a href="#custom-logger">Custom Loggers</a>
 * <a href="#errors">Error Handling</a>
@@ -771,6 +773,83 @@ Setting a last modified with Slim is very simple. You only need to call `Slim::l
 		echo "This will be cached after the initial request!";
 	});
 
+[Back to Top](#slim-toc)
+
+<h2><a name="slim-sessions">Sessions</a></h2>
+
+Slim provides secure Sessions out-of-the-box. How are Slim Sessions secure?
+
+1. The Session identifier and data are stored in Cookies
+2. The Session Cookies are cryptograpically signed and encrypted
+3. The Session identifier is regenerated on each request
+
+The additional security described above is 100% transparent; you can continue using `$_SESSION` like normal.
+
+You may customize the path, domain, and other Cookie parameters for Session Cookies by using the Cookie-related application settings (see <a href="#settings">Application Settings</a>)
+
+### Custom Session handlers
+
+You may define your own custom Session handler. For example, you can define a custom Session handler to store Session data in a database or on the filesystem.
+
+To create a custom Session handler with Slim, create a new PHP class that extends `Slim_Session_Handler` and implement the following concrete methods:
+
+    public function open( $savePath, $sessionName );
+    public function close();
+    public function read( $id );
+    public function write( $id, $sessionData );
+    public function destroy( $id );
+    public function gc( $maxLifetime );
+    
+This interface is identical to the interface described in the PHP documentation:
+
+<http://www.php.net/manual/en/function.session-set-save-handler.php>
+
+### Change the Session handler
+
+You may use a different Session storage mechanism than Slim's default Session handler. By default, Slim stores Session data in secure Cookies. You can tell Slim to use your own Session handler when you initialize Slim, like this:
+
+    Slim::init(array(
+        'session.handler' => new MySessionHandler()
+    ));
+
+In this example, `MySessionHandler` is a class that extends `Slim_Session_Handler` and implements the interface shown above.
+
+If you wish to use the default Session handling defined in your PHP.ini file, set the Slim Session handler to `NULL` like this:
+
+    Slim::init(array(
+        'session.handler' => null
+    ));
+
+<h2><a name="slim-flash">Flash</a></h2>
+
+Slim supports Flash messaging much like Rails and other larger web frameworks. Flash messaging allows you to define messages that will persist until the next HTTP request but no further. This is helpful to display messages to the user after a given event or error occurs.
+
+As shown below, the `Slim::flash()` and `Slim::flashNow()` methods accept two arguments: a key and a message. The key may be whatever you want and defines how the message will be accessed in the View templates. For example, if I call `Slim::flash('foo', 'The foo message')`, I can access that message in the next request's templates with `flash['foo']`.
+
+Flash messages are persisted with Sessions. By default, Flash messages are stored in `$_SESSION['flash']`; you can change the Flash message `$_SESSION` key during Slim initialization, like this:
+
+    Slim::init(array(
+        'session.flash_key' => 'new_key'
+    ));
+
+### Slim::flash()
+
+This method sets a message that will be available in the *next* request's View templates. The message in this example will be available in the variable `flash['error']` in the next request's View templates.
+
+    Slim::flash('error', 'User email is required');
+
+### Slim::flashNow()
+
+This method sets a message that will be availble in the *current* request's View templates. Messages set with `Slim::flashNow()` will *not* be available in the next request. The message in the example below will be available in the variable `flash['info']` in the current request's View templates.
+
+    Slim::flashNow('info', 'Your credit card is expired');
+
+### Slim::keepFlash()
+
+This method tells Slim to keep existing Flash messages set in the previous request so they will be available to the next request. This method is helpful for persisting Flash messages across HTTP redirects.
+
+    Slim::keepFlash();
+    
 [Back to Top](#slim-toc)
 
 <h2><a name="slim-cookies-develop">Cookies</a></h2>
