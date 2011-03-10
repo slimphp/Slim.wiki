@@ -32,6 +32,8 @@ These are not assigned to a specific version, but they will likely be included s
 * Abstract mimetype handling
 * Improved debugging (Development, Production, Test modes)
 * Improved Hook and Filter system
+* Provide example of advanced Slim plugin
+* Move custom views, plugins into a separate repo
 
 ## Version 1.2 (Released March 5, 2011)
 
