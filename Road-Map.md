@@ -34,6 +34,7 @@ These are not assigned to a specific version, but they will likely be included s
 * Improved Hook and Filter system
 * Provide example of advanced Slim plugin
 * Move custom views, plugins into a separate repo
+* Restructure tests directory to match Slim lib directory (see PHPUnit docs)
 
 ## Version 1.2 (Released March 5, 2011)
 
