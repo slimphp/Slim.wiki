@@ -23,13 +23,14 @@ These are not assigned to a specific version, but they will likely be included s
 * Content negotitation
 * HTTP OPTIONS and TRACE method support
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
+* Route-specific chained middleware
+* Abstract mimetype handling
 
 ## Version 1.3 (Forthcoming)
 
 * Sessions
     * CookieStore session handler (signed; encrypted if `mcrypt` available)
     * Flash messaging
-* Abstract mimetype handling
 * Improved debugging (Development, Production, Test modes)
 * Improved Hook and Filter system
 * Provide example of advanced Slim plugin
