@@ -16,6 +16,18 @@ Slim is an open source project, and you are more than welcome to contribute your
 
 [Read the contributor's guide](https://github.com/codeguy/Slim/wiki/Contributor's-Guide)
 
+## Bug Reports
+
+If you find a bug with either the `develop` or `master` branch, please file create a new issue in the Issue Tracker. When you create a new issue, include as many details about the bug and code context as you can:
+
+* What was your code trying to accomplish?
+* Error message
+* Line number
+* File name
+* Stack trace
+
+[View the Issue Tracker](https://github.com/codeguy/Slim/issues)
+
 ## News and Updates
 
 Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very latest news and updates about the framework.
