@@ -18,7 +18,7 @@ Slim is an open source project, and you are more than welcome to contribute your
 
 ## Bug Reports
 
-If you find a bug with either the `develop` or `master` branch, please file create a new issue in the Issue Tracker. When you create a new issue, include as many details about the bug and code context as you can:
+If you find a bug with either the `develop` or `master` branch, please create a new issue in the Issue Tracker. When you create a new issue, include as many details about the bug and code context as you can:
 
 * What was your code trying to accomplish?
 * Error message
