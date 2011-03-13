@@ -36,6 +36,6 @@ Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very
 
 ## IRC Chat
 
-Have questions about Slim? Or just want to chat? Find me (joshlockhart) and other Slim users in the IRC chat room *##slim*.
+Have questions about Slim? Or just want to chat? Find me (joshlockhart) and other Slim users in the IRC chat room *##slim*. If you don't see my on IRC, ping me on Twitter (@codeguy or @slimphp) and I can hop on IRC within a few minutes.
 
 <https://github.com/codeguy/Slim/wiki/IRC-Chat>
