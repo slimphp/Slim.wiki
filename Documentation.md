@@ -1192,7 +1192,7 @@ This is a *very basic* example, but it demonstrates how you may approach authent
 	Slim::hook('slim.before.dispatch', function () {
 		$request = Slim::request();
 		$currentRoute = Slim::router()->current();
-		if ( preg_match('@^users/@', $currentRoute->pattern) ) {
+		if ( preg_match('@^users/@', $currentRoute->getPattern()) ) {
 			//Authenticate current user or redirect to login page
 		}
 	});
