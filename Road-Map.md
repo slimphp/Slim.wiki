@@ -28,11 +28,11 @@ These are not assigned to a specific version, but they will likely be included s
 
 ## Version 1.3 (Forthcoming)
 
-* Sessions
-    * CookieStore session handler (signed; encrypted if `mcrypt` available)
-    * Flash messaging
-* Improved debugging (Development, Production, Test modes)
-* Improved Hook and Filter system
+* <del>Sessions</del>
+    * <del>CookieStore session handler (signed; encrypted if `mcrypt` available)</del>
+    * <del>Flash messaging</del>
+* Improved debugging (Development, Production, Test modes)</del>
+* <del>Improved Hook and Filter system</del>
 * Provide example of advanced Slim plugin
 * Move custom views, plugins into a separate repo
 * Restructure tests directory to match Slim lib directory (see PHPUnit docs)
