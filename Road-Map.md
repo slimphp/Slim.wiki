@@ -32,7 +32,7 @@ These are not assigned to a specific version, but they will likely be included s
     * <del>Flash messaging</del>
 * Improved debugging (Development, Production, Test modes)</del>
 * <del>Improved Hook and Filter system</del>
-* Route-specific chained middleware
+* <del>Route-specific chained middleware</del>
 * Provide example of advanced Slim plugin
 * Move custom views, plugins into a separate repo
 * Restructure tests directory to match Slim lib directory (see PHPUnit docs)
