@@ -34,7 +34,7 @@ After the 1.3.0 release, I will take a break from adding new features and focus 
 * <del>Sessions</del>
     * <del>CookieStore session handler (signed; encrypted if `mcrypt` available)</del>
     * <del>Flash messaging</del>
-* Improved debugging (Development, Production, Test modes)</del>
+* <del>Application modes & mode configuration</del>
 * <del>Improved Hook and Filter system</del>
 * <del>Route-specific chained middleware</del>
 * Provide example of advanced Slim plugin
