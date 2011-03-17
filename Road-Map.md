@@ -25,7 +25,11 @@ These are not assigned to a specific version, but they will likely be included s
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
 * Abstract mimetype handling
 
-## Version 1.3 (Forthcoming)
+## Version 1.3.x (Upcoming)
+
+After the 1.3.0 release, I will take a break from adding new features and focus on addressing any performance bottlenecks in the framework thus far. I realize, in most cases, most bottlenecks exist with ORMs (app <--> db) or with IO (app <--> filesystem). However, I want to make sure the Slim framework is as fast as it can possibly be for what it does.
+
+## Version 1.3 (Upcoming)
 
 * <del>Sessions</del>
     * <del>CookieStore session handler (signed; encrypted if `mcrypt` available)</del>
