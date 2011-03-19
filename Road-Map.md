@@ -37,9 +37,9 @@ After the 1.3.0 release, I will take a break from adding new features and focus 
 * <del>Application modes & mode configuration</del>
 * <del>Improved Hook and Filter system</del>
 * <del>Route-specific chained middleware</del>
+* <del>Restructure tests directory to match Slim lib directory</del>
 * Provide example of advanced Slim plugin
 * Move custom views, plugins into a separate repo
-* Restructure tests directory to match Slim lib directory (see PHPUnit docs)
 
 ## Version 1.2 (Released March 5, 2011)
 
