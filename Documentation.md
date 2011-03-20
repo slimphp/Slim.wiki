@@ -32,7 +32,7 @@
 * <a href="#views">Views</a>
     * <a href="#custom-views">Custom Views</a>
     * <a href="#view-data">Setting View Data</a>
-* <a href="#slim-application-hooks">Application Hooks</a>
+* <a href="#slim-application-hooks-filters">Application Hooks & Filters</a>
 * <a href="#logging">Logging</a>
     * <a href="#default-logger">Default Logger</a>
     * <a href="#custom-logger">Custom Loggers</a>
@@ -1201,27 +1201,31 @@ To pass data into a View for use in your templates, you can use the `Slim::view(
 	
 [Back to Top](#slim-toc)
 
-<h2><a name="slim-application-hooks">Application Hooks</a></h2>
+<h2><a name="slim-application-hooks-filters">Application Hooks and Filters</a></h2>
 
-Slim provides a *hook* plugin architecture, allowing you to register callables to be invoked at specific moments in the Slim application lifecycle. All hooks may access and interact with the Request, Response, Router, and View objects.
+Slim provides a *hook* and *filter* architecture, allowing you to register callables to be invoked at specific moments in the Slim application lifecycle.
 
 ### What is a hook?
 
 A "hook" is a moment in the Slim application lifecycle at which a priority list of callables assigned to the hook will be invoked. A hook is identified by a string name.
 
-### What is a hook callable?
+### What is a filter?
 
-A hook callable is anything that returns `true` for `is_callable()`. A hook callable is assigned to a hook to be invoked when the hook is called.
+A "filter" is a "hook" with one additional feature: a filter passes an argument to each of its callables. Each callable may update/filter the argument and should return the updated value. After each callable is invoked, the filter will return the filtered argument value.
+
+### What is a callable?
+
+A callable is anything that returns `true` for `is_callable()`. A callable is assigned to a hook or filter and is invoked when the hook or filter is called.
 
 ### How do I assign a callable to a hook?
 
-You can assign a callable to be invoked at a specific hook like this.
+You can assign a callable to a hook like this:
 
     Slim::hook('the.hook.name', function () {
         //Do something
     });
 
-Each hook maintains a priority list of callables assigned to the hook. By default, each callable assigned to a hook is given a priority of `10`. You can give your callable a different priority by passing an integer as the third parameter of `Slim::hook()`, like this:
+The first argument is the hook name, and the second argument is the callable. Each hook maintains a *priority list* of callables. By default, each callable assigned to a hook is given a priority of `10`. You can give your callable a different priority by passing an integer as the third parameter of `Slim::hook()` like this:
 
     Slim::hook('the.hook.name', function () {
         //Do something
@@ -1229,27 +1233,64 @@ Each hook maintains a priority list of callables assigned to the hook. By defaul
     
 The example above assigns a priority of `5` to the callable. When the hook is called, it will sort all callables assigned to it by priority (ascending). So a callable with priority `1` will be invoked before a callable with priority `10`.
 
+Hooks **do not** pass arguments to their callables. If a callable needs to access the Slim application, you can use these methods instead:
+
+    //Get the application instance
+    Slim::getInstance();
+    
+    //Get the request object
+    Slim::request();
+    
+    //Get the response object
+    Slim::response();
+    
+    //Get the view object
+    Slim::view();
+
+    //Get the router object
+    Slim::router();
+
+### How do I assign a callable to a filter?
+
+You can assign a callable to a filter exactly as you do for hooks (see above).
+
+    Slim::hook('the.filter.name', function ( $argument ) {
+        //Do something to $argument
+        return $argument;
+    });
+
+To assign a different priority to your filter callable:
+
+    Slim::hook('the.filter.name', function ( $argument ) {
+        //Do something to $argument
+        return $argument;
+    }, 5);
+    
+The example above assigns a priority of `5` to the callable. When the filter is called, it will sort all callables assigned to it by priority (ascending). So a callable with priority `1` will be invoked before a callable with priority `10`.
+
+Filters are different from hooks in that they are given an argument, they filter the argument, and they return the updated argument. Refer to the specific filter's documentation to learn what the argument will be.
+
 ### How do I make my own hooks?
 
-You can create and call your own hooks like this:
+You can create and call your own hook like this:
 
-    Slim::applyHook('my.custom.hook');
+    Slim::applyHook('my.hook.name');
     
-When you call the above code, any callables previously assigned to the hook `my.custom.hook` will be invoked in order of priority (ascending).
+When you call the above code, any callables previously assigned to the hook `my.hook.name` will be invoked in order of priority (ascending). Hooks cannot pass arguments to their assigned callables.
 
-### How do I pass data from a hook to its hook callables?
+### How do I make my own filters?
 
-It is possible for you to pass arguments to each hook callable like this:
+You can create and call your own filter like this:
 
-    Slim::applyHook('my.custom.hook', 'fooArgument');
+    $filteredValue = Slim::applyHook('my.filter.name', 'theValueToFilter');
 
-When you call the above code, any callables previously assigned to the hook `my.custom.hook` will be invoked with one argument equal to `fooArgument`, the second argument of `Slim::applyHook()`.
+The first argument is the name of your filter, and the second argument is the value that will be filtered. The filtered value will be returned.
 
-**It is very important that you document your hooks so developers will know whether or not to expect an argument for callables assigned to your hook.**
+**It is very important that you document your filter so developers will know what argument will be passed to each callable!**
 
 ### Default Hooks
 
-These are the default hooks always available within a Slim application. All of these *do not* pass an argument to their callables.
+These are the default hooks always available within a Slim application.
 
 #### slim.before
 
@@ -1274,6 +1315,10 @@ This hook is invoked after the router is dispatched, before the Response is sent
 #### slim.after
 
 This hook is invoked after output buffering is turned off and after the Response is sent to the client. This hook is invoked once during the Slim application lifecycle.
+
+### Default Filters
+
+There are no default filters at this time. They will be documented here as they become available.
 
 [Back to Top](#slim-toc)
 
