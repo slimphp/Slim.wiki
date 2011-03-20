@@ -548,12 +548,12 @@ When you define a new application route with `Slim::get()`, `Slim::post()`, `Sli
 
 In the example above, the first argument is the route pattern. The second argument is the callable to be invoked when the route matches the current HTTP request.
 
-The route pattern **must always be the first argument**. The route callable **must always be the last argument**. You can assign middlware to this route by passing each middleware as a separate interior or... (ahem) middle... argument like this:
+The route pattern **must always be the first argument**. The route callable **must always be the last argument**. You can assign middleware to this route by passing each middleware as a separate interior or... (ahem) middle... argument like this:
 
-    function myMiddlware1() {
+    function myMiddleware1() {
         echo "This is middleware!";
     }
-    function myMiddlware2() {
+    function myMiddleware2() {
         echo "This is middleware!";
     }
     Slim::get('/foo', 'myMiddleware', 'myMiddleware2', function () {
