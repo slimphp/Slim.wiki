@@ -7,6 +7,7 @@
 * <a href="#init">Initialize Slim</a>
     * <a href="#settings">Application Settings</a>
     * <a href="#slim-settings-after-init">Configure Slim after initialization</a>
+* <a href="#slim-application-modes">Application Modes</a>
 * <a href="#routes">RESTful Routes</a>
     * <a href="#route-params">Route Parameters</a>
     * <a href="#route-conditions">Route Conditions</a>
@@ -310,6 +311,63 @@ If you need to define a lot of application settings, you can do so at once by pa
 	$settingValue = Slim::config('foo'); //returns 'bar'
 	
 If the requested setting does not exist, `Slim::config()` returns `NULL` instead.
+
+[Back to Top](#slim-toc)
+
+<h2><a name="slim-application-modes">Application Modes</a></h2>
+
+It is common practice to run web applications in a specific mode depending on the current state of the project. If you are developing the application, you will run the application in "development" mode; if you are testing the application, you will run the application in "test" mode; if you launch the application, you will run the application in "production" mode.
+
+You may run a Slim application in a mode.  You can configure a Slim application differently depending on the selected mode. For example, you may want to enable debugging in "development" mode but not in "production" mode. The examples below demonstrate how to configure Slim differently for a given mode.
+
+### What is a mode?
+
+Technically, an application mode is merely a string, like "development" or "production". The application mode may be anything you would like: "testing", "production", "development", or even "foo".
+
+### How do I set the Slim application mode?
+
+#### Use an environment variable
+
+If Slim sees an environment variable named `SLIM_MODE`, it will set the current application mode to that variable's value. This enables you to define the Slim application mode programmatically if calling the application from the command line.
+
+    $_ENV['SLIM_MODE'] = 'production';
+
+#### Use an application setting
+
+If an environment variable is not found, Slim will next look for the `mode` application setting specified during `Slim::init`.
+
+    Slim::init(array(
+        'mode' => 'production'
+    ));
+
+#### Default mode
+
+If the environment variable and application setting are not found, Slim will set the application mode to "development".
+
+### Configure Slim for a specific mode
+
+After you call `Slim::init()`, you may then configure the Slim application for a specific mode with the `Slim::configureMode()` method. This method accepts two arguments: the first is the name of the target mode, and the second is a callable that will be immediately invoked if the first argument matches the current application mode.
+
+In this example, assume the current application mode is "production". Only the callable associated with the "production" mode will be invoked. The callable associated with the "development" mode will be ignored until the application mode is changed.
+
+    Slim::init(array(
+        'mode' => 'production'
+    ));
+
+    Slim::configureMode('production', function () {
+        Slim::config(array(
+            'log.enable' => true,
+            'log.path' => '../logs',
+            'debug' => false
+        );
+    });
+
+    Slim::configureMode('development', function () {
+        Slim::config(array(
+            'log.enable' => false,
+            'debug' => true
+        );
+    });
 
 [Back to Top](#slim-toc)
 
