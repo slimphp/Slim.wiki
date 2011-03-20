@@ -32,7 +32,7 @@
 * <a href="#views">Views</a>
     * <a href="#custom-views">Custom Views</a>
     * <a href="#view-data">Setting View Data</a>
-* <a href="#slim-plugins">Plugins</a>
+* <a href="#slim-hooks">Application Hooks</a>
 * <a href="#logging">Logging</a>
     * <a href="#default-logger">Default Logger</a>
     * <a href="#custom-logger">Custom Loggers</a>
@@ -1201,15 +1201,55 @@ To pass data into a View for use in your templates, you can use the `Slim::view(
 	
 [Back to Top](#slim-toc)
 
-<h2><a name="slim-plugins">Plugins</a></h2>
+<h2><a name="slim-application-hooks">Application Hooks</a></h2>
 
-Slim provides a *hook* plugin architecture, allowing you to register callable objects to be invoked at specific moments in the Slim application lifecycle. All hooks may access and interact with the Request, Response, Router, and View objects.
+Slim provides a *hook* plugin architecture, allowing you to register callables to be invoked at specific moments in the Slim application lifecycle. All hooks may access and interact with the Request, Response, Router, and View objects.
 
-**Plugins are only available in the DEVELOP branch until version 1.1 is officially released**
+### What is a hook?
 
-### Plugin Hooks
+A "hook" is a moment in the Slim application lifecycle at which a priority list of callables assigned to the hook will be invoked. A hook is identified by a string name.
 
-The available hooks within a Slim application are:
+### What is a hook callable?
+
+A hook callable is anything that returns `true` for `is_callable()`. A hook callable is assigned to a hook to be invoked when the hook is called.
+
+### How do I assign a callable to a hook?
+
+You can assign a callable to be invoked at a specific hook like this.
+
+    Slim::hook('the.hook.name', function () {
+        //Do something
+    });
+
+Each hook maintains a priority list of callables assigned to the hook. By default, each callable assigned to a hook is given a priority of `10`. You can give your callable a different priority by passing an integer as the third parameter of `Slim::hook()`, like this:
+
+    Slim::hook('the.hook.name', function () {
+        //Do something
+    }, 5);
+    
+The example above assigns a priority of `5` to the callable. When the hook is called, it will sort all callables assigned to it by priority (ascending). So a callable with priority `1` will be invoked before a callable with priority `10`.
+
+### How do I make my own hooks?
+
+You can create and call your own hooks like this:
+
+    Slim::applyHook('my.custom.hook');
+    
+When you call the above code, any callables previously assigned to the hook `my.custom.hook` will be invoked in order of priority (ascending).
+
+### How do I pass data from a hook to its hook callables?
+
+It is possible for you to pass arguments to each hook callable like this:
+
+    Slim::applyHook('my.custom.hook', 'fooArgument');
+
+When you call the above code, any callables previously assigned to the hook `my.custom.hook` will be invoked with one argument equal to `fooArgument`, the second argument of `Slim::applyHook()`.
+
+**It is very important that you document your hooks so developers will know whether or not to expect an argument for callables assigned to your hook.**
+
+### Default Hooks
+
+These are the default hooks always available within a Slim application. All of these *do not* pass an argument to their callables.
 
 #### slim.before
 
@@ -1235,94 +1275,7 @@ This hook is invoked after the router is dispatched, before the Response is sent
 
 This hook is invoked after output buffering is turned off and after the Response is sent to the client. This hook is invoked once during the Slim application lifecycle.
 
-### Registering a callable object for a hook
-
-To register a callable object for a given hook:
-
-	Slim::hook('slim.before.dispatch', function () {
-		echo 'Prepare to dispatch!';
-	});
-	
-The first argument is the hook name, and the second argument is a callable object (ie. an anonymous function, a function name, or an array whose elements specify a class/object and method to call).
-
-Each hook maintains an array of registered objects. When the hook is invoked, each of its registered objects is called in the order registered.
-
-### Creating new hooks
-
-You may create new hooks to be invoked within the context of your own plugin. To create a new hook, insert the following code within your plugin. This code will call all objects registered for the specified hook name.
-
-	Slim::hook('my.new.hook.name');
-	
-The first and only argument should be the name of your new hook. Nothing prevents you from overwriting an existing hook, so it is recommended that you namespace your hooks with a unique prefix:
-
-	Slim::hook('myplugin.new.hook.name');
-
-### Distributing plugins
-
-A plugin should adhere to this directory structure:
-
-	thePluginName/
-		README
-		ThePluginName.php
-		lib/
-		
-A plugin should have its own directory, a README file, and a primary PHP script. The README file should provide, at minimum, the following information:
-
-* Plugin name
-* Plugin version
-* Plugin URL
-* Plugin author
-* Plugin description
-* Plugin usage
-	
-The primary PHP script, "ThePluginName.php" in the example above, should do all that is required to initialize and register the plugin with a Slim application. If a plugin has more than one PHP script, place other PHP scripts inside of a `lib/` directory.
-
-If a plugin requires more advanced setup, provide detailed instructions for doing so in the plugin's README file.
-
-### Installing plugins
-
-To "install" a Slim plugin, you only need to `require` the plugin's primary PHP script into your Slim application's `bootstrap.php` file. It is important that you `require` plugin files **after** the Slim application has been initialized.
-
-	require 'slim/Slim.php';
-	Slim::init();
-	require 'plugins/thePluginName/ThePluginName.php';
-
-### Example Plugins
-
-#### Authentication
-
-This is a *very basic* example, but it demonstrates how you may approach authentication within your Slim application.
-
-	<?php
-	/**
-	 * MyPlugin.php
-	 */
-	Slim::hook('slim.before.dispatch', function () {
-		$request = Slim::request();
-		$currentRoute = Slim::router()->current();
-		if ( preg_match('@^users/@', $currentRoute->getPattern()) ) {
-			//Authenticate current user or redirect to login page
-		}
-	});
-	?>
-
-#### Appending new routes
-
-This example appends routes to an existing Slim application. This demonstrates how you can package routes and other complex functionality into a single plugin and easily integrate it within an existing Slim application.
-
-	<?php
-	/**
-	 * MyPlugin.php
-	 */
-	Slim::hook('slim.before', function () {
-		Slim::get('/login', function () {
-			//Render login form
-		});
-		Slim::post('/login', function () {
-			//Log in user
-		});
-	});
-	?>
+[Back to Top](#slim-toc)
 
 <h2><a name="logging">Logging</a></h2>
 
