@@ -10,6 +10,7 @@
 * <a href="#routes">RESTful Routes</a>
     * <a href="#route-params">Route Parameters</a>
     * <a href="#route-conditions">Route Conditions</a>
+    * <a href="#slim-route-middleware">Route Middleware</a>
     * <a href="#named-routes">Named Routes</a>
     * <a href="#url-helper">URL Helper</a>
     * <a href="#halting">Halting</a>
@@ -468,6 +469,55 @@ You may override a default Route condition by redefining the Route's condition l
 You may append new conditions to a given Route like this:
 
 	Slim::get('/hello/:firstName/:lastName', $callable)->conditions(array('lastName' => '[a-z]{10,}'));
+
+[Back to Top](#slim-toc)
+
+<h2><a name="slim-route-middleware">Route Middleware</a></h2>
+
+Slim enables you to associate middleware with a specific application route. When the given route matches the current HTTP request and is invoked, Slim will first invoke the associated middleware in the order they are defined.
+
+### What is route middleware?
+
+Route middleware is anything that returns `true` for `is_callable`.
+
+### How do I add route middleware?
+
+When you define a new application route with `Slim::get()`, `Slim::post()`, `Slim::put()`, or `Slim::delete()` you must define a route pattern and a callable to be invoked when the route matches an HTTP request.
+
+    Slim::get('/foo', function () {
+        //Do something
+    });
+
+In the example above, the first argument is the route pattern. The second argument is the callable to be invoked when the route matches the current HTTP request.
+
+The route pattern **must always be the first argument**. The route callable **must always be the last argument**. You can assign middlware to this route by passing each middleware as a separate interior or... (ahem) middle... argument like this:
+
+    function myMiddlware1() {
+        echo "This is middleware!";
+    }
+    function myMiddlware2() {
+        echo "This is middleware!";
+    }
+    Slim::get('/foo', 'myMiddleware', 'myMiddleware2', function () {
+        //Do something
+    });
+
+When the `/foo` route matches the current HTTP request, the `myMiddlware1` and `myMiddleware2` functions will be invoked before the route's callable.
+
+If you are running PHP >= 5.3, you can get a bit more creative. Suppose you wanted to authenticate the current user against a given role for a specific route. You could use some anonymous function magic like this:
+
+    $authenticateForRole = function ( $role = 'member' ) {
+        return function () use ( $role ) {
+            $user = User::fetchFromDatabaseSomehow();
+            if ( $user->belongsToRole($role) === false ) {
+                Slim::flash('error', 'Login required');
+                Slim::redirect('/login');
+            }
+        }
+    }
+    Slim::get('/foo', $authenticateForRole('admin'), function () {
+        //Display admin control panel
+    });
 
 [Back to Top](#slim-toc)
 
