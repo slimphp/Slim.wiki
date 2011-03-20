@@ -32,7 +32,7 @@
 * <a href="#views">Views</a>
     * <a href="#custom-views">Custom Views</a>
     * <a href="#view-data">Setting View Data</a>
-* <a href="#slim-hooks">Application Hooks</a>
+* <a href="#slim-application-hooks">Application Hooks</a>
 * <a href="#logging">Logging</a>
     * <a href="#default-logger">Default Logger</a>
     * <a href="#custom-logger">Custom Loggers</a>
