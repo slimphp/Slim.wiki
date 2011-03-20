@@ -7,11 +7,11 @@
 * <a href="#init">Initialize Slim</a>
     * <a href="#settings">Application Settings</a>
     * <a href="#slim-settings-after-init">Configure Slim after initialization</a>
-* <a href="#slim-application-modes">Application Modes</a>
+* <a href="#slim-application-modes">Application Modes <strong>NEW</strong></a>
 * <a href="#routes">RESTful Routes</a>
     * <a href="#route-params">Route Parameters</a>
     * <a href="#route-conditions">Route Conditions</a>
-    * <a href="#slim-route-middleware">Route Middleware</a>
+    * <a href="#slim-route-middleware">Route Middleware <strong>NEW</strong></a>
     * <a href="#named-routes">Named Routes</a>
     * <a href="#url-helper">URL Helper</a>
     * <a href="#halting">Halting</a>
@@ -32,7 +32,7 @@
 * <a href="#views">Views</a>
     * <a href="#custom-views">Custom Views</a>
     * <a href="#view-data">Setting View Data</a>
-* <a href="#slim-application-hooks-filters">Application Hooks & Filters</a>
+* <a href="#slim-application-hooks-filters">Application Hooks & Filters <strong>NEW</strong></a>
 * <a href="#logging">Logging</a>
     * <a href="#default-logger">Default Logger</a>
     * <a href="#custom-logger">Custom Loggers</a>
