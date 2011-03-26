@@ -29,17 +29,40 @@ These are not assigned to a specific version, but they will likely be included s
 
 After the 1.3.0 release, I will take a break from adding new features and focus on addressing any performance bottlenecks in the framework thus far. I realize, in most cases, most bottlenecks exist with ORMs (app <--> db) or with IO (app <--> filesystem). However, I want to make sure the Slim framework is as fast as it can possibly be for what it does.
 
-## Version 1.3 (Upcoming)
+## Version 1.3 (Released March 26, 2011)
 
-* <del>Sessions</del>
-    * <del>CookieStore session handler (signed; encrypted if `mcrypt` available)</del>
-    * <del>Flash messaging</del>
-* <del>Application modes & mode configuration</del>
-* <del>Improved Hook and Filter system</del>
-* <del>Route-specific chained middleware</del>
-* <del>Restructure tests directory to match Slim lib directory</del>
-* <del>Move custom views, plugins into a separate repo</del>
-* Provide example of advanced Slim plugin
+* Sessions
+    * CookieStore session handler (signed; encrypted if `mcrypt` available)
+    * Flash messaging
+* Application modes & configuration
+* Improved Hook and Filter system
+* Route middleware
+* Restructure unit tests
+* Move custom views to separate repository
+
+### Upgrade Notes
+
+Upgrading from 1.2 to 1.3 should be a straight-forward process. Just replace your `Slim/` directory with the latest version. The only potential gotchas you should watch out for are:
+
+#### Sessions
+
+PHP `$_SESSION` data is now stored in signed, encrypted Cookies using Slim's own Session handler. If your `$_SESSION` data will be larger than 4Kb, you should revert to PHP's default Session handler like this:
+
+    Slim::init(array(
+        'session.handler' => null
+    ));
+
+Sessions are started automatically by Slim. You do not need to call `session_start()`. Session IDs are regenerated on each request for additional security.
+
+#### Application Hooks and Filters
+
+To invoke a hook in 1.3 (unlike prior versions), you now call `Slim::applyHook('name.of.hook')`. Assigning callables to a hook remains the same with `Slim::hook('name.of.hook', $callable)`.
+
+#### Custom Views
+
+To keep the core repository as light-weight as possible, all custom Views have moved to a separate repository at:
+
+<https://github.com/codeguy/Slim-Extras>
 
 ## Version 1.2 (Released March 5, 2011)
 
