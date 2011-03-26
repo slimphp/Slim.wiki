@@ -4,12 +4,14 @@
 
 * <a href="#overview">Overview</a>
 * <a href="#system-requirements">System Requirements</a>
-* <a href="#init">Initialize Slim <strong>NEW</strong></a>
-    * <a href="#settings">Application Settings <strong>NEW</strong></a>
+* <a href="#init">Initialize Slim</a>
+    * <a href="#settings">Application Settings</a>
     * <a href="#slim-settings-after-init">Configure Slim after initialization</a>
+* <a href="#slim-application-modes">Application Modes <strong>NEW</strong></a>
 * <a href="#routes">RESTful Routes</a>
-    * <a href="#route-params">Route Parameters <strong>NEW</strong></a>
-    * <a href="#route-conditions">Route Conditions <strong>NEW</strong></a>
+    * <a href="#route-params">Route Parameters</a>
+    * <a href="#route-conditions">Route Conditions</a>
+    * <a href="#slim-route-middleware">Route Middleware <strong>NEW</strong></a>
     * <a href="#named-routes">Named Routes</a>
     * <a href="#url-helper">URL Helper</a>
     * <a href="#halting">Halting</a>
@@ -24,12 +26,14 @@
 * <a href="#caching">HTTP Caching</a>
     * <a href="#caching-etag">ETag</a>
     * <a href="#caching-last-modified">LastModified</a>
-* <a href="#slim-cookies-develop">Cookies <strong>NEW</strong></a>
-* <a href="#views">Views <strong>NEW</strong></a>
+* <a href="#slim-sessions">Sessions <strong>NEW</strong></a>
+* <a href="#slim-flash">Flash <strong>NEW</strong></a>
+* <a href="#slim-cookies-develop">Cookies</a>
+* <a href="#views">Views</a>
     * <a href="#custom-views">Custom Views</a>
-    * <a href="#view-data">Setting View Data <strong>NEW</strong></a>
-* <a href="#slim-plugins">Plugins</a>
-* <a href="#logging">Logging <strong>NEW</strong></a>
+    * <a href="#view-data">Setting View Data</a>
+* <a href="#slim-application-hooks-filters">Application Hooks & Filters <strong>NEW</strong></a>
+* <a href="#logging">Logging</a>
     * <a href="#default-logger">Default Logger</a>
     * <a href="#custom-logger">Custom Loggers</a>
 * <a href="#errors">Error Handling</a>
@@ -310,6 +314,63 @@ If the requested setting does not exist, `Slim::config()` returns `NULL` instead
 
 [Back to Top](#slim-toc)
 
+<h2><a name="slim-application-modes">Application Modes</a></h2>
+
+It is common practice to run web applications in a specific mode depending on the current state of the project. If you are developing the application, you will run the application in "development" mode; if you are testing the application, you will run the application in "test" mode; if you launch the application, you will run the application in "production" mode.
+
+You may run a Slim application in a mode.  You can configure a Slim application differently depending on the selected mode. For example, you may want to enable debugging in "development" mode but not in "production" mode. The examples below demonstrate how to configure Slim differently for a given mode.
+
+### What is a mode?
+
+Technically, an application mode is merely a string, like "development" or "production". The application mode may be anything you would like: "testing", "production", "development", or even "foo".
+
+### How do I set the Slim application mode?
+
+#### Use an environment variable
+
+If Slim sees an environment variable named `SLIM_MODE`, it will set the current application mode to that variable's value. This enables you to define the Slim application mode programmatically if calling the application from the command line.
+
+    $_ENV['SLIM_MODE'] = 'production';
+
+#### Use an application setting
+
+If an environment variable is not found, Slim will next look for the `mode` application setting specified during `Slim::init`.
+
+    Slim::init(array(
+        'mode' => 'production'
+    ));
+
+#### Default mode
+
+If the environment variable and application setting are not found, Slim will set the application mode to "development".
+
+### Configure Slim for a specific mode
+
+After you call `Slim::init()`, you may then configure the Slim application for a specific mode with the `Slim::configureMode()` method. This method accepts two arguments: the first is the name of the target mode, and the second is a callable that will be immediately invoked if the first argument matches the current application mode.
+
+In this example, assume the current application mode is "production". Only the callable associated with the "production" mode will be invoked. The callable associated with the "development" mode will be ignored until the application mode is changed.
+
+    Slim::init(array(
+        'mode' => 'production'
+    ));
+
+    Slim::configureMode('production', function () {
+        Slim::config(array(
+            'log.enable' => true,
+            'log.path' => '../logs',
+            'debug' => false
+        );
+    });
+
+    Slim::configureMode('development', function () {
+        Slim::config(array(
+            'log.enable' => false,
+            'debug' => true
+        );
+    });
+
+[Back to Top](#slim-toc)
+
 <h2><a name="routes">Routing</a></h2>
 
 Slim supports RESTful routing, allowing you to route a URL to a specific callback function. Slim also associates each route with a specific HTTP request method (GET, POST, PUT, or DELETE).
@@ -466,6 +527,55 @@ You may override a default Route condition by redefining the Route's condition l
 You may append new conditions to a given Route like this:
 
 	Slim::get('/hello/:firstName/:lastName', $callable)->conditions(array('lastName' => '[a-z]{10,}'));
+
+[Back to Top](#slim-toc)
+
+<h2><a name="slim-route-middleware">Route Middleware</a></h2>
+
+Slim enables you to associate middleware with a specific application route. When the given route matches the current HTTP request and is invoked, Slim will first invoke the associated middleware in the order they are defined.
+
+### What is route middleware?
+
+Route middleware is anything that returns `true` for `is_callable`.
+
+### How do I add route middleware?
+
+When you define a new application route with `Slim::get()`, `Slim::post()`, `Slim::put()`, or `Slim::delete()` you must define a route pattern and a callable to be invoked when the route matches an HTTP request.
+
+    Slim::get('/foo', function () {
+        //Do something
+    });
+
+In the example above, the first argument is the route pattern. The second argument is the callable to be invoked when the route matches the current HTTP request.
+
+The route pattern **must always be the first argument**. The route callable **must always be the last argument**. You can assign middleware to this route by passing each middleware as a separate interior or... (ahem) middle... argument like this:
+
+    function myMiddleware1() {
+        echo "This is middleware!";
+    }
+    function myMiddleware2() {
+        echo "This is middleware!";
+    }
+    Slim::get('/foo', 'myMiddleware', 'myMiddleware2', function () {
+        //Do something
+    });
+
+When the `/foo` route matches the current HTTP request, the `myMiddleware1` and `myMiddleware2` functions will be invoked before the route's callable.
+
+If you are running PHP >= 5.3, you can get a bit more creative. Suppose you wanted to authenticate the current user against a given role for a specific route. You could use some closure magic like this:
+
+    $authenticateForRole = function ( $role = 'member' ) {
+        return function () use ( $role ) {
+            $user = User::fetchFromDatabaseSomehow();
+            if ( $user->belongsToRole($role) === false ) {
+                Slim::flash('error', 'Login required');
+                Slim::redirect('/login');
+            }
+        }
+    }
+    Slim::get('/foo', $authenticateForRole('admin'), function () {
+        //Display admin control panel
+    });
 
 [Back to Top](#slim-toc)
 
@@ -773,6 +883,83 @@ Setting a last modified with Slim is very simple. You only need to call `Slim::l
 
 [Back to Top](#slim-toc)
 
+<h2><a name="slim-sessions">Sessions</a></h2>
+
+Slim provides secure Sessions out-of-the-box. How are Slim Sessions secure?
+
+1. The Session identifier and data are stored in Cookies
+2. The Session Cookies are cryptograpically signed and encrypted
+3. The Session identifier is regenerated on each request
+
+The additional security described above is 100% transparent; you can continue using `$_SESSION` like normal.
+
+You may customize the path, domain, and other Cookie parameters for Session Cookies by using the Cookie-related application settings (see <a href="#settings">Application Settings</a>)
+
+### Custom Session handlers
+
+You may define your own custom Session handler. For example, you can define a custom Session handler to store Session data in a database or on the filesystem.
+
+To create a custom Session handler with Slim, create a new PHP class that extends `Slim_Session_Handler` and implement the following concrete methods:
+
+    public function open( $savePath, $sessionName );
+    public function close();
+    public function read( $id );
+    public function write( $id, $sessionData );
+    public function destroy( $id );
+    public function gc( $maxLifetime );
+    
+This interface is identical to the interface described in the PHP documentation:
+
+<http://www.php.net/manual/en/function.session-set-save-handler.php>
+
+### Change the Session handler
+
+You may use a different Session storage mechanism than Slim's default Session handler. By default, Slim stores Session data in secure Cookies. You can tell Slim to use your own Session handler when you initialize Slim, like this:
+
+    Slim::init(array(
+        'session.handler' => new MySessionHandler()
+    ));
+
+In this example, `MySessionHandler` is a class that extends `Slim_Session_Handler` and implements the interface shown above.
+
+If you wish to use the default Session handling defined in your PHP.ini file, set the Slim Session handler to `NULL` like this:
+
+    Slim::init(array(
+        'session.handler' => null
+    ));
+
+<h2><a name="slim-flash">Flash</a></h2>
+
+Slim supports Flash messaging much like Rails and other larger web frameworks. Flash messaging allows you to define messages that will persist until the next HTTP request but no further. This is helpful to display messages to the user after a given event or error occurs.
+
+As shown below, the `Slim::flash()` and `Slim::flashNow()` methods accept two arguments: a key and a message. The key may be whatever you want and defines how the message will be accessed in the View templates. For example, if I call `Slim::flash('foo', 'The foo message')`, I can access that message in the next request's templates with `flash['foo']`.
+
+Flash messages are persisted with Sessions. By default, Flash messages are stored in `$_SESSION['flash']`; you can change the Flash message `$_SESSION` key during Slim initialization, like this:
+
+    Slim::init(array(
+        'session.flash_key' => 'new_key'
+    ));
+
+### Slim::flash()
+
+This method sets a message that will be available in the *next* request's View templates. The message in this example will be available in the variable `flash['error']` in the next request's View templates.
+
+    Slim::flash('error', 'User email is required');
+
+### Slim::flashNow()
+
+This method sets a message that will be availble in the *current* request's View templates. Messages set with `Slim::flashNow()` will *not* be available in the next request. The message in the example below will be available in the variable `flash['info']` in the current request's View templates.
+
+    Slim::flashNow('info', 'Your credit card is expired');
+
+### Slim::flashKeep()
+
+This method tells Slim to keep existing Flash messages set in the previous request so they will be available to the next request. This method is helpful for persisting Flash messages across HTTP redirects.
+
+    Slim::flashKeep();
+    
+[Back to Top](#slim-toc)
+
 <h2><a name="slim-cookies-develop">Cookies</a></h2>
 
 Slim provides easy-to-use Cookie management with `Slim::getCookie()` and `Slim::setCookie()`. Slim also provides very secure encrypted Cookie management with `Slim::setEncryptedCookie()` and `Slim::getEncryptedCookie()`.
@@ -1014,15 +1201,96 @@ To pass data into a View for use in your templates, you can use the `Slim::view(
 	
 [Back to Top](#slim-toc)
 
-<h2><a name="slim-plugins">Plugins</a></h2>
+<h2><a name="slim-application-hooks-filters">Application Hooks and Filters</a></h2>
 
-Slim provides a *hook* plugin architecture, allowing you to register callable objects to be invoked at specific moments in the Slim application lifecycle. All hooks may access and interact with the Request, Response, Router, and View objects.
+Slim provides a *hook* and *filter* architecture, allowing you to register callables to be invoked at specific moments in the Slim application lifecycle.
 
-**Plugins are only available in the DEVELOP branch until version 1.1 is officially released**
+### What is a hook?
 
-### Plugin Hooks
+A "hook" is a moment in the Slim application lifecycle at which a priority list of callables assigned to the hook will be invoked. A hook is identified by a string name.
 
-The available hooks within a Slim application are:
+### What is a filter?
+
+A "filter" is a "hook" with one additional feature: a filter passes an argument to each of its callables. Each callable may update/filter the argument and should return the updated value. After each callable is invoked, the filter will return the filtered argument value.
+
+### What is a callable?
+
+A callable is anything that returns `true` for `is_callable()`. A callable is assigned to a hook or filter and is invoked when the hook or filter is called.
+
+### How do I assign a callable to a hook?
+
+You can assign a callable to a hook like this:
+
+    Slim::hook('the.hook.name', function () {
+        //Do something
+    });
+
+The first argument is the hook name, and the second argument is the callable. Each hook maintains a *priority list* of callables. By default, each callable assigned to a hook is given a priority of `10`. You can give your callable a different priority by passing an integer as the third parameter of `Slim::hook()` like this:
+
+    Slim::hook('the.hook.name', function () {
+        //Do something
+    }, 5);
+    
+The example above assigns a priority of `5` to the callable. When the hook is called, it will sort all callables assigned to it by priority (ascending). So a callable with priority `1` will be invoked before a callable with priority `10`.
+
+Hooks **do not** pass arguments to their callables. If a callable needs to access the Slim application, you can use these methods instead:
+
+    //Get the application instance
+    Slim::getInstance();
+    
+    //Get the request object
+    Slim::request();
+    
+    //Get the response object
+    Slim::response();
+    
+    //Get the view object
+    Slim::view();
+
+    //Get the router object
+    Slim::router();
+
+### How do I assign a callable to a filter?
+
+You can assign a callable to a filter exactly as you do for hooks (see above).
+
+    Slim::hook('the.filter.name', function ( $argument ) {
+        //Do something to $argument
+        return $argument;
+    });
+
+To assign a different priority to your filter callable:
+
+    Slim::hook('the.filter.name', function ( $argument ) {
+        //Do something to $argument
+        return $argument;
+    }, 5);
+    
+The example above assigns a priority of `5` to the callable. When the filter is called, it will sort all callables assigned to it by priority (ascending). So a callable with priority `1` will be invoked before a callable with priority `10`.
+
+Filters are different from hooks in that they are given an argument, they filter the argument, and they return the updated argument. Refer to the specific filter's documentation to learn what the argument will be.
+
+### How do I make my own hooks?
+
+You can create and call your own hook like this:
+
+    Slim::applyHook('my.hook.name');
+    
+When you call the above code, any callables previously assigned to the hook `my.hook.name` will be invoked in order of priority (ascending). Hooks cannot pass arguments to their assigned callables.
+
+### How do I make my own filters?
+
+You can create and call your own filter like this:
+
+    $filteredValue = Slim::applyHook('my.filter.name', 'theValueToFilter');
+
+The first argument is the name of your filter, and the second argument is the value that will be filtered. The filtered value will be returned.
+
+**It is very important that you document your filter so developers will know what argument will be passed to each callable!**
+
+### Default Hooks
+
+These are the default hooks always available within a Slim application.
 
 #### slim.before
 
@@ -1048,94 +1316,11 @@ This hook is invoked after the router is dispatched, before the Response is sent
 
 This hook is invoked after output buffering is turned off and after the Response is sent to the client. This hook is invoked once during the Slim application lifecycle.
 
-### Registering a callable object for a hook
+### Default Filters
 
-To register a callable object for a given hook:
+There are no default filters at this time. They will be documented here as they become available.
 
-	Slim::hook('slim.before.dispatch', function () {
-		echo 'Prepare to dispatch!';
-	});
-	
-The first argument is the hook name, and the second argument is a callable object (ie. an anonymous function, a function name, or an array whose elements specify a class/object and method to call).
-
-Each hook maintains an array of registered objects. When the hook is invoked, each of its registered objects is called in the order registered.
-
-### Creating new hooks
-
-You may create new hooks to be invoked within the context of your own plugin. To create a new hook, insert the following code within your plugin. This code will call all objects registered for the specified hook name.
-
-	Slim::hook('my.new.hook.name');
-	
-The first and only argument should be the name of your new hook. Nothing prevents you from overwriting an existing hook, so it is recommended that you namespace your hooks with a unique prefix:
-
-	Slim::hook('myplugin.new.hook.name');
-
-### Distributing plugins
-
-A plugin should adhere to this directory structure:
-
-	thePluginName/
-		README
-		ThePluginName.php
-		lib/
-		
-A plugin should have its own directory, a README file, and a primary PHP script. The README file should provide, at minimum, the following information:
-
-* Plugin name
-* Plugin version
-* Plugin URL
-* Plugin author
-* Plugin description
-* Plugin usage
-	
-The primary PHP script, "ThePluginName.php" in the example above, should do all that is required to initialize and register the plugin with a Slim application. If a plugin has more than one PHP script, place other PHP scripts inside of a `lib/` directory.
-
-If a plugin requires more advanced setup, provide detailed instructions for doing so in the plugin's README file.
-
-### Installing plugins
-
-To "install" a Slim plugin, you only need to `require` the plugin's primary PHP script into your Slim application's `bootstrap.php` file. It is important that you `require` plugin files **after** the Slim application has been initialized.
-
-	require 'slim/Slim.php';
-	Slim::init();
-	require 'plugins/thePluginName/ThePluginName.php';
-
-### Example Plugins
-
-#### Authentication
-
-This is a *very basic* example, but it demonstrates how you may approach authentication within your Slim application.
-
-	<?php
-	/**
-	 * MyPlugin.php
-	 */
-	Slim::hook('slim.before.dispatch', function () {
-		$request = Slim::request();
-		$currentRoute = Slim::router()->current();
-		if ( preg_match('@^users/@', $currentRoute->getPattern()) ) {
-			//Authenticate current user or redirect to login page
-		}
-	});
-	?>
-
-#### Appending new routes
-
-This example appends routes to an existing Slim application. This demonstrates how you can package routes and other complex functionality into a single plugin and easily integrate it within an existing Slim application.
-
-	<?php
-	/**
-	 * MyPlugin.php
-	 */
-	Slim::hook('slim.before', function () {
-		Slim::get('/login', function () {
-			//Render login form
-		});
-		Slim::post('/login', function () {
-			//Log in user
-		});
-	});
-	?>
+[Back to Top](#slim-toc)
 
 <h2><a name="logging">Logging</a></h2>
 
