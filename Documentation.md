@@ -152,7 +152,7 @@ Enable or disable application debugging. If `true`, Slim provides debugging info
 	<dd>true</dd>
 </dl>
 
-### templates_dir
+### templates.path
 
 Relative or absolute filesystem path to template files directory used by the application View.
 
