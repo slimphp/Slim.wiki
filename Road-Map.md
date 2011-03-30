@@ -25,10 +25,6 @@ These are not assigned to a specific version, but they will likely be included s
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
 * Abstract mimetype handling
 
-## Version 1.3.x (Upcoming)
-
-After the 1.3.0 release, I will take a break from adding new features and focus on addressing any performance bottlenecks in the framework thus far. I realize, in most cases, most bottlenecks exist with ORMs (app <--> db) or with IO (app <--> filesystem). However, I want to make sure the Slim framework is as fast as it can possibly be for what it does.
-
 ## Version 1.3 (Released March 26, 2011)
 
 * Sessions
@@ -52,7 +48,7 @@ PHP `$_SESSION` data is now stored in signed, encrypted Cookies using Slim's own
         'session.handler' => null
     ));
 
-Sessions are started automatically by Slim. You do not need to call `session_start()`. Session IDs are regenerated on each request for additional security.
+Sessions are started automatically by Slim. You do not need to call `session_start()`. <del>Session IDs are regenerated on each request for additional security</del> <ins>Removed due to issues with many simultaneous AJAX or asset requests</ins>.
 
 #### Application Hooks and Filters
 
