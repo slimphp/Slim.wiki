@@ -1124,14 +1124,14 @@ Slim's default View includes the requested template with `require()`. The includ
 By default, the built-in View class and all custom View classes will look for template files in the `./templates` directory, relative to the bootstrap.php file. You can easily change the templates directory by setting the application templates setting with:
 
 	//During initialization
-	Slim::init(array('templates.path' => '/path/to/templates'));
+	Slim::init(array('templates_dir' => '/path/to/templates'));
 
 	//Or, after initialization
-	Slim::config('templates.path', '/path/to/templates');
+	Slim::config('templates_dir', '/path/to/templates');
 	
 Be sure you specify your custom templates directory during or immediately after application initialization. This setting will be available in your View class by calling:
 
-	$this->getTemplatesDirectory();
+	$this->templatesDirectory();
 
 [Back to Top](#slim-toc)
 
