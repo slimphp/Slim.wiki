@@ -22,6 +22,7 @@ These are not assigned to a specific version, but they will likely be included s
 * Resource-centric routing
 * HTTP OPTIONS and TRACE method support
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
+* Issue separate request from within the app <https://github.com/codeguy/Slim/issues/121/>
 
 ## Version 1.4 (Upcoming)
 
