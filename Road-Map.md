@@ -25,6 +25,7 @@ These are not assigned to a specific version, but they will likely be included s
 
 ## Version 1.4 (Upcoming)
 
+* Accept-Encoding: gzip, deflate support
 * Mimetype handling
 * Parse GET, POST, PUT params for JSON, XML, ... requests
 * Parse `Accepts:` header; pass selected response content-type to View
