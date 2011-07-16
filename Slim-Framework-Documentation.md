@@ -359,14 +359,14 @@ In this example, assume the current application mode is "production". Only the c
             'log.enable' => true,
             'log.path' => '../logs',
             'debug' => false
-        );
+        ));
     });
 
     Slim::configureMode('development', function () {
         Slim::config(array(
             'log.enable' => false,
             'debug' => true
-        );
+        ));
     });
 
 [Back to Top](#slim-toc)
@@ -1290,7 +1290,7 @@ The first argument is the name of your filter, and the second argument is the va
 
 ### Default Hooks
 
-These are the default hooks always available within a Slim application.
+These are the default hooks always available within a Slim application. **Please note: Due to the Github markup, the hook names below are written in uppercase and should instead be entirely written in lowercase. Otherwise, your hooks won't get triggered.**
 
 #### slim.before
 
