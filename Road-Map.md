@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated March 5, 2011*
+*Updated July 22, 2011*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -20,17 +20,33 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 These are not assigned to a specific version, but they will likely be included sometime in the future. These are not assigned to a specific upcoming version release because they are under active discussion to determine the best approach for implementation. Do not submit pull requests for these features until you have discussed implementation plans with Josh Lockhart (the project creator/maintainer).
 
 * Resource-centric routing
-* HTTP OPTIONS and TRACE method support
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
 * Issue separate request from within the app <https://github.com/codeguy/Slim/issues/121/>
 
-## Version 1.4 (Upcoming)
+## Version 1.7.x (Upcoming)
 
-* Accept-Encoding: gzip, deflate support
-* Mimetype handling
+* Add conneg capability to `Slim_View`... delegate implementation to subclasses
+
+## Version 1.6.x (Upcoming)
+
+* Mime-type handling
 * Parse GET, POST, PUT params for JSON, XML, ... requests
 * Parse `Accepts:` header; pass selected response content-type to View
-* Add conneg capability to `Slim_View`... delegate implementation to subclasses
+
+## Version 1.5.x (Upcoming)
+
+* Accept-Encoding: gzip, deflate support
+* Enable OPTIONS routes
+* Various bug fixes
+
+## Version 1.5.0 (Upcoming, currently available in development branch)
+
+* Convert Slim to instance model rather than a Singleton model. This affects:
+    * App initialization
+    * Logging
+    * Isolated Error and Exception handlers
+* Application names
+* Improved unit test coverage
 
 ## Version 1.3 (Released March 26, 2011)
 
