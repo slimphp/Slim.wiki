@@ -23,11 +23,11 @@ These are not assigned to a specific version, but they will likely be included s
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
 * Issue separate request from within the app <https://github.com/codeguy/Slim/issues/121/>
 
-## Version 1.7.x (Upcoming)
+## Version 1.7 (Upcoming)
 
 * Add conneg capability to `Slim_View`... delegate implementation to subclasses
 
-## Version 1.6.x (Upcoming)
+## Version 1.6 (Upcoming)
 
 * Mime-type handling
 * Parse GET, POST, PUT params for JSON, XML, ... requests
