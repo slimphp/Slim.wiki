@@ -37,6 +37,7 @@ These are not assigned to a specific version, but they will likely be included s
 
 * Accept-Encoding: gzip, deflate support
 * Enable OPTIONS routes
+* Return 405 response if resource exists but with different request method
 * Various bug fixes
 
 ## Version 1.5.0 (Upcoming, currently available in development branch)
