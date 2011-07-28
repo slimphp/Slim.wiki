@@ -1,1 +1,1 @@
-The most up-to-date documentation can be found at <http://slimframework.com/documentation/stable>.
+The most up-to-date documentation can be found at <http://www.slimframework.com/documentation/stable>.
