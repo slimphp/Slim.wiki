@@ -40,7 +40,9 @@ These are not assigned to a specific version, but they will likely be included s
 * Return 405 response if resource exists but with different request method
 * Various bug fixes
 
-## Version 1.5.0 (Upcoming, currently available in development branch)
+## Version 1.5.0 (Released July 28, 2011)
+
+See upgrade notes at <http://www.slimframework.com/documentation/upgrade_to_150>.
 
 * Convert Slim to instance model rather than a Singleton model. This affects:
     * App initialization
