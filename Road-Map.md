@@ -25,20 +25,23 @@ These are not assigned to a specific version, but they will likely be included s
 
 ## Version 1.7 (Upcoming)
 
-* Add conneg capability to `Slim_View`... delegate implementation to subclasses
+* New: Add conneg capability to `Slim_View`... delegate implementation to subclasses
 
 ## Version 1.6 (Upcoming)
 
-* Mime-type handling
-* Parse GET, POST, PUT params for JSON, XML, ... requests
-* Parse `Accepts:` header; pass selected response content-type to View
+* New: Mime-type handling
+* New: Parse GET, POST, PUT params for JSON, XML, ... requests
+* New: Parse `Accepts:` header; pass selected response content-type to View
 
 ## Version 1.5.x (Upcoming)
 
-* Accept-Encoding: gzip, deflate support
-* Enable OPTIONS routes
-* Return 405 response if resource exists but with different request method
-* Various bug fixes
+* New: Add `$app->any('/foo', function () {});` method to map resource URL to all HTTP methods
+* New: Add support for programmatic gzip and deflate output compression (off by default)
+* Improvement: Add support for HTTP OPTIONS method
+* Improvement: Return 405 response status if resource exists but for different HTTP request method
+* Improvement: Provide Exception to custom Slim Error handlers
+* Bugfix: Allow ':' character in resource URLs
+* Bugfix: Ensure request root url is set correctly for 404 responses
 
 ## Version 1.5.0 (Released July 28, 2011)
 
