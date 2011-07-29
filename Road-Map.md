@@ -35,6 +35,7 @@ These are not assigned to a specific version, but they will likely be included s
 
 ## Version 1.5.x (Upcoming)
 
+* New: Add support for mapping routes to one or more HTTP methods without redefining routes
 * New: Add `$app->any('/foo', function () {});` method to map resource URL to all HTTP methods
 * New: Add support for programmatic gzip and deflate output compression (off by default)
 * Improvement: Add support for HTTP OPTIONS method
