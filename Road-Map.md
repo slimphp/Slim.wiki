@@ -42,6 +42,7 @@ These are not assigned to a specific version, but they will likely be included s
 * Improvement: Provide Exception to custom Slim Error handlers
 * Bugfix: Allow ':' character in resource URLs
 * Bugfix: Ensure request root url is set correctly for 404 responses
+* Bugfix: Delay `set_error_handler` and `set_exception_handler` until after Slim instantiation
 
 ## Version 1.5.0 (Released July 28, 2011)
 
