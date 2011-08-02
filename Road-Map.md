@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated July 22, 2011*
+*Updated August 2, 2011*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -44,6 +44,11 @@ These are not assigned to a specific version, but they will likely be included s
 * Bugfix: Allow ':' character in resource URLs
 * Bugfix: Ensure request root url is set correctly for 404 responses
 * Bugfix: Delay `set_error_handler` and `set_exception_handler` until after Slim instantiation
+
+## Version 1.5.0.1 (Released August 2, 2011)
+
+* Delay custom error handler until Slim is ready to handle errors
+* Force session serialization before HTTP response is sent to the client
 
 ## Version 1.5.0 (Released July 28, 2011)
 
