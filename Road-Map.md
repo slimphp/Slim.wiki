@@ -37,7 +37,6 @@ These are not assigned to a specific version, but they will likely be included s
 ## Version 1.5.x (Upcoming)
 
 * <del>New: Add support for mapping routes to one or more HTTP methods without redefining routes</del>
-* New: Add support for programmatic gzip and deflate output compression (off by default)
 * Improvement: Add support for HTTP OPTIONS method
 * <del>Improvement: Return 405 response status if resource exists but for different HTTP request method</del>
 * Improvement: Provide Exception to custom Slim Error handlers
