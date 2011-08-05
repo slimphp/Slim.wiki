@@ -35,15 +35,14 @@ These are not assigned to a specific version, but they will likely be included s
 
 ## Version 1.5.x (Upcoming)
 
-* New: Add support for mapping routes to one or more HTTP methods without redefining routes
-* New: Add `$app->any('/foo', function () {});` method to map resource URL to all HTTP methods
+* <del>New: Add support for mapping routes to one or more HTTP methods without redefining routes</del>
 * New: Add support for programmatic gzip and deflate output compression (off by default)
 * Improvement: Add support for HTTP OPTIONS method
-* Improvement: Return 405 response status if resource exists but for different HTTP request method
+* <del>Improvement: Return 405 response status if resource exists but for different HTTP request method</del>
 * Improvement: Provide Exception to custom Slim Error handlers
 * Bugfix: Allow ':' character in resource URLs
 * Bugfix: Ensure request root url is set correctly for 404 responses
-* Bugfix: Delay `set_error_handler` and `set_exception_handler` until after Slim instantiation
+* <del>Bugfix: Delay `set_error_handler` and `set_exception_handler` until after Slim instantiation</del>
 
 ## Version 1.5.0.1 (Released August 2, 2011)
 
