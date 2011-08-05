@@ -19,7 +19,7 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 These are not assigned to a specific version, but they will likely be included sometime in the future. These are not assigned to a specific upcoming version release because they are under active discussion to determine the best approach for implementation. Do not submit pull requests for these features until you have discussed implementation plans with Josh Lockhart (the project creator/maintainer).
 
-* Resource-centric routing
+* HTTP Authentication support
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
 * Issue separate request from within the app <https://github.com/codeguy/Slim/issues/121/>
 
