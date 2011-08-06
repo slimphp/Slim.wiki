@@ -15,7 +15,7 @@
 
 <h2 id="slim-license">Read the License</h2>
 
-Slim is licensed under the MIT License. You can read the license [here](http://slim.joshlockhart.com/license.txt).
+Slim is licensed under the MIT License. You can read the license [here](http://www.slimframework.com/license).
 
 [Back to Top](#slim-top)
 
