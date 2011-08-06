@@ -4,6 +4,12 @@
 * [Develop Branch Docs](http://www.slimframework.com/documentation/develop)
 * [Application Lifecycle](https://github.com/codeguy/Slim/wiki/Application-Lifecycle)
 
+## Community
+
+Join the Slim Framework official forum at http://forum.slimframework.com/ where you can find announcements, chat with fellow Slim users, ask questions, help others, or show off your cool Slim Framework apps. Membership is free; create an account or login with OpenID or your Google account.
+
+<http://forum.slimframework.com/>
+
 ## Road Map
 
 Learn about upcoming features or read release notes for prior releases.
