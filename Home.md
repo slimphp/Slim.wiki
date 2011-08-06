@@ -5,9 +5,21 @@
 
 ## Community
 
+### Forum
+
 Join the Slim Framework official forum at http://forum.slimframework.com/ where you can find announcements, chat with fellow Slim users, ask questions, help others, or show off your cool Slim Framework apps. Membership is free; create an account or login with OpenID or your Google account.
 
 <http://forum.slimframework.com/>
+
+### Twitter
+
+Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very latest news and updates about the framework.
+
+<http://www.twitter.com/slimphp>
+
+### IRC Chat
+
+You can find me, Josh Lockhart, hanging out in the ##slim chat room during the day. Feel free to say hi, ask questions, or just hang out. If you're on a Mac, check out [Colloquy](http://colloquy.info/); if you're on a PC, check out [mIRC](http://www.mirc.com/); if you're on Linux, I'm sure you already know what you're doing.
 
 ## Road Map
 
@@ -33,21 +45,3 @@ If you find a bug with either the `develop` or `master` branch, please create a 
 * Stack trace
 
 [View the Issue Tracker](https://github.com/codeguy/Slim/issues)
-
-## News and Updates
-
-Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very latest news and updates about the framework.
-
-<http://www.twitter.com/slimphp>
-
-## Unofficial Slim Framework Hacks
-
-This page details unofficial tips and techniques that did not make it into the official repository.
-
-[View the hacks](https://github.com/codeguy/Slim/wiki/Slim-Unofficial-Hacks)
-
-## IRC Chat
-
-Have questions about Slim? Or just want to chat? Find me (joshlockhart) and other Slim users in the IRC chat room *##slim*. If you don't see me on IRC, ping me on Twitter (@codeguy or @slimphp) and I can hop on IRC within a few minutes.
-
-<https://github.com/codeguy/Slim/wiki/IRC-Chat>
