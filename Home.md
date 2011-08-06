@@ -7,15 +7,11 @@
 
 ### Forum
 
-Join the Slim Framework official forum at http://forum.slimframework.com/ where you can find announcements, chat with fellow Slim users, ask questions, help others, or show off your cool Slim Framework apps. Membership is free; create an account or login with OpenID or your Google account.
-
-<http://forum.slimframework.com/>
+Join the Slim Framework official forum at <http://forum.slimframework.com/> where you can find announcements, chat with fellow Slim users, ask questions, help others, or show off your cool Slim Framework apps. Membership is free; create an account or login with OpenID or your Google account.
 
 ### Twitter
 
 Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very latest news and updates about the framework.
-
-<http://www.twitter.com/slimphp>
 
 ### IRC Chat
 
