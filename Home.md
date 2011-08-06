@@ -2,7 +2,6 @@
 
 * [Stable Branch Docs](http://www.slimframework.com/documentation/stable)
 * [Develop Branch Docs](http://www.slimframework.com/documentation/develop)
-* [Application Lifecycle](https://github.com/codeguy/Slim/wiki/Application-Lifecycle)
 
 ## Community
 
