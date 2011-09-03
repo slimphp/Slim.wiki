@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated August 2, 2011*
+*Updated September 3, 2011*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -34,15 +34,14 @@ These are not assigned to a specific version, but they will likely be included s
 * New: Parse GET, POST, PUT params for JSON, XML, ... requests
 * New: Parse `Accepts:` header; pass selected response content-type to View
 
-## Version 1.5.x (Upcoming)
+## Version 1.5.1 (Released September 3, 2011)
 
-* New: Add support for mapping routes to one or more HTTP methods without redefining routes
-* Improvement: Add support for HTTP OPTIONS method
-* Improvement: Return 405 response status if resource exists but for different HTTP request method
-* Improvement: Provide Exception to custom Slim Error handlers
-* Bugfix: Allow ':' character in resource URLs
-* Bugfix: Ensure request root url is set correctly for 404 responses
-* Bugfix: Delay `set_error_handler` and `set_exception_handler` until after Slim instantiation
+* Add setting to toggle response HTTP version between 1.1 and 1.0
+* Add support for mapping routes to one or more HTTP methods without redefining routes
+* Add support for HTTP OPTIONS method
+* Return 405 response status if resource exists but for different HTTP request method(s)
+* Pass caught Exception into custom Slim Error handler as first and only argument
+* Delay `set_error_handler` and `set_exception_handler` until after Slim instantiation
 
 ## Version 1.5.0.1 (Released August 2, 2011)
 
