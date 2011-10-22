@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated September 3, 2011*
+*Updated October 22, 2011*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -27,12 +27,16 @@ These are not assigned to a specific version, but they will likely be included s
 ## Version 1.5.3 (Upcoming)
 
 * New: Add conneg capability to `Slim_View`... delegate implementation to subclasses
-
-## Version 1.5.2 (Upcoming)
-
 * New: Mime-type handling
 * New: Parse GET, POST, PUT params for JSON, XML, ... requests
 * New: Parse `Accepts:` header; pass selected response content-type to View
+
+## Version 1.5.2 (Upcoming)
+
+* New: Abstract server environment parsing out of Slim_Request.
+* New: Use abstracted server environment parsing to enable mock requests for testing.
+* New: Introduce Slim application middleware stack, similar to Rack.
+* New: Clean up Slim run loop in favor of external middleware.
 
 ## Version 1.5.1 (Released September 3, 2011)
 
