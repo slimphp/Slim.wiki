@@ -37,6 +37,7 @@ These are not assigned to a specific version, but they will likely be included s
 * New: Use abstracted server environment parsing to enable mock requests for testing.
 * New: Introduce Slim application middleware stack, similar to Rack.
 * New: Clean up Slim run loop in favor of external middleware.
+* New: Bump system requirements to PHP >= 5.2
 
 ## Version 1.5.1 (Released September 3, 2011)
 
