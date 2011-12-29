@@ -33,6 +33,8 @@ These are not assigned to a specific version, but they will likely be included s
 
 ## Version 1.5.2 (Upcoming)
 
+All 1.5.2 changes are complete and available in the **develop** branch. Because these are large changes, I will leave them in the **develop** branch for a month to allow users time to vet their applications against the new version.
+
 * New: Abstract server environment parsing out of Slim_Request.
 * New: Use abstracted server environment parsing to enable mock requests for testing.
 * New: Introduce Slim application middleware stack, similar to Rack.
