@@ -40,6 +40,7 @@ All 1.6.0 changes are complete and available in the **develop** branch. Because 
 * New: Introduce Slim application middleware stack, similar to Rack.
 * New: Clean up Slim run loop in favor of external middleware.
 * New: Bump system requirements to PHP >= 5.2
+* New: Ensure all new releases adhere to **major.minor.release** version scheme
 
 ## Version 1.5.1 (Released September 3, 2011)
 
