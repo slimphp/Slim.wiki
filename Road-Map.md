@@ -28,7 +28,6 @@ These are not assigned to a specific version, but they will likely be included s
 
 * New: Add conneg capability to `Slim_View`... delegate implementation to subclasses
 * New: Mime-type handling
-* New: Parse GET, POST, PUT params for JSON, XML, ... requests
 * New: Parse `Accepts:` header; pass selected response content-type to View
 
 ## Version 1.6.0 (Upcoming)
@@ -41,6 +40,7 @@ All 1.6.0 changes are complete and available in the **develop** branch. Because 
 * New: Clean up Slim run loop in favor of external middleware.
 * New: Bump system requirements to PHP >= 5.2
 * New: Ensure all new releases adhere to **major.minor.release** version scheme
+* New: Parse JSON, XML, CSV HTTP request body using middleware
 
 ## Version 1.5.1 (Released September 3, 2011)
 
