@@ -29,6 +29,7 @@ These are not assigned to a specific version, but they will likely be included s
 * New: Add conneg capability to `Slim_View`... delegate implementation to subclasses
 * New: Mime-type handling
 * New: Parse `Accepts:` header; pass selected response content-type to View
+* New: Offer Slim as a .phar archive
 
 ## Version 1.6.0 (Upcoming)
 
