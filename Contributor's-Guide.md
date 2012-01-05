@@ -343,6 +343,7 @@ As with classes, the opening brace for a function or method is always written on
          * @param   string $one
          * @param   string $two
          * @return  void
+         */
         public static function foo( $one, $two = null ) {
             //method contents
         }
