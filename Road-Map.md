@@ -29,7 +29,7 @@ These are not assigned to a specific version, but they will likely be included s
 * Allow custom router dispatchers
 * Offer Slim as a .phar archive
 
-## Version 1.7.0 (Upcoming)
+## Version 1.7.0 (In Development)
 
 * Allow wildcard "*" characters in route patterns
 * Allow true regular expression route patterns
@@ -37,7 +37,7 @@ These are not assigned to a specific version, but they will likely be included s
 * Simplify `Slim_Router` internal regular expression matching
 * Stream file, data, or process output to HTTP client
 
-## Version 1.6.0 (Upcoming)
+## Version 1.6.0 (Release Imminent)
 
 All 1.6.0 changes are complete and available in the **develop** branch. Because these are large changes, I will leave them in the **develop** branch for a month to allow users time to vet their applications against the new version.
 
