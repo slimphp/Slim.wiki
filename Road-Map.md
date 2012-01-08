@@ -22,14 +22,14 @@ These are not assigned to a specific version, but they will likely be included s
 * HTTP Authentication support
 * Issue separate request from within the app <https://github.com/codeguy/Slim/issues/121/>
 
-## Version 1.6.x (Upcoming)
+## Version 1.x (Upcoming)
 
 * Parse `Accept`, `Accept-Charset`, `Accept-Encoding`, `Accept-Language` request headers
 * Introduce official plugin architecture
 * Allow custom router dispatchers
 * Offer Slim as a .phar archive
 
-## Version 1.6.1 (Upcoming)
+## Version 1.7.0 (Upcoming)
 
 * Allow wildcard "*" characters in route patterns
 * Allow true regular expression route patterns
