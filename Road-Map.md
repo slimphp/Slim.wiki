@@ -25,6 +25,8 @@ These are not assigned to a specific version, but they will likely be included s
 ## Version 1.6.x (Upcoming)
 
 * Parse `Accept`, `Accept-Charset`, `Accept-Encoding`, `Accept-Language` request headers
+* Introduce official plugin architecture
+* Allow custom router dispatchers
 * Offer Slim as a .phar archive
 
 ## Version 1.6.1 (Upcoming)
