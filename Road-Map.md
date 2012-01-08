@@ -41,13 +41,13 @@ These are not assigned to a specific version, but they will likely be included s
 
 All 1.6.0 changes are complete and available in the **develop** branch. Because these are large changes, I will leave them in the **develop** branch for a month to allow users time to vet their applications against the new version.
 
-* New: Abstract server environment parsing out of Slim_Request.
-* New: Use abstracted server environment parsing to enable mock requests for testing.
-* New: Introduce Slim application middleware stack, similar to Rack.
-* New: Clean up Slim run loop in favor of external middleware.
-* New: Bump system requirements to PHP >= 5.2
-* New: Ensure all new releases adhere to **major.minor.release** version scheme
-* New: Parse JSON, XML, CSV HTTP request body using middleware
+* Abstract server environment parsing out of Slim_Request.
+* Use abstracted server environment parsing to enable mock requests for testing.
+* Introduce Slim application middleware stack, similar to Rack.
+* Clean up Slim run loop in favor of external middleware.
+* Bump system requirements to PHP >= 5.2
+* Ensure all new releases adhere to **major.minor.release** version scheme
+* Parse JSON, XML, CSV HTTP request body using middleware
 
 ## Version 1.5.1 (Released September 3, 2011)
 
