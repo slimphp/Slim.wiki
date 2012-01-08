@@ -24,13 +24,16 @@ These are not assigned to a specific version, but they will likely be included s
 
 ## Version 1.6.x (Upcoming)
 
+* Parse `Accept`, `Accept-Charset`, `Accept-Encoding`, `Accept-Language` request headers
+* Offer Slim as a .phar archive
+
+## Version 1.6.1 (Upcoming)
+
 * Allow wildcard "*" characters in route patterns
 * Allow true regular expression route patterns
 * Let `urlFor()` be compatible with wild card or regex route patterns
 * Simplify `Slim_Router` internal regular expression matching
 * Stream file, data, or process output to HTTP client
-* Parse `Accept`, `Accept-Charset`, `Accept-Encoding`, `Accept-Language` request headers
-* Offer Slim as a .phar archive
 
 ## Version 1.6.0 (Upcoming)
 
