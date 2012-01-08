@@ -22,7 +22,6 @@ These are not assigned to a specific version, but they will likely be included s
 * HTTP Authentication support
 * Route memoization <https://github.com/codeguy/Slim/issues/issue/74/>
 * Issue separate request from within the app <https://github.com/codeguy/Slim/issues/121/>
-* Mount app onto an endpoint of another app
 
 ## Version 1.6.x (Upcoming)
 
