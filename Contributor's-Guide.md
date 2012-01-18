@@ -324,7 +324,7 @@ This is an example of an acceptable class definition:
 
 Member variables must be named following the variable naming conventions. Any variable declared in a class must be listed at the top of the class, prior to defining any functions.
 
-The `var` construct is not allowed. Member variables always declare their visibility by using one of `private`, `protected`, or `public` constructs. Accessing member variables directly by making them `public` is allowed by discouraged.
+The `var` construct is not allowed. Member variables always declare their visibility by using one of `private`, `protected`, or `public` constructs. Accessing member variables directly by making them `public` is allowed but discouraged.
 
 #### Function and Method Declaration
 
@@ -379,7 +379,7 @@ For functions whose arguments permit arrays, the function call may include the `
 
 #### IF / ELSE / ELSEIF
 
-Control statements based on the IF / ELSE / ELSEIF constructs must have a single space before the opening parenthesis of the conditional, and a single space between the closing parenthesis and opening brace.
+Control statements based on the `if` / `else` / `elseif` constructs must have a single space before the opening parenthesis of the conditional, and a single space between the closing parenthesis and opening brace.
 
 Within the conditional statements between the parentheses, operators must be separated by spaces for readability. Inner parentheses are encouraged to improve logical grouping of larger conditionals.
 
