@@ -55,30 +55,30 @@ Slim development is also actively documented. I use PHPDocumentor for inline cod
 
     www/
         .htaccess
-        bootstrap.php
-        slim/
+        index.php
+        Slim/
         templates/
 
 The beauty of Slim is that it does not make any assumptions. You are free to re-arrange the default directory configuration as you need. The only requirements are:
 
-1. The `bootstrap.php` and `.htaccess` files both reside in the same directory. This directory will be the Slim application's root directory, and it must exist beneath (or itself be) the document root directory.
+1. The `index.php` and `.htaccess` files both reside in the same directory. This directory will be the Slim application's root directory, and it must exist beneath (or itself be) the document root directory.
 2. All Slim class files are contained in the same directory. This enables the Slim Framework class loader to find the necessary class files.
 
 ### .htaccess
 
-The `.htaccess` file must exist in the same directory as `bootstrap.php`. This directory can be the document root directory, or a sub-directory of the document root directory. The `.htaccess` file is responsible for implementing a Front Controller pattern, directing all HTTP requests to the `bootstrap.php` file.
+The `.htaccess` file must exist in the same directory as `index.php`. This directory can be the document root directory, or a sub-directory of the document root directory. The `.htaccess` file is responsible for implementing a Front Controller pattern, directing all HTTP requests to the `index.php` file.
 
-### bootstrap.php
+### index.php
 
-The `bootstrap.php` file is where the magic happens. This file contains your Slim application's routes and callbacks.
+The `index.php` file is where the magic happens. This file contains your Slim application's routes and callbacks.
 
-### slim/
+### Slim/
 
-The `slim/` directory contains all of the official Slim framework class files. If you move this directory elsewhere on your filesystem, ensure you keep the contents of this directory together. Do not add files to or remove files from this directory.
+The `Slim/` directory contains all of the Slim Framework class files. If you move this directory elsewhere on your filesystem, ensure you keep the contents of this directory together. Do not add files to or remove files from this directory.
 
 ### templates/
 
-Slim's default View class uses PHP templates that reside in this directory. If you use a custom View class (ie. for Twig or Smarty), then you will likely need to specify the templates and cache directory in your custom View class definition.
+Slim's default View class uses PHP templates that reside in this directory. If you use a custom View class (e.g. for Twig or Smarty), then you will likely need to specify the templates and cache directory in your custom View class definition.
 
 <p style="background: #FFF6BF; border: 1px solid #FFD324; padding: 5px 10px;"><strong>NOTE:</strong> If you use third-party libraries or code, you can place these files in a `lib/` or `vendor/` directory as you see fit.</p>
 
