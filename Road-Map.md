@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated January 8, 2012*
+*Updated April 14, 2012*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -34,7 +34,7 @@ These are not assigned to a specific version, but they will likely be included s
 * Simplify `Slim_Router` internal regular expression matching
 * Stream file, data, or process output to HTTP client
 
-## Version 1.6.0 (Release Imminent)
+## Version 1.6.0 (Released April 14, 2012)
 
 All 1.6.0 changes are complete and available in the **develop** branch. Because these are large changes, I will leave them in the **develop** branch for a month to allow users time to vet their applications against the new version.
 
