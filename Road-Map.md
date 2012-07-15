@@ -40,6 +40,7 @@ These are not assigned to a specific version, but they will likely be included s
 * Allow wildcard "*" characters in route patterns
 * Let `urlFor()` be compatible with wild card or regex route patterns
 * Simplify `Slim_Router` internal regular expression matching
+* Delegate route dispatching to `Slim_Router`
 
 ## Version 1.6.4 (Released June 24, 2012)
 
