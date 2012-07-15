@@ -19,20 +19,26 @@ Slim uses the same Git workflow as described at <http://nvie.com/posts/a-success
 
 These are not assigned to a specific version, but they will likely be included sometime in the future. These are not assigned to a specific upcoming version release because they are under active discussion to determine the best approach for implementation. Do not submit pull requests for these features until you have discussed implementation plans with Josh Lockhart (the project creator/maintainer).
 
-* HTTP Authentication support
 * Issue separate request from within the app <https://github.com/codeguy/Slim/issues/121/>
 * Parse `Accept`, `Accept-Charset`, `Accept-Encoding`, `Accept-Language` request headers
 * Introduce official plugin architecture
 * Allow custom router dispatchers
-* Offer Slim as a .phar archive
 
-## Version 1.7.0 (In Development)
+## Version 2.0 (Upcoming)
+
+* Drop legacy 5.2 support
+* Introduce PHP namespaces
+* Introduce PSR-1 support
+
+## Version 1.7.0 (Upcoming)
+
+* Stream file, data, or process output to HTTP client
+
+## Version 1.6.5 (In Development)
 
 * Allow wildcard "*" characters in route patterns
-* Allow true regular expression route patterns
 * Let `urlFor()` be compatible with wild card or regex route patterns
 * Simplify `Slim_Router` internal regular expression matching
-* Stream file, data, or process output to HTTP client
 
 ## Version 1.6.0 (Released April 14, 2012)
 
