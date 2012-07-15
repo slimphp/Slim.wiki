@@ -40,6 +40,42 @@ These are not assigned to a specific version, but they will likely be included s
 * Let `urlFor()` be compatible with wild card or regex route patterns
 * Simplify `Slim_Router` internal regular expression matching
 
+## Version 1.6.4 (Released June 24, 2012)
+
+* Let Slim always invoke `slim.after` hook, even after halt, etc.
+* Let `Slim_Route` inject custom parameter values
+* Let `Slim_Router` return current route in middleware
+* Fix duplicate output when output buffering turned on
+* Improve unit test coverage
+
+## Version 1.6.3 (Released June 17, 2012)
+
+* Fix potential view data and view variable naming collisions
+* Let `Slim_Router` use internal iteration
+* Let `Slim_Router` expose current route with `getCurrentRoute` method
+* Let Slim `applyHook` method pass argument(s) to each registered callback
+* Let `Slim_Http_Request` parse request body only if body is a string and URL encoded
+* Fix cookie parsing when multiple cookies exist with same name and signature
+* Fix `Slim_Middleware_SessionCookie` file locking for high-traffic Slim applications
+* Rename `Slim_LogFileWriter` class to `Slim_LogWriter`
+* Add optional log file writer (rotated daily, weekly, or yearly) to Slim-Extras* 
+
+## Version 1.6.2 (Released April 22, 2012)
+
+* Fix flash message bug with session middleware
+
+## Version 1.6.1 (Release April 21, 2012)
+
+* Add support for `X-Forwarded-For` header in `Slim_Http_Request::getIp`
+* Add improved encryption with more unpredictable encryption IV in `Slim_Http_Util`
+* Add DELETE request body parsing in `Slim_Http_Request::delete`
+* Fix host name and port parsing in `Slim_Http_Request`
+* Fix HTTP header parsing in `Slim_Environment`, trim whitespace from values
+* Fix logging and pass log level as second argument to custom log writers' `write` method
+* Fix request body parsing for multipart HTTP requests in `Slim_Http_Request`
+* Fix URI parsing regression for Windows users in `Slim_Environment`
+* Replace logo.png in repo with base64-encoded image tag
+
 ## Version 1.6.0 (Released April 14, 2012)
 
 * Abstract server environment parsing out of Slim_Request.
