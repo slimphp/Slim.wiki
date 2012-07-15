@@ -34,6 +34,7 @@ These are not assigned to a specific version, but they will likely be included s
 ## Version 1.6.6 (Upcoming)
 
 * Full inline documentation audit
+* Reduce global footprint
 
 ## Version 1.6.5 (In Development)
 
