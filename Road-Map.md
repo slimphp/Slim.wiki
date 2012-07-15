@@ -23,16 +23,13 @@ These are not assigned to a specific version, but they will likely be included s
 * Parse `Accept`, `Accept-Charset`, `Accept-Encoding`, `Accept-Language` request headers
 * Introduce official plugin architecture
 * Allow custom router dispatchers
+* Stream file, data, or process output to HTTP client
 
 ## Version 2.0 (Upcoming)
 
 * Drop legacy 5.2 support
 * Introduce PHP namespaces
 * Introduce PSR-1 support
-
-## Version 1.7.0 (Upcoming)
-
-* Stream file, data, or process output to HTTP client
 
 ## Version 1.6.5 (In Development)
 
