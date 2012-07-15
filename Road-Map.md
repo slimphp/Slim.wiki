@@ -31,6 +31,10 @@ These are not assigned to a specific version, but they will likely be included s
 * Introduce PHP namespaces
 * Introduce PSR-1 support
 
+## Version 1.6.6 (Upcoming)
+
+* Full inline documentation audit
+
 ## Version 1.6.5 (In Development)
 
 * Allow wildcard "*" characters in route patterns
