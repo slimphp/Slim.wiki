@@ -1,6 +1,6 @@
 # Road Map
 *Created September 25, 2010*<br/>
-*Updated July 15, 2012*
+*Updated July 31, 2012*
 
 This is the official Slim framework roadmap **working draft**. This is a living document that may very well change in the future.
 
@@ -36,12 +36,13 @@ These are not assigned to a specific version, but they will likely be included s
 * Full inline documentation audit
 * Reduce global footprint
 
-## Version 1.6.5 (In Development)
+## Version 1.6.5 (Released July 31, 2012)
 
-* Allow wildcard "*" characters in route patterns
-* Let `urlFor()` be compatible with wild card or regex route patterns
-* Simplify `Slim_Router` internal regular expression matching
-* Delegate route dispatching to `Slim_Router`
+* Add route wildcard parameters
+* Let `Slim_Router` handle route dispatching
+* Let `Slim_Middleware_Flash` be iterable
+* Prevent `E_NOTICE` if session already started
+* Optimize `Slim_Route::matches` code
 
 ## Version 1.6.4 (Released June 24, 2012)
 
