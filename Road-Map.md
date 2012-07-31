@@ -31,7 +31,7 @@ These are not assigned to a specific version, but they will likely be included s
 * Introduce PHP namespaces
 * Introduce PSR-1 support
 
-## Version 1.6.6 (Upcoming)
+## Version 1.6.6 (In Development)
 
 * Full inline documentation audit
 * Reduce global footprint
