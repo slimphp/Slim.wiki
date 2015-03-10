@@ -1,7 +1,7 @@
 ## Documentation
 
-* [Stable Branch Docs](http://www.slimframework.com/documentation/stable)
-* [Develop Branch Docs](http://www.slimframework.com/documentation/develop)
+* [Stable Branch Docs](http://docs.slimframework.com)
+* [Develop Branch Docs](http://docs-new.slimframework.com)
 
 ## Community
 
