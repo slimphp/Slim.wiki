@@ -1,1 +1,1 @@
-The most recent documentation can be found at <http://www.slimframework.com/documentation/develop>.
+The most recent documentation can be found at <http://docs.slimframework.com>.
