@@ -1,4 +1,4 @@
 This page is an unofficial list of Slim Framework middleware ready for version 3.x. Please add a link to your middleware website or repository.
 
 * [Sessions... coming soon](https://github.com/slimphp/Session-Middleware)
-* [Slim-Whoops](https://github.com/zeuxisoo/php-slim-whoops/tree/0.4.0) `Branch 0.4.0`
+* [Slim-Whoops](https://github.com/zeuxisoo/php-slim-whoops)
