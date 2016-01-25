@@ -21,13 +21,13 @@ You can find me, Josh Lockhart, hanging out in the ##slim chat room during the d
 
 Learn about upcoming features or read release notes for prior releases.
 
-[See the Road Map](https://github.com/codeguy/Slim/wiki/Road-Map)
+[See the Road Map](https://github.com/slimphp/Slim/wiki/Road-Map)
 
 ## Contribute
 
 Slim is an open source project, and you are more than welcome to contribute your own improvements. Before you send a pull request, please read the official contributor's guide. All pull requests are expected to conform to the official Slim code style, code documentation, and unit testing guidelines.
 
-[Read the contributor's guide](https://github.com/codeguy/Slim/wiki/Contributor's-Guide)
+[Read the contributor's guide](https://github.com/slimphp/Slim/wiki/Contributor's-Guide)
 
 ## Bug Reports
 
@@ -40,4 +40,4 @@ If you find a bug with either the `develop` or `master` branch, please create a 
 * File name
 * Stack trace
 
-[View the Issue Tracker](https://github.com/codeguy/Slim/issues)
+[View the Issue Tracker](https://github.com/slimphp/Slim/issues)
