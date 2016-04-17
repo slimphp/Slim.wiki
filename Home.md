@@ -1,13 +1,13 @@
 ## Documentation
 
-* [Stable Branch Docs](http://docs.slimframework.com)
-* [Develop Branch Docs](http://docs-new.slimframework.com)
+* [Version 3 Docs](http://www.slimframework.com/docs/)
+* [Version 2 Docs](http://docs.slimframework.com)
 
 ## Community
 
 ### Forum and Knowledgebase
 
-Visit Slim's official forum and knowledge base at <http://help.slimframework.com> where you can find announcements, chat with fellow Slim users, ask questions, help others, or show off your cool Slim Framework apps.
+Visit Slim's official forum and knowledge base at <http://discourse.slimframework.com> where you can find announcements, chat with fellow Slim users, ask questions, help others, or show off your cool Slim Framework apps.
 
 ### Twitter
 
@@ -21,13 +21,13 @@ You can find me, Josh Lockhart, hanging out in the ##slim chat room during the d
 
 Learn about upcoming features or read release notes for prior releases.
 
-[See the Road Map](https://github.com/slimphp/Slim/wiki/Road-Map)
+[See the version 3.x Road Map](https://github.com/slimphp/Slim/issues/1686)
 
 ## Contribute
 
 Slim is an open source project, and you are more than welcome to contribute your own improvements. Before you send a pull request, please read the official contributor's guide. All pull requests are expected to conform to the official Slim code style, code documentation, and unit testing guidelines.
 
-[Read the contributor's guide](https://github.com/slimphp/Slim/wiki/Contributor's-Guide)
+[Read the contributor's guide](https://github.com/slimphp/Slim/blob/3.x/CONTRIBUTING.md)
 
 ## Bug Reports
 
