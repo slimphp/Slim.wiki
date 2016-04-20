@@ -9,6 +9,6 @@ This page is an unofficial list of Slim Framework middleware ready for version 3
 * [Slim-Validation](https://github.com/DavidePastore/Slim-Validation)
 * [Slim-Whoops](https://github.com/zeuxisoo/php-slim-whoops)
 * [API Rate limiter middleware](https://github.com/pabloroca/slim3-apiratelimit-middleware)
-
+* [CORs headers generation and validation](https://github.com/bairwell/middleware-cors)
 
 See also: [PSR-7 Middleware on Packagist](https://packagist.org/search/?q=psr-7%20middleware)
