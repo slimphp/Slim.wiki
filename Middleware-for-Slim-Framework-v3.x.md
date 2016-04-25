@@ -6,6 +6,7 @@ This page is an unofficial list of Slim Framework middleware ready for version 3
 * [Proxy Scheme and Host detection](https://github.com/akrabat/rka-scheme-and-host-detection-middleware)
 * [Sessions... coming soon](https://github.com/slimphp/Session-Middleware)
 * [Slim-Config](https://github.com/DavidePastore/Slim-Config)
+* [Slim-Restrict-Route](https://github.com/DavidePastore/Slim-Restrict-Route)
 * [Slim-Validation](https://github.com/DavidePastore/Slim-Validation)
 * [Slim-Whoops](https://github.com/zeuxisoo/php-slim-whoops)
 * [API Rate limiter middleware](https://github.com/pabloroca/slim3-apiratelimit-middleware)
