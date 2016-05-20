@@ -13,5 +13,6 @@ This page is an unofficial list of Slim Framework middleware ready for version 3
 * [CORs headers generation and validation](https://github.com/bairwell/middleware-cors)
 * [Permissions middleware](https://github.com/Prezto/permission)
 * [Ip filter middleware](https://github.com/Prezto/IpFilter)
+* [Redis rate limit middleware](https://github.com/Prezto/Rate-limit)
 
 See also: [PSR-7 Middleware on Packagist](https://packagist.org/search/?q=psr-7%20middleware)
