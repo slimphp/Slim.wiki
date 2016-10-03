@@ -4,6 +4,13 @@ This page is a temporary place to record other projects, plugins and extensions 
 
 Please record a title, brief description, where it can be found and which version of Slim it is for
 
+## Slim 3 Aimeos E-Commerce Integration
+
+- Slim 3
+- High-performance and flexible e-commerce components for Slim 3
+- [github](https://github.com/aimeos/aimeos-slim/)
+- [packagist](https://packagist.org/packages/aimeos/aimeos-slim)
+
 ## Slim 3 Symfony 2 Dependency Injection Container Integration
 
 - Slim 3
