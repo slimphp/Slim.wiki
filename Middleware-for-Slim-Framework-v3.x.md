@@ -17,5 +17,6 @@ This page is an unofficial list of Slim Framework middleware ready for version 3
 * [PSR-7 CORS middleware](https://github.com/tuupola/cors-middleware)
 * [OAuth2 Server Middleware](https://github.com/chadicus/slim-oauth2-middleware)
 * [PSR-7 Application Instrumentation](https://github.com/tuupola/instrument-middleware)
+* [Slim Token Authentication](https://github.com/dyorg/slim-token-authentication)
 
 See also: [PSR-7 Middleware on Packagist](https://packagist.org/search/?tags%5B%5D=psr-7&tags%5B%5D=middleware&orderBys%5B0%5D%5Bsort%5D=downloads&orderBys%5B0%5D%5Border%5D=desc)
