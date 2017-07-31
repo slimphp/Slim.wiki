@@ -4,6 +4,13 @@ This page is a temporary place to record other projects, plugins and extensions 
 
 Please record a title, brief description, where it can be found and which version of Slim it is for
 
+## SlimCMS
+
+- Slim 3
+- Lightweight CMS(CMF) based on Slim 3
+- [github](https://github.com/andrey900/SlimCMS)
+- [packagist](https://packagist.org/packages/andrey900/slimcms)
+
 ## Slim 3 Aimeos E-Commerce Integration
 
 - Slim 3
