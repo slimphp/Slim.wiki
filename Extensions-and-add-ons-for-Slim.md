@@ -47,3 +47,10 @@ Twig templating and a simple Controller to create an classic MVC from Slim (all 
 Twig templating and a simple Controller to create an classic MVC from Slim (all of which are optional.)
 - [github](https://github.com/the-matrix/Slim-Dic-Example/tree/1.0.0)
 - [packagist](https://packagist.org/packages/the-matrix/slim-dic-example)
+
+## Slim Base
+
+- Slim 3
+- A Symfony-like boilerplate for Slim 3
+- [github](https://github.com/awurth/slim-base)
+- [packagist](https://packagist.org/packages/awurth/slim-base)
