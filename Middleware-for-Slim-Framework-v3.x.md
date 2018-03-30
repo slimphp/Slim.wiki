@@ -1,8 +1,8 @@
 This page is an unofficial list of Slim Framework middleware ready for version 3.x. Please add a link to your middleware website or repository.
 
 * [Client IP address middleware](https://github.com/akrabat/ip-address-middleware)
-* [PSR-7 HTTP Basic Authentication](https://github.com/tuupola/slim-basic-auth/tree/2.x)
-* [PSR-7 JSON Web Token Authentication](https://github.com/tuupola/slim-jwt-auth/tree/2.x)
+* [PSR-7 HTTP Basic Authentication](https://github.com/tuupola/slim-basic-auth)
+* [PSR-7 JSON Web Token Authentication](https://github.com/tuupola/slim-jwt-auth)
 * [Proxy Scheme and Host detection](https://github.com/akrabat/rka-scheme-and-host-detection-middleware)
 * [Sessions... coming soon](https://github.com/slimphp/Session-Middleware)
 * [Slim-Config](https://github.com/DavidePastore/Slim-Config)
