@@ -15,7 +15,7 @@ Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very
 
 ### IRC Chat
 
-You can find me, Josh Lockhart, hanging out in the ##slim chat room during the day. Feel free to say hi, ask questions, or just hang out. If you're on a Mac, check out [Colloquy](http://colloquy.info/); if you're on a PC, check out [mIRC](http://www.mirc.com/); if you're on Linux, I'm sure you already know what you're doing.
+You can find use hanging out in the #slimphp chat room on Freenode during the day. Feel free to say hi, ask questions, or just hang out. If you're on a Mac, check out [Colloquy](http://colloquy.info/); if you're on a PC, check out [mIRC](http://www.mirc.com/); if you're on Linux, I'm sure you already know what you're doing.
 
 ## Road Map
 
