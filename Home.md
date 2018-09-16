@@ -1,7 +1,7 @@
 ## Documentation
 
 * [Version 3 Docs](http://www.slimframework.com/docs/)
-* [Version 2 Docs](http://docs.slimframework.com)
+* [Version 2 Docs](https://www.slimframework.com/docs/v2/)
 
 ## Community
 
