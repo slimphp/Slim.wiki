@@ -17,11 +17,13 @@ Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very
 
 You can find use hanging out in the #slimphp chat room on Freenode during the day. Feel free to say hi, ask questions, or just hang out. If you're on a Mac, check out [Colloquy](http://colloquy.info/); if you're on a PC, check out [mIRC](http://www.mirc.com/); if you're on Linux, I'm sure you already know what you're doing.
 
-## Road Map
+## Slim 4
 
 Learn about upcoming features or read release notes for prior releases.
 
-[See the version 3.x Road Map](https://github.com/slimphp/Slim/issues/1686)
+* [4.x features]
+* [4.x open issues](https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+4%22)
+* [4.x Accepted PRs](https://github.com/slimphp/Slim/pulls?q=is%3Apr+is%3Aclosed+label%3A%22Slim+4%22)
 
 ## Contribute
 
