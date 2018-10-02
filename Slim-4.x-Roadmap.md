@@ -1,0 +1,28 @@
+## Key features for Slim 4.0
+
+* PSR-15 support for middleware
+* PSR-15 request handler support for route callables
+* PSR-15 request handler support for App
+* PSR-11 support
+* Container independence
+* Separate PSR-7 implementation
+  * PSR-17 support in Slim-Http
+  * Full PSR-7 compliance in Slim-Http
+* More flexible error handling
+* Replace built-in "magic" features with middleware
+
+
+## Required before release
+
+These items are needed in order to release Slim 4.0:
+
+* Open [Slim issues on the 4.0 milestone](https://github.com/slimphp/Slim/milestone/27)
+* Open [Slim-Http issues required for Slim 4.0](https://github.com/slimphp/Slim-Http/issues?utf8=✓&q=is%3Aopen+is%3Aissue+label%3A%22Slim+4%22+-label%3Adiscussion+)
+* Open [Documentation issues required for Slim 4.0](https://github.com/slimphp/Slim-Website/issues?q=is%3Aopen+is%3Aissue+label%3A%22Slim+4%22)
+
+## To discuss
+
+These items need to be discussed and a decision made before Slim 4.0 is released:
+
+* Open [Slim issues with for discussion](https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+4%22+-milestone%3A4.0+label%3Adiscussion)
+* Open [Slim-Http issues for discussion](https://github.com/slimphp/Slim-Http/issues?q=is%3Aopen+is%3Aissue+label%3A%22Slim+4%22+label%3Adiscussion)
