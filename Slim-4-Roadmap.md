@@ -1,4 +1,6 @@
-## Key features for Slim 4.0
+## Key features for Slim 4
+
+These are the top-level features of Slim 4
 
 * PSR-15 support for middleware
 * PSR-15 request handler support for route callables
@@ -11,6 +13,10 @@
 * More flexible error handling
 * Replace built-in "magic" features with middleware
 
+## Completed
+
+* [Slim 4 Changelog](https://github.com/slimphp/Slim/blob/4.x/CHANGELOG.md)
+* [Merged PRs](https://github.com/slimphp/Slim/pulls?q=is%3Apr+is%3Aclosed+label%3A%22Slim+4%22)
 
 ## Required before release
 
