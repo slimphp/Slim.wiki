@@ -11,7 +11,7 @@ See the [Community](https://www.slimframework.com/#community) section of the web
 
 Learn about upcoming features or read release notes for prior releases.
 
-* [Slim 4.0 roadmap](https://github.com/slimphp/Slim/wiki/Slim-4-Roadmap)
+* [Slim 4 roadmap](https://github.com/slimphp/Slim/wiki/Slim-4-Roadmap)
 * [Slim 3 releases](https://github.com/slimphp/Slim/releases)
 
 ## Contribute
