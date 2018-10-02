@@ -33,5 +33,5 @@ These items are needed in order to release Slim 4.0:
 
 These items need to be discussed and a decision made before Slim 4.0 is released:
 
-* Open [Slim issues with for discussion](https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+4%22+-milestone%3A4.0+label%3Adiscussion)
-* Open [Slim-Http issues for discussion](https://github.com/slimphp/Slim-Http/issues?q=is%3Aopen+is%3Aissue+label%3A%22Slim+4%22+label%3Adiscussion)
+* Open [Slim discussion issues](https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+4%22+-milestone%3A4.0+label%3Adiscussion)
+* Open [Slim-Http discussion issues](https://github.com/slimphp/Slim-Http/issues?q=is%3Aopen+is%3Aissue+label%3A%22Slim+4%22+label%3Adiscussion)
