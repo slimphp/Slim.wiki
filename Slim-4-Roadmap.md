@@ -1,6 +1,6 @@
 ## Key features for Slim 4
 
-These are the top-level features of Slim 4
+These are the top-level features of Slim 4:
 
 * PSR-15 support for middleware
 * PSR-15 request handler support for route callables
