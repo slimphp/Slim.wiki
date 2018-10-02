@@ -21,7 +21,7 @@ You can find use hanging out in the #slimphp chat room on Freenode during the da
 
 Learn about upcoming features or read release notes for prior releases.
 
-* [Slim 4.0 roadmap](https://github.com/slimphp/Slim/wiki/Slim-4.x-Roadmap)
+* [Slim 4.0 roadmap](https://github.com/slimphp/Slim/wiki/Slim-4-Roadmap)
 
 ## Contribute
 
