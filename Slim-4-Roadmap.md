@@ -13,6 +13,9 @@ These are the top-level features of Slim 4
 * More flexible error handling
 * Replace built-in "magic" features with middleware
 
+Does Slim 4 need something else? [Open an issue](https://github.com/slimphp/Slim/issues/new)!
+
+
 ## Completed
 
 * [Slim 4 Changelog](https://github.com/slimphp/Slim/blob/4.x/CHANGELOG.md)
