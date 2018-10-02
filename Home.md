@@ -5,23 +5,14 @@
 
 ## Community
 
-### Forum and Knowledgebase
+See the [Community](https://www.slimframework.com/#community) section of the website.
 
-Visit Slim's official forum and knowledge base at <http://discourse.slimframework.com> where you can find announcements, chat with fellow Slim users, ask questions, help others, or show off your cool Slim Framework apps.
-
-### Twitter
-
-Follow [@slimphp](http://www.twitter.com/slimphp) on Twitter to receive the very latest news and updates about the framework.
-
-### IRC Chat
-
-You can find use hanging out in the #slimphp chat room on Freenode during the day. Feel free to say hi, ask questions, or just hang out. If you're on a Mac, check out [Colloquy](http://colloquy.info/); if you're on a PC, check out [mIRC](http://www.mirc.com/); if you're on Linux, I'm sure you already know what you're doing.
-
-## Slim 4
+## Development
 
 Learn about upcoming features or read release notes for prior releases.
 
 * [Slim 4.0 roadmap](https://github.com/slimphp/Slim/wiki/Slim-4-Roadmap)
+* [Slim 3 releases](https://github.com/slimphp/Slim/releases)
 
 ## Contribute
 
