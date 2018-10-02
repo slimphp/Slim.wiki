@@ -21,9 +21,7 @@ You can find use hanging out in the #slimphp chat room on Freenode during the da
 
 Learn about upcoming features or read release notes for prior releases.
 
-* [4.x features]
-* [4.x open issues](https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+4%22)
-* [4.x Accepted PRs](https://github.com/slimphp/Slim/pulls?q=is%3Apr+is%3Aclosed+label%3A%22Slim+4%22)
+* [Slim 4.0 roadmap](https://github.com/slimphp/Slim/wiki/Slim-4.x-Roadmap)
 
 ## Contribute
 
