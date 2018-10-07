@@ -22,5 +22,6 @@ This page is an unofficial list of Slim Framework middleware ready for version 3
 * [PSR-7 ACL Middleware](https://github.com/geggleto/geggleto-acl)
 * [PSR-7 HTTP Authentication ACL Middleware](https://github.com/conrad10781/slim-middleware-basic-acl)
 * [Slim Role Based Access Control ](https://github.com/potievdev/slim-rbac)
+* [PSR-7 Middleware that provides clickjacking protection via the X-Frame-Options header.](https://github.com/mikicaivosevic/clickjacking-middleware)
 
 See also: [PSR-7 Middleware on Packagist](https://packagist.org/search/?tags%5B%5D=psr-7&tags%5B%5D=middleware&orderBys%5B0%5D%5Bsort%5D=downloads&orderBys%5B0%5D%5Border%5D=desc)
