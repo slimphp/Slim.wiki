@@ -8,8 +8,9 @@ These are the top-level features of Slim 4:
 * PSR-11 support
 * Container independence
 * Separate PSR-7 implementation
-  * PSR-17 support in Slim-Http
-  * Full PSR-7 compliance in Slim-Http
+  * PSR-17 support in Slim-Psr7
+  * Full PSR-7 compliance in Slim-Psr7
+* Decorator for Slim's PSR-7 convenience methods in Slim-HTTP
 * More flexible error handling
 * Replace built-in "magic" features with middleware
 
