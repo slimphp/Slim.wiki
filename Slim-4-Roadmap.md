@@ -13,6 +13,7 @@ These are the top-level features of Slim 4:
 * Decorator for Slim's PSR-7 convenience methods in Slim-HTTP
 * More flexible error handling
 * Replace built-in "magic" features with middleware
+* Ensure Slim 4 is as easy to use without a Skeleton as Slim 3 is
 
 Does Slim 4 need something else? [Open an issue](https://github.com/slimphp/Slim/issues/new)!
 
