@@ -1,1 +1,0 @@
-The most recent documentation can be found at <https://www.slimframework.com/docs/v4/>.
