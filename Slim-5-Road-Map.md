@@ -21,6 +21,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 
 - [ ] Optimize middleware execution pipeline: Provide FIFO middleware support
 - [ ] Provide integrated base path middleware
+- [ ] Provide [CallbackStream](https://gist.github.com/odan/75c2938c419af2a590675bddeb941a0d#file-callbackstream-php).
 
 ## Dependencies
 
