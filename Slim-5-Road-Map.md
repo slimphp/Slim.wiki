@@ -24,7 +24,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 - [ ] Resolving middleware breaks if resolver throws unexpected exception type #3071
 - [ ] Improved Error Handling
 - [ ] Move ErrorMiddleware into a new package
-- [ ] Forwarded logger to own ErrorHandlingMiddleware #2943
+- [ ] Forward logger to own ErrorHandlingMiddleware #2943
 
 ## Documentation and Community
 
