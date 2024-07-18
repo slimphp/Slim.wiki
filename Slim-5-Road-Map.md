@@ -7,24 +7,27 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 - [ ] Collect feedback from the Slim community to identify pain points and desired features.
 - [ ] Identify how new PHP 8 features can be integrated to enhance Slim 5
 
+## Changes
+
+- [ ] Bring back the simplicity. Simplify App instantiation. The AppFactory should not be needed anymore. 
+- [ ] Dependency Injection (DI): Improve DI container integration. Require a PSR-11 package.
+- [ ] Move ErrorMiddleware into a new package
+- [ ] Ensure that route attributes are always in the Request #3280
+- [ ] Unify CallableResolver and AdvancedCallableResolver #3073
+- [ ] Resolving middleware breaks if resolver throws unexpected exception type #3071
+- [ ] Forward logger to own ErrorHandlingMiddleware #2943
+
 ## New Features
 
 - [ ] Optimize middleware execution pipeline: Provide FIFO middleware support
-- [ ] Provide integrated basePath middleware
+- [ ] Provide integrated base path middleware
 
-## Changes
+## Dependencies
 
 - [ ] Require >= PHP 8.2
 - [ ] PSR-7 and PSR-15 compliance: Require at least psr/http-message 2.0.
 - [ ] PSR-11 compliance: Require at least psr/container 2.0.
 - [ ] PSR-3 compliance: Require at least psr/log 3.0
-- [ ] Dependency Injection (DI): Improve DI container integration. Require a PSR-11 package.
-- [ ] Bring back the simplicity. Simplify App instantiation. The AppFactory should not be needed anymore. 
-- [ ] Ensure that route attributes are always in the Request #3280
-- [ ] Unify CallableResolver and AdvancedCallableResolver #3073
-- [ ] Resolving middleware breaks if resolver throws unexpected exception type #3071
-- [ ] Move ErrorMiddleware into a new package
-- [ ] Forward logger to own ErrorHandlingMiddleware #2943
 
 ## Documentation and Community
 
