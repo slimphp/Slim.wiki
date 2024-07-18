@@ -2,9 +2,14 @@
 
 Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+5%22
 
+## Planning
+
+- [ ] Collect feedback from the Slim community to identify pain points and desired features.
+- [ ] Identify how new PHP 8 features can be integrated to enhance Slim 5
+
 ## New Features
 
-- [ ] Provide FIFO middleware support
+- [ ] Optimize middleware execution pipeline: Provide FIFO middleware support
 - [ ] Provide integrated basePath middleware
 
 ## Changes
@@ -14,7 +19,12 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 - [ ] PSR-11 compliance: Require at least psr/container 2.0.
 - [ ] PSR-3 compliance: Require at least psr/log 3.0
 - [ ] Dependency Injection (DI): Improve DI container integration. Require a PSR-11 package.
+- [ ] Ensure that route attributes are always in the Request #3280
+- [ ] Unify CallableResolver and AdvancedCallableResolver #3073
+- [ ] Resolving middleware breaks if resolver throws unexpected exception type #3071
 - [ ] Improved Error Handling
+- [ ] Move ErrorMiddleware into a new package
+- [ ] Forwarded logger to own ErrorHandlingMiddleware #2943
 
 ## Documentation and Community
 
