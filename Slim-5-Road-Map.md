@@ -19,6 +19,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 - [ ] PSR-11 compliance: Require at least psr/container 2.0.
 - [ ] PSR-3 compliance: Require at least psr/log 3.0
 - [ ] Dependency Injection (DI): Improve DI container integration. Require a PSR-11 package.
+- [ ] Simplify App instantiation. The AppFactory should not be needed anymore. 
 - [ ] Ensure that route attributes are always in the Request #3280
 - [ ] Unify CallableResolver and AdvancedCallableResolver #3073
 - [ ] Resolving middleware breaks if resolver throws unexpected exception type #3071
