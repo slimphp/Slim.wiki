@@ -16,7 +16,7 @@ Learn about upcoming features or read release notes for prior releases.
 
 ## Roadmap
 
-* [Slim 5 Roadmap](https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+5%22) (In progress)
+* [Slim 5 Roadmap](https://github.com/slimphp/Slim/wiki/Slim-5-Road-Map) (In progress)
 * [Slim 4 Roadmap](https://github.com/slimphp/Slim/wiki/Slim-4-Roadmap) (Completed)
 * [Slim 3 Roadmap](https://www.slimframework.com/2015/12/07/slim-3.html) (Completed)
 * [Slim 2 Roadmap](https://github.com/slimphp/Slim/wiki/Slim-2-Road-Map) (Completed)
