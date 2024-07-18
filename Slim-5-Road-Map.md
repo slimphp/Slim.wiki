@@ -30,7 +30,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 - [ ] PSR-11 compliance: Require at least psr/container 2.0.
 - [ ] PSR-3 compliance: Require at least psr/log 3.0
 
-## Documentation and Community
+## Documentation
 
 - [ ] Update and expand the official documentation to cover new features and best practices.
 - [ ] Provide updated tutorials and example applications to help developers get started with Slim 5.
