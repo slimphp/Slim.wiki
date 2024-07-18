@@ -52,6 +52,42 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 * Official Release: Launch Slim 5 with complete documentation and migration guides.
 
 
+## Minimal Slim 5 Example
 
+**Installation:**
+
+```
+composer require slim/slim:5.*
+composer require slim/psr7
+composer require php-di/php-di
+```
+
+File: `public/index.php`
+
+```php
+<?php
+
+use Slim\App;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+// Create App without AppFactory
+// This will create the DI container instance internally
+$app = new App();
+
+// Add Routing Middleware
+// This will add the new EndpointRoutingMiddleware and the new EndpointMiddleware
+$app->addRoutingMiddleware();
+
+// Add Exception Middleware
+// This will add the new ExceptionHandlerMiddleware
+$app->addExceptionHandlerMiddleware();
+
+// Register Routes
+$app->get('/', function ($request, $response, $args) {});
+
+// Run the app
+$app->run();
+```
 
  
