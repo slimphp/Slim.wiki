@@ -79,7 +79,7 @@ $app = new App();
 // This will add the new EndpointRoutingMiddleware and the new EndpointMiddleware
 $app->addRoutingMiddleware();
 
-// Add Exception Middleware
+// Optional: Add Exception Middleware
 // This will add the new ExceptionHandlerMiddleware
 $app->addExceptionHandlerMiddleware();
 
