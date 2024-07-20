@@ -10,12 +10,11 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 ## Changes
 
 - [ ] Bring back the simplicity. Simplify App instantiation. The AppFactory should not be needed anymore. 
-- [ ] Dependency Injection (DI): Improve DI container integration. Make the DI container a first-class citizen. Require a PSR-11 package.
+- [ ] Improve DI container integration. Make the DI container a first-class citizen. Require a PSR-11 package.
 - [ ] Ensure that route attributes are always in the Request #3280
 - [ ] Unify CallableResolver and AdvancedCallableResolver #3073
 - [ ] Resolving middleware breaks if resolver throws unexpected exception type #3071
 - [ ] Forward logger to own ErrorHandlingMiddleware #2943
-
 
 ## New Features
 
@@ -25,7 +24,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 - [ ] Provide integrated base path middleware
 - [ ] Provide [CallbackStream](https://gist.github.com/odan/75c2938c419af2a590675bddeb941a0d#file-callbackstream-php).
 - [ ] Provide a ShutdownHandler (using a new ShutdownHandlerInterface)
-- [ ] Provide support for other routing packages.
+- [ ] Provide support for other routing packages (EndpointRoutingMiddleware)
 - [ ] Provide support for custom error handlers using a new interface (ExceptionHandlerInterface)
 - [ ] Provide support for custom Response emitter
 
