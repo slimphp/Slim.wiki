@@ -73,6 +73,9 @@ File: `public/index.php`
 <?php
 
 use Slim\App;
+use Slim\Middleware\EndpointMiddleware;
+use Slim\Middleware\EndpointRoutingMiddleware;
+use Slim\Middleware\ExceptionHandlerMiddleware;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -80,13 +83,14 @@ require __DIR__ . '/../vendor/autoload.php';
 // This will create the DI container instance internally
 $app = new App();
 
-// Add Routing Middleware
-// This will add the new EndpointRoutingMiddleware and the new EndpointMiddleware
-$app->addRoutingMiddleware();
+// Add middleware (LIFO by default)
+
+// Add routing middleware
+$app->add(EndpointMiddleware::class);
+$app->add(EndpointRoutingMiddleware::class);
 
 // Optional: Add Exception Middleware
-// This will add the new ExceptionHandlerMiddleware
-$app->addExceptionHandlerMiddleware();
+$app->add(ExceptionHandlerMiddleware::class);
 
 // Register Routes
 $app->get('/', function ($request, $response, $args) {});
