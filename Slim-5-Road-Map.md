@@ -95,4 +95,41 @@ $app->get('/', function ($request, $response, $args) {});
 $app->run();
 ```
 
+## Slim 5 example with custom DI Container
+
+```php
+<?php
+
+use DI\ContainerBuilder;
+use Slim\App;
+use Slim\Middleware\BasePathMiddleware;
+use Slim\Middleware\BodyParsingMiddleware;
+use Slim\Middleware\EndpointMiddleware;
+use Slim\Middleware\EndpointRoutingMiddleware;
+use Slim\Middleware\ExceptionHandlerMiddleware;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+// Build DI container instance
+$container = (new ContainerBuilder())
+    ->addDefinitions(__DIR__ . '/../config/container.php')
+    ->build();
+
+// Create App with custom DI container
+$app = new App($container);
+
+// Add middleware (LIFO by default)
+$app->add(EndpointMiddleware::class);
+$app->add(EndpointRoutingMiddleware::class);
+$app->add(BodyParsingMiddleware::class);
+$app->add(BasePathMiddleware::class);
+$app->add(ExceptionHandlerMiddleware::class);
+
+// Register routes
+$app->get('/', \App\Action\HomeAction::class);
+
+// Run the app
+$app->run();
+```
+
  
