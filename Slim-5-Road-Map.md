@@ -2,9 +2,11 @@
 
 Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+5%22
 
+Current working branch: https://github.com/odan/Slim/tree/5.x
+
 ## Planning
 
-- [ ] Collect feedback from the Slim community to identify pain points and desired features.
+- [x] Collect feedback from the Slim community to identify pain points and desired features.
 - [ ] Identify how new PHP 8 features can be integrated to enhance Slim 5
 
 ## Changes
@@ -30,10 +32,10 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 
 ## Dependencies
 
-- [ ] Require >= PHP 8.2
-- [ ] PSR-7 and PSR-15 compliance: Require at least psr/http-message 2.0.
-- [ ] PSR-11 compliance: Require at least psr/container 2.0.
-- [ ] PSR-3 compliance: Require at least psr/log 3.0
+- [x] Require >= PHP 8.2
+- [x] PSR-7 and PSR-15 compliance: Require at least psr/http-message 2.0.
+- [x] PSR-11 compliance: Require at least psr/container 2.0.
+- [x] PSR-3 compliance: Require at least psr/log 3.0
 
 ## Documentation
 
@@ -47,7 +49,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 
 ## Testing
 
-- [ ] Require PHPUnit 11.  
+- [x] Require PHPUnit 11.  
 - [ ] Optimize tests. Avoid mocking where possible.
 - [ ] Use Mockery for all new tests which require mocking. Drop prophecy?
 
