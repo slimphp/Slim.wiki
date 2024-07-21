@@ -1,9 +1,10 @@
 **Status:** Draft / Planning
 
-Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+5%22
-
 Current working branch: https://github.com/odan/Slim/tree/5.x
+
 Changelog: https://github.com/odan/Slim/blob/5.x/CHANGELOG.md
+
+Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+label%3A%22Slim+5%22
 
 ## Planning
 
