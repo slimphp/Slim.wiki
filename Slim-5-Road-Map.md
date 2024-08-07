@@ -76,25 +76,27 @@ File: `public/index.php`
 ```php
 <?php
 
-use Slim\App;
+use Slim\Builder\AppBuilder;
 use Slim\Middleware\EndpointMiddleware;
 use Slim\Middleware\EndpointRoutingMiddleware;
 use Slim\Middleware\ExceptionHandlerMiddleware;
 
 require __DIR__ . '/../vendor/autoload.php';
 
-// Create App without AppFactory
-// This will create the DI container instance internally
-$app = new App();
+$builder = new AppBuilder();
 
-// Add middleware (LIFO by default)
+$app = $builder->build();
 
-// Add routing middleware
+// Add middleware (New: FIFO by default)
+$app->add(BasePathMiddleware::class);
+$app->add(RoutingMiddleware::class);
+$app->add(RoutingArgumentsMiddleware::class);
+$app->add(BodyParsingMiddleware::class);
+$app->add(UrlGeneratorMiddleware::class);
+$app->add(ErrorHandlingMiddleware::class);
+$app->add(ExceptionHandlingMiddleware::class);
+$app->add(ExceptionLoggingMiddleware::class);
 $app->add(EndpointMiddleware::class);
-$app->add(EndpointRoutingMiddleware::class);
-
-// Optional: Add Exception Middleware
-$app->add(ExceptionHandlerMiddleware::class);
 
 // Register Routes
 $app->get('/', function ($request, $response, $args) {});
