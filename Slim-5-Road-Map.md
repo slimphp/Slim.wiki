@@ -1,4 +1,4 @@
-**Status:** Draft / Planning
+**Status:** In progress
 
 Current working branch: https://github.com/odan/Slim/tree/5.x
 
