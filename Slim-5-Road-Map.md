@@ -41,6 +41,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 
 ## Documentation
 
+- [ ] Update changelog
 - [ ] Update and expand the official documentation to cover new features and best practices.
 - [ ] Provide updated tutorials and example applications to help developers get started with Slim 5.
 - [ ] Add migration guide
@@ -52,8 +53,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 ## Testing
 
 - [x] Require PHPUnit 11.  
-- [ ] Optimize tests. Avoid mocking where possible.
-- [ ] Use Mockery for all new tests which require mocking. Drop prophecy?
+- [x] Optimize tests. Avoid mocking where possible. Drop prophecy.
 
 ##  Final Release
 
