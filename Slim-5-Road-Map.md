@@ -29,7 +29,6 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 - [x] Provide support for other routing packages. The `RoutingMiddleware` and/or `EndpointMiddleware` can be replaced with custom middleware implementations.
 - [x] Provide support for custom error handlers using a new interface (`ExceptionHandlerInterface`). See new `ExceptionHandlingMiddleware`.
 - [x] Provide support for custom error logging. See new `ExceptionLoggingMiddleware`.
-- [ ] Provide a ShutdownHandler (using a new ShutdownHandlerInterface)
 
 ## Dependencies
 
