@@ -13,7 +13,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 
 ## Changes
 
-- [x] Bring back the simplicity. Simplify App instantiation. The AppFactory should not be needed anymore. 
+- [x] Bring back the simplicity. Simplify App instantiation.
 - [x] Improve DI container integration. Make the DI container a first-class citizen. Require a PSR-11 package.
 - [x] Ensure that route attributes are always in the Request #3280. See new `RoutingArgumentsMiddleware`.
 - [x] Unify `CallableResolver` and `AdvancedCallableResolver` #3073. Resolved with the new CallableResolver.
@@ -22,7 +22,6 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 
 ## New Features
 
-- [x] Provide interfaces for each integrated feature. See new 
 - [x] Add new `RoutingMiddleware` and the new `EndpointMiddleware`.
 - [x] Optimize middleware execution pipeline: Provide FIFO middleware support. FIFO by default. Can be changed to LIFO using the AppBuilder.
 - [x] Provide integrated base path middleware. See new `BasePathMiddleware`.
@@ -46,7 +45,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 
 ## Remove
 
-- [ ] Move ErrorMiddleware from Slim 4 into a new package? TBD
+- [x] ErrorMiddleware. Replaced by ExceptionHandlingMiddleware and ExceptionLoggingMiddleware.
 
 ## Testing
 
