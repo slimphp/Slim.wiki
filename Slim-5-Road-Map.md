@@ -50,7 +50,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 ## Testing
 
 - [x] Require PHPUnit 11.  
-- [x] Optimize tests. Avoid mocking where possible. Drop prophecy.
+- [x] Optimize tests. Avoid mocking wherever possible. Drop prophecy.
 
 ##  Final Release
 
