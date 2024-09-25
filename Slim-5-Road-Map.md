@@ -23,7 +23,7 @@ Slim 5 Issues: https://github.com/slimphp/Slim/issues?q=is%3Aissue+is%3Aopen+lab
 ## New Features
 
 - [x] Add new `RoutingMiddleware` and the new `EndpointMiddleware`.
-- [x] Optimize middleware execution pipeline: Provide FIFO middleware support. FIFO by default. Can be changed to LIFO using the AppBuilder.
+- [x] Optimize middleware execution pipeline: Provide (only) FIFO middleware support.
 - [x] Provide integrated base path middleware. See new `BasePathMiddleware`.
 - [x] Provide support for other routing packages. The `RoutingMiddleware` and/or `EndpointMiddleware` can be replaced with custom middleware implementations.
 - [x] Provide support for custom error handlers using a new interface (`ExceptionHandlerInterface`). See new `ExceptionHandlingMiddleware`.
