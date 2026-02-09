@@ -73,7 +73,7 @@ File: `public/index.php`
 ```php
 <?php
 
-use Slim\Builder\AppBuilder;
+use Slim\Factory\AppFactory;
 use Slim\Middleware\BodyParsingMiddleware;
 use Slim\Middleware\EndpointMiddleware;
 use Slim\Middleware\ExceptionHandlingMiddleware;
@@ -82,10 +82,8 @@ use Slim\Middleware\RoutingMiddleware;
 
 require __DIR__ . '/../vendor/autoload.php';
 
-// Build the App instance
-$builder = new AppBuilder();
-
-$app = $builder->build();
+// Create the App instance
+$app = AppFactory::create();
 
 // Add middleware (New: FIFO by default)
 $app->add(RoutingMiddleware::class);
